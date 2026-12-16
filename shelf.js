@@ -41,6 +41,7 @@
   }
   if(home){
    $('#backupShelf').onclick=()=>{
+    try{localStorage.setItem('gx.backupDate',Date.now())}catch{}
     const blob=new Blob([JSON.stringify({schema:'gx-shelf-1',saved:read(key),progress:read(last)})],{type:'application/json'})
     const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download='观象书架.json';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000)
    }

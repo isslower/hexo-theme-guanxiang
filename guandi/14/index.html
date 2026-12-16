@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>关帝灵签 · 第 14 签 · 观象</title>
 <meta name="description" content="关帝灵签 · 第 14 签 · ‹ 签文目录 关帝灵签 · 第 14 签 下下 郭华恋王月英 一见佳人便喜欢， 谁知去后有多般， 人情冷暖君休讶， 历涉应知行路难。 东坡解 · 签本所题 事望团圆。反生龃龉。人多不情。恐难凭据。只宜自省。无为"><link rel="canonical" href="https://gx.dosbat.com/guandi/14/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="关帝灵签 · 第 14 签 · 观象"><meta property="og:description" content="关帝灵签 · 第 14 签 · ‹ 签文目录 关帝灵签 · 第 14 签 下下 郭华恋王月英 一见佳人便喜欢， 谁知去后有多般， 人情冷暖君休讶， 历涉应知行路难。 东坡解 · 签本所题 事望团圆。反生龃龉。人多不情。恐难凭据。只宜自省。无为"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/guandi/14/">
+<meta property="og:title" content="关帝灵签 · 第 14 签 · 观象"><meta property="og:description" content="关帝灵签 · 第 14 签 · ‹ 签文目录 关帝灵签 · 第 14 签 下下 郭华恋王月英 一见佳人便喜欢， 谁知去后有多般， 人情冷暖君休讶， 历涉应知行路难。 东坡解 · 签本所题 事望团圆。反生龃龉。人多不情。恐难凭据。只宜自省。无为"><meta property="og:image" content="https://gx.dosbat.com/covers/38ed91e2f2bd53d18bc1.webp"><meta property="og:url" content="https://gx.dosbat.com/guandi/14/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/lunar.js"></script><script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"关帝灵签 · 第 14 签","url":"https://gx.dosbat.com/guandi/14/","image":"https://gx.dosbat.com/covers/38ed91e2f2bd53d18bc1.webp","inLanguage":"zh-CN","headline":"关帝灵签 · 第 14 签"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"关帝灵签","item":"https://gx.dosbat.com/guandi/"},{"@type":"ListItem","position":3,"name":"关帝灵签 · 第 14 签","item":"https://gx.dosbat.com/guandi/14/"}]}]}</script></head>
 <body data-route="guandi/14/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/guandi/">关帝灵签</a>　›　关帝灵签 · 第 14 签</nav>
 
 <a class="plateHeader detailArt" href="/gallery/zen/#plate-21"><img src="/art/zen/21.webp" srcset="/thumb/zen/21.webp 520w, /medium/zen/21.webp 1040w, /art/zen/21.webp 2000w" sizes="(max-width:760px) 90vw, 780px" alt=""><span>晨钟　·　入画卷 ›</span></a>
 
@@ -65,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>诗经 · 国风 · 卫风 · 硕人 · 观象</title>
 <meta name="description" content="诗经 · 国风 · 卫风 · 硕人 · 卷内目录 · 诗经 57 / 305 国风 · 鄘风 · 相鼠 国风 · 鄘风 · 干旄 国风 · 鄘风 · 载驰 国风 · 卫风 · 淇奥 国风 · 卫风 · 考槃 国风 · 卫风 · 硕人 国风 · 卫风 "><link rel="canonical" href="https://gx.dosbat.com/library/shijing/57/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="诗经 · 国风 · 卫风 · 硕人 · 观象"><meta property="og:description" content="诗经 · 国风 · 卫风 · 硕人 · 卷内目录 · 诗经 57 / 305 国风 · 鄘风 · 相鼠 国风 · 鄘风 · 干旄 国风 · 鄘风 · 载驰 国风 · 卫风 · 淇奥 国风 · 卫风 · 考槃 国风 · 卫风 · 硕人 国风 · 卫风 "><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/shijing/57/">
+<meta property="og:title" content="诗经 · 国风 · 卫风 · 硕人 · 观象"><meta property="og:description" content="诗经 · 国风 · 卫风 · 硕人 · 卷内目录 · 诗经 57 / 305 国风 · 鄘风 · 相鼠 国风 · 鄘风 · 干旄 国风 · 鄘风 · 载驰 国风 · 卫风 · 淇奥 国风 · 卫风 · 考槃 国风 · 卫风 · 硕人 国风 · 卫风 "><meta property="og:image" content="https://gx.dosbat.com/covers/6e3dd6a1c802298f0c07.webp"><meta property="og:url" content="https://gx.dosbat.com/library/shijing/57/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"诗经 · 国风 · 卫风 · 硕人","url":"https://gx.dosbat.com/library/shijing/57/","image":"https://gx.dosbat.com/covers/6e3dd6a1c802298f0c07.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"诗经","item":"https://gx.dosbat.com/library/shijing/"},{"@type":"ListItem","position":4,"name":"诗经 · 国风 · 卫风 · 硕人","item":"https://gx.dosbat.com/library/shijing/57/"}]}]}</script></head>
 <body data-route="library/shijing/57/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/shijing/">诗经</a>　›　诗经 · 国风 · 卫风 · 硕人</nav>
 
 
 
@@ -51,6 +51,12 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../52/" >国风 · 鄘风 · 相鼠</a><a href="../53/" >国风 · 鄘风 · 干旄</a><a href="../54/" >国风 · 鄘风 · 载驰</a><a href="../55/" >国风 · 卫风 · 淇奥</a><a href="../56/" >国风 · 卫风 · 考槃</a><a href="../57/" aria-current="page">国风 · 卫风 · 硕人</a><a href="../58/" >国风 · 卫风 · 氓</a><a href="../59/" >国风 · 卫风 · 竹竿</a><a href="../60/" >国风 · 卫风 · 芄兰</a><a href="../61/" >国风 · 卫风 · 河广</a><a href="../62/" >国风 · 卫风 · 伯兮</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　诗经目录</a><a href="/library/">典籍书架</a></div>
 <h1>国风 · 卫风 · 硕人</h1>
+
+<details><summary>赏读线索 · 风雅颂</summary>
+
+<p>从「水」读起。全篇出现 1 次，先看它与哪个动作相连，再读结尾的语气。</p>
+
+<a href="../55/">国风 · 卫风 · 淇奥 ›</a>　<a href="../56/">国风 · 卫风 · 考槃 ›</a>　<a href="../58/">国风 · 卫风 · 氓 ›</a>　</details>
 <p id="para-0">硕人其颀，衣锦褧衣。齐侯之子，卫侯之妻。东宫之妹，邢侯之姨，谭公维私。</p><p id="para-1">手如柔荑，肤如凝脂，领如蝤蛴，齿如瓠犀，螓首蛾眉，巧笑倩兮，美目盼兮。</p><p id="para-2">硕人敖敖，说于农郊。四牡有骄，朱𪩸镳镳。翟茀以朝。大夫夙退，无使君劳。</p><p id="para-3">河水洋洋，北流活活。施罛濊濊，鳣鲔发发。葭菼揭揭，庶姜孽孽，庶士有朅。</p>
 <small>据 <a target="_blank" rel="noopener" href="https://github.com/chinese-poetry/chinese-poetry/tree/master/诗经">Chinese Poetry《诗经》</a>整理，部分文字经繁简转换。<a href="/poetry-license.txt">授权说明</a></small>
 <div class="row"><a href="../56/">‹　上一篇</a><a href="../58/">下一篇　›</a></div></article>
@@ -64,7 +70,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

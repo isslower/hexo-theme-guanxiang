@@ -132,3 +132,37 @@ body[data-route="huangli/index.html"] #dates,body[data-route="huangli/index.html
 #myShelf input[type=file],#myShelf label{max-width:100%}
 #noteDialog p{max-height:22vh;overflow:auto}
 .connections .volumes>div{padding:8px 0}
+.gxCrumbs{display:block;color:var(--muted);font-size:14px;margin:12px 0 20px;overflow-wrap:anywhere}
+.gxCrumbs a,.jumpBook summary{color:var(--pine)}
+#converted,#tarotPast{overflow-wrap:anywhere;max-height:320px;overflow:auto}
+#batchDate{display:block;width:100%;padding:12px;margin:12px 0}
+#gxUpdate{position:fixed;z-index:16;right:18px;bottom:96px}
+#gxPrefs{max-width:min(92vw,550px);border-radius:8px;padding:26px;background:#fcf8ed;border:1px solid var(--rule);color:var(--ink)}
+#gxPrefs::backdrop{background:#152320aa}
+.night #gxPrefs{background:#15232d}
+main .bookText[data-paper]:not([data-paper="随主题"]){color:#233732;--ink:#233732;--pine:#235441;--muted:#5b5b53;--rule:#a99e80;background:#fff9eb;padding:clamp(16px,4vw,48px)}
+main .bookText[data-paper="竹青"]:not(.none){background:#e4ecdc}
+main .bookText[data-paper="羊皮纸"]:not(.none){background:#f2dfba}
+main .bookText[data-paper="玄夜"]:not(.none){background:#13262d;--ink:#f3e4ca;color:var(--ink);--pine:#abdabe;--muted:#c2c6b5;--red:#f9a787}
+#readLine{background:var(--seasonInk,var(--red))}
+html:not(.night) .quick a{color:var(--seasonInk,var(--pine))}
+.heritageGroup{padding:12px;border-top:1px solid var(--rule)}
+.heritageGroup[hidden],.swatches section[hidden]{display:none}
+.river{height:212px;background:linear-gradient(#0c243755,#21606366),url(/medium/zen/14.webp) center/cover;position:relative;overflow:hidden;border-radius:8px}
+#lotus{position:absolute;bottom:32px;left:50%}
+#lotus i{position:absolute;bottom:0;left:-24px;width:48px;height:105px;transform-origin:bottom;transform:rotate(var(--angle));border:1px solid #fff9dc;border-radius:100% 0 100% 0;background:linear-gradient(40deg,#cb8984,#fffce3ca)}
+#lotus.open i{animation:petals 9s ease-in-out infinite}
+@keyframes petals{0%,100%{transform:rotate(calc(var(--angle)*.35)) scale(.76)}50%{transform:rotate(var(--angle))}}
+.burn .incense{position:absolute;left:10%;bottom:0;width:3px;height:94px;background:#884534;border-top:6px solid #ffd5a2}
+.burn .incense:before{content:'';position:absolute;bottom:100%;height:70px;width:16px;border-left:3px solid #fff9;border-radius:50%;filter:blur(2px);animation:smoke 3s infinite}
+@keyframes smoke{to{transform:translate(8px,-28px) rotate(23deg);opacity:0}}
+#lightBoat.float{position:absolute;bottom:12px;left:15%;width:70%;color:#fff6cc;text-shadow:0 0 12px orange;animation:floatAway 12s forwards}
+#lightBoat.float:after{content:'';display:block;margin:auto;width:32px;height:38px;border-radius:50% 50% 35% 35%;background:#ffcf6e;box-shadow:0 0 26px #ffae39}
+@keyframes floatAway{to{transform:translate(24%,-114px) scale(.5);opacity:0}}
+#inkPad{width:min(100%,360px);touch-action:none}
+#lenTable.spread36{max-width:100%;grid-template-columns:repeat(9,minmax(0,1fr));font-size:12px}
+.spread36 .lenFace b{font-size:12px}
+@media(max-width:760px){#lenTable.spread36{grid-template-columns:repeat(9,86px);overflow:auto}#lenTable.spread36 button{min-width:0}}
+@media(prefers-reduced-motion:no-preference){html:not(.still) main{animation:paperIn .26s ease-out}@keyframes paperIn{from{opacity:.72}}}
+.still #lotus i,.still .incense:before,.still #lightBoat.float{animation:none}
+@media(prefers-reduced-motion:reduce){#lotus.open i,.burn .incense:before,#lightBoat.float{animation:none}}

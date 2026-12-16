@@ -1,7 +1,7 @@
-const version='guanxiang-mxqrg4y7'
+const version='guanxiang-mxqs9frb'
 const core=['/','/offline.html','/about/','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
 ...['pulse','refine','visual','style','topics','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
-...['catalog','pulse','astro','orbit','refine','visual','app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
+...['catalog','shelf','finish','offline-books','pulse','astro','orbit','refine','visual','app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(core))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith('guanxiang-')&&name!==version)await caches.delete(name)
@@ -16,15 +16,16 @@ self.addEventListener('fetch',event=>{
    try{
      const response=await fetch(req)
      if(!response.ok&&response.status>=500)throw Error('server')
-     if(response.ok&&!response.redirected)try{await cache.put(key,response.clone())}catch{}
+     if(response.ok&&!response.redirected&&!key.startsWith('/covers/'))try{await cache.put(key,response.clone())}catch{}
      return response
    }catch{
-     return (await cache.match(key))||(req.mode==='navigate'?await cache.match('/offline.html'):Response.error())
+     return (await caches.match(key,{cacheName:'gx-books'}))||(await cache.match(key))||(req.mode==='navigate'?await cache.match('/offline.html'):Response.error())
    }
  })())
 })
 
 self.addEventListener('message',event=>{
+ if(event.data?.type==='activate'){event.waitUntil(self.skipWaiting());return}
  if(event.data?.type!=='remember')return
  event.waitUntil((async()=>{
    const cache=await caches.open(version)

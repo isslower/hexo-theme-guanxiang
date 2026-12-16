@@ -8,7 +8,7 @@
  const choose=(id,arr,i)=>'<select aria-label="'+id+'" id="'+id+'">'+arr.map((a,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+a+'</option>').join('')+'</select>'
  const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i))
  let tab=0,lines=[1,1,1,1,1,1],flip=false,phase=0,num=0,stem=0
- $('#birth').value=today
+ $('#ziDate').value=today;$('#birth').value=today
  $('#studios').innerHTML=names.map((v,i)=>'<a href="#s'+i+'">'+v+'</a>').join('')
  window.Charts={}
  const loading={}
@@ -16,9 +16,24 @@
   tab=Number(location.hash.match(/^#s([0-8])$/)?.[1]||0)
   document.querySelectorAll('#studios a').forEach((a,i)=>a.setAttribute('aria-current',i===tab?'page':'false'))
   if(!valid($('#birth').value)||!$('#birthTime').value){$('#board').textContent='请选择 1901 至 2099 年内的日期和时刻';return}
-  const [y,m,d]=$('#birth').value.split('-').map(Number),[h,min]=$('#birthTime').value.split(':').map(Number),sex=$('#sex').value
+  let day=$('#birth').value,clock=$('#birthTime').value
+  $('#effectiveTime').textContent=''
+  if([1,6].includes(tab)&&$('#solarClock').checked){
+   const input=$('#solarLongitude')
+   if(!input.value||!input.checkValidity()){$('#board').textContent='请填写有效经度';return}
+   const lon=Number(input.value),t=new Date(day+'T'+clock+':00+08:00')
+   const apparent=(Astro.HourAngle('Sun',t,new Astro.Observer(0,lon,0))+12)%24
+   const approx=t.getTime()+lon*240000,raw=new Date(approx).toISOString().slice(0,10)
+   let stamp=Date.parse(raw)+apparent*3600000
+   stamp+=Math.round((approx-stamp)/86400000)*86400000
+   const fmt=new Date(stamp).toISOString()
+   day=fmt.slice(0,10);clock=fmt.slice(11,16)
+   if(!valid(day)){$('#board').textContent='校正后超出历库范围';return}
+   $('#effectiveTime').textContent='当地视太阳时约 '+day+' '+clock
+  }
+  const [y,m,d]=day.split('-').map(Number),[h,min]=clock.split(':').map(Number),sex=$('#sex').value
   const l=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),ec=l.getEightChar(),hour=Math.floor((h+1)/2)
-  let out='',initial=0,showPal,flow
+  let out='',introZi='',initial=0,showPal,flow
   const intro=['京房八宫纳甲 · 自初爻向上录入，老阴老阳为动爻。六神按当日日干起。模拟起卦每爻取三枚钱，每枚按二或三计，自下而上合成六至九。','紫微斗数 · 按农历生日和时辰安命，闰月按 iztro 默认分月法。空宫保留，不借对宫。','年家按公历年份，时家按所填北京时间，采用 3meta 默认定局法。南上北下，宫内依次列九星、八门、八神及天地盘干。','宋以来常见图式 · 河图一六水、二七火、三八木、四九金、五十土。洛书纵横斜各十五。','传统堪舆图式 · 南上北下，切换卦序时二十四山方位保持不变。','传统纪时 · 天干十位、地支十二位同步前进，六十步复归甲子。','子平四柱 · 节令分月，晚子日柱不换，起运采用历库第一种折算法。展开大运查看流年。','五行比类 · 点选五行，沿环相生，隔位相克。','旧俗称骨 · 通行四表，以农历年计，闰月按同名月，早晚子同重。不同传本歌诀有异。'][tab]
   if(tab===0){
    const bits=lines.reduce((s,v,i)=>s|((v===1||v===3?1:0)<<i),0)
@@ -49,7 +64,12 @@
    return
   }
   if(tab===1){
-   const a=Charts.astro.bySolar($('#birth').value,hour,sex,true,'zh-CN')
+   const a=Charts.astro.bySolar(day,hour,sex,true,'zh-CN')
+   const target=$('#ziDate').value
+   if(valid(target)&&target>=day){
+    const hz=a.horoscope(target)
+    introZi=[hz.decadal,hz.yearly].map(x=>x.name+' · '+x.heavenlyStem+x.earthlyBranch+' · 本命'+(a.palaces[x.index]?.name||'未入限')+'<br>'+x.mutagen.map((v,j)=>v+'化'+'禄权科忌'[j]).join('　')).join('<br>')
+   }else introZi='请选出生后有效的观察日期'
    const major=p=>p.majorStars.filter(x=>x.type==='major').map(x=>x.name+(x.mutagen?'化'+x.mutagen:'')).join('、')||'无主星'
    out=cells(a.palaces.map(p=>p.heavenlyStem+p.earthlyBranch+' · '+p.name+(p.isBodyPalace?' 身':'')+'<br>'+ (p.majorStars.filter(x=>x.type==='major').map(x=>x.name).join(' ')||'无主星')))
    out+='<h3>三方四正 · 选宫对读</h3><p>从本宫出发，左右各数四宫取三合，隔六宫取对宫。星名后标生年四化。</p><div class="volumes">'+a.palaces.map((p,i)=>'<button data-pal="'+i+'">'+p.name+'</button>').join('')+'</div><div id="companions"></div>'
@@ -57,6 +77,7 @@
     document.querySelectorAll('[data-pal]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pal===i))
     $('#companions').innerHTML=cells([0,4,8,6].map((n,j)=>{const p=a.palaces[(i+n)%12];return ['本宫','三合','三合','对宫'][j]+' · '+p.name+' '+p.earthlyBranch+'<br>'+major(p)+'<br><small>辅曜 '+(p.minorStars.map(x=>x.name).join('、')||'无')+'</small>'}),2)
    }
+   out+='<h3>大限与流年 · '+target+'</h3><p>'+introZi+'</p>'
    initial=a.palaces.findIndex(p=>p.name==='命宫')
   }
   const luo=[4,9,2,3,5,7,8,1,6]
@@ -79,6 +100,16 @@
   if(tab===5)out=choose('stem',cycle,stem)+cells(arr(60,j=>{let i=(j+stem)%60;return gz(i)+' · '+LunarUtil.NAYIN[gz(i)]+'<br>'+els[Math.floor(i%10/2)]+wx[i%12]}))
   if(tab===6)out=cells(['Year','Month','Day','Time'].map(k=>ec['get'+k]()+' '+ec['get'+k+'ShiShenGan']()+'<br>藏 '+ec['get'+k+'HideGan']().map((v,i)=>v+ec['get'+k+'ShiShenZhi']()[i]).join(' ')),2)+ec.getYun(sex==='男'?1:0).getDaYun().slice(1).map(a=>'<details><summary>'+a.getStartYear()+' 年起 · '+a.getGanZhi()+'</summary>'+a.getLiuNian().map(x=>x.getYear()+x.getGanZhi()).join('　')+'</details>').join('')
   if(tab===6){
+   const pillars=[ec.getYear(),ec.getMonth(),ec.getDay(),ec.getTime()],relations=[]
+   const rules={'干合':'甲己 乙庚 丙辛 丁壬 戊癸','六合':'子丑 寅亥 卯戌 辰酉 巳申 午未','六冲':'子午 丑未 寅申 卯酉 辰戌 巳亥','六害':'子未 丑午 寅巳 卯辰 申亥 酉戌','相刑':'子卯 辰辰 午午 酉酉 亥亥'}
+   pillars.forEach((p,i)=>pillars.slice(0,i).forEach((q,j)=>{
+    for(const [label,list] of Object.entries(rules)){
+     const a=p[+(label!=='干合')],b=q[+(label!=='干合')]
+     if(list.split(' ').some(v=>v===a+b||v===b+a))relations.push('年月日时'[j]+b+' ↔ '+'年月日时'[i]+a+' · '+label)
+    }
+   }))
+   for(const set of ['寅巳申','丑戌未'])if([...set].every(z=>pillars.some(p=>p[1]===z)))relations.push(set+' · 三刑')
+   out+='<h3>四柱关系</h3><p>'+(relations.join('<br>')||'未见表列关系')+'</p><small>列天干五合、地支六合六冲六害、子卯刑和自刑，三刑按三支齐备展示，不断化局。</small>'
    const yun=ec.getYun(sex==='男'?1:0)
    out+='<h3>流月推演</h3><p>'+yun.getStartSolar().toYmd()+' 起运 · '+(yun.isForward()?'顺排':'逆排')+' · 日主 '+ec.getDayGan()+'</p><p>按节令列出十二月，首月始于立春。起运前的年份不列入大运。</p>'
    const years=yun.getDaYun().slice(1).flatMap(a=>a.getLiuNian().map(n=>[a,n]))
@@ -102,6 +133,6 @@
   document.querySelectorAll('[data-wu]').forEach(el=>el.onclick=()=>{phase=+el.dataset.wu;render()})
  }
  window.addEventListener('hashchange',render)
- for(const s of ['#birth','#birthTime','#sex'])$(s).onchange=render
+ for(const s of ['#birth','#birthTime','#sex','#solarClock','#solarLongitude','#ziDate'])$(s).onchange=render
  render()
 })()

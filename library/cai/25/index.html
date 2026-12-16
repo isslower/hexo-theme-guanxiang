@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>菜根谭 · 后集 · 61—72 · 观象</title>
 <meta name="description" content="菜根谭 · 后集 · 61—72 · 卷内目录 · 菜根谭 25 / 31 后集 · 1—12 后集 · 13—24 后集 · 25—36 后集 · 37—48 后集 · 49—60 后集 · 61—72 后集 · 73—84 后集 · 85—96"><link rel="canonical" href="https://gx.dosbat.com/library/cai/25/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="菜根谭 · 后集 · 61—72 · 观象"><meta property="og:description" content="菜根谭 · 后集 · 61—72 · 卷内目录 · 菜根谭 25 / 31 后集 · 1—12 后集 · 13—24 后集 · 25—36 后集 · 37—48 后集 · 49—60 后集 · 61—72 后集 · 73—84 后集 · 85—96"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/cai/25/">
+<meta property="og:title" content="菜根谭 · 后集 · 61—72 · 观象"><meta property="og:description" content="菜根谭 · 后集 · 61—72 · 卷内目录 · 菜根谭 25 / 31 后集 · 1—12 后集 · 13—24 后集 · 25—36 后集 · 37—48 后集 · 49—60 后集 · 61—72 后集 · 73—84 后集 · 85—96"><meta property="og:image" content="https://gx.dosbat.com/covers/d783ed5b1893d362b0f5.webp"><meta property="og:url" content="https://gx.dosbat.com/library/cai/25/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"菜根谭 · 后集 · 61—72","url":"https://gx.dosbat.com/library/cai/25/","image":"https://gx.dosbat.com/covers/d783ed5b1893d362b0f5.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"菜根谭","item":"https://gx.dosbat.com/library/cai/"},{"@type":"ListItem","position":4,"name":"菜根谭 · 后集 · 61—72","item":"https://gx.dosbat.com/library/cai/25/"}]}]}</script></head>
 <body data-route="library/cai/25/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/cai/">菜根谭</a>　›　菜根谭 · 后集 · 61—72</nav>
 
 
 
@@ -51,6 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../20/" >后集 · 1—12</a><a href="../21/" >后集 · 13—24</a><a href="../22/" >后集 · 25—36</a><a href="../23/" >后集 · 37—48</a><a href="../24/" >后集 · 49—60</a><a href="../25/" aria-current="page">后集 · 61—72</a><a href="../26/" >后集 · 73—84</a><a href="../27/" >后集 · 85—96</a><a href="../28/" >后集 · 97—108</a><a href="../29/" >后集 · 109—120</a><a href="../30/" >后集 · 121—132</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　菜根谭目录</a><a href="/library/">典籍书架</a></div>
 <h1>后集 · 61—72</h1>
+
 <p id="para-0">61　知成之必败、则求成之心、不必太坚。知生之必死、则保生之道、不必过劳。</p><p id="para-1">62　古德云：竹影扫堦尘不动。月轮穿沼水无痕。吾儒云：水流任急境常静。花落虽频意自闲。</p><p id="para-2">63　林间松韵、石上泉声、静里聴来、识天地自然鸣佩。草际烟光、水心云影、闲中観去、见乾坤最上文章。</p><p id="para-3">64　眼看西晋之荆榛、犹矜白刃。身属北邙之狐兎、尚惜黄金。语云：猛兽易伏、人心难降。谿壑易塡、人心难满。信哉。</p><p id="para-4">65　心地上无风涛、随在皆青山绿树。性天中有化育、触处见鱼跃鸢飞。</p><p id="para-5">66　峨冠大带帯之士、一旦睹軽蓑小笠飘飘然逸也、未必不动其咨嗟。长筵广席之豪、一旦遇疏帘净几悠悠焉静也、未必不増其绻恋。人奈何驱以火牛、诱以风马、而不思自适其性哉。</p><p id="para-6">67　鱼得水逝、而相忘乎水。鸟乗风飞、而不知有风。识此可以超物累、可以乐天机。</p><p id="para-7">68　狐眠败砌、兎走荒台、尽是当年歌舞之地。露冷黄花、烟迷衰草、悉属旧时争战之场。盛衰何常、强弱安在。念此令人心灰。</p><p id="para-8">69　宠辱不惊、闲看庭前花开花落。去留无意、漫随天外云巻云舒。</p><p id="para-9">70　晴空朗月、何天不可翺翔、而飞蛾独投夜烛。清泉绿卉、何物不可饮啄、而鸱鸮偏嗜腐鼠。噫、世之不为飞蛾鸱鸮、几何人哉。</p><p id="para-10">71　才就筏便思舎筏。方是无事道人。若骑驴又复觅驴、终为不了禅师。</p><p id="para-11">72　权贵龙骧、英雄虎战。以冷眼视之、如蚁聚膻、如蝇竞血。是非蜂起、得矢猬兴。以冷情当之、如冶化金、如汤消雪。</p>
 <small>据<a target="_blank" rel="noopener" href="https://zh.wikisource.org/wiki/菜根譚">维基文库《菜根谭》</a>整理，简体转写，部分异体字、标点及底本异文待校。</small>
 <div class="row"><a href="../24/">‹　上一篇</a><a href="../26/">下一篇　›</a></div></article>
@@ -64,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>楚辞 · 七谏 · 沉江 · 观象</title>
 <meta name="description" content="楚辞 · 七谏 · 沉江 · 卷内目录 · 楚辞 32 / 65 招魂 大招 惜誓 招隐士 七谏 · 初放 七谏 · 沉江 七谏 · 怨世 七谏 · 怨思 七谏 · 自悲 七谏 · 哀命 七谏 · 谬谏 全部篇目 › ‹ 楚辞目录 典籍书架"><link rel="canonical" href="https://gx.dosbat.com/library/chuci/32/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="楚辞 · 七谏 · 沉江 · 观象"><meta property="og:description" content="楚辞 · 七谏 · 沉江 · 卷内目录 · 楚辞 32 / 65 招魂 大招 惜誓 招隐士 七谏 · 初放 七谏 · 沉江 七谏 · 怨世 七谏 · 怨思 七谏 · 自悲 七谏 · 哀命 七谏 · 谬谏 全部篇目 › ‹ 楚辞目录 典籍书架"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/chuci/32/">
+<meta property="og:title" content="楚辞 · 七谏 · 沉江 · 观象"><meta property="og:description" content="楚辞 · 七谏 · 沉江 · 卷内目录 · 楚辞 32 / 65 招魂 大招 惜誓 招隐士 七谏 · 初放 七谏 · 沉江 七谏 · 怨世 七谏 · 怨思 七谏 · 自悲 七谏 · 哀命 七谏 · 谬谏 全部篇目 › ‹ 楚辞目录 典籍书架"><meta property="og:image" content="https://gx.dosbat.com/covers/dc53dafc75043b6c7b1d.webp"><meta property="og:url" content="https://gx.dosbat.com/library/chuci/32/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"楚辞 · 七谏 · 沉江","url":"https://gx.dosbat.com/library/chuci/32/","image":"https://gx.dosbat.com/covers/dc53dafc75043b6c7b1d.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"楚辞","item":"https://gx.dosbat.com/library/chuci/"},{"@type":"ListItem","position":4,"name":"楚辞 · 七谏 · 沉江","item":"https://gx.dosbat.com/library/chuci/32/"}]}]}</script></head>
 <body data-route="library/chuci/32/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/chuci/">楚辞</a>　›　楚辞 · 七谏 · 沉江</nav>
 
 
 
@@ -51,6 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../27/" >招魂</a><a href="../28/" >大招</a><a href="../29/" >惜誓</a><a href="../30/" >招隐士</a><a href="../31/" >七谏 · 初放</a><a href="../32/" aria-current="page">七谏 · 沉江</a><a href="../33/" >七谏 · 怨世</a><a href="../34/" >七谏 · 怨思</a><a href="../35/" >七谏 · 自悲</a><a href="../36/" >七谏 · 哀命</a><a href="../37/" >七谏 · 谬谏</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　楚辞目录</a><a href="/library/">典籍书架</a></div>
 <h1>七谏 · 沉江</h1>
+
 <p id="para-0">惟往古之得失兮，览私微之所伤。</p><p id="para-1">尧舜圣而慈仁兮，后世称而弗忘。</p><p id="para-2">齐桓失于专任兮，夷吾忠而名彰。</p><p id="para-3">晋献惑于㛤姬兮，申生孝而被殃。</p><p id="para-4">偃王行其仁义兮，荆文寤而徐亡。</p><p id="para-5">纣暴虐以失位兮，周得佐乎吕望。</p><p id="para-6">修往古以行恩兮，封比干之丘垄。</p><p id="para-7">贤俊慕而自附兮，日浸淫而合同。</p><p id="para-8">明法令而修理兮，兰芷幽而有芳。</p><p id="para-9">苦众人之妒予兮，箕子寤而佯狂。</p><p id="para-10">不顾地以贪名兮，心怫郁而内伤。</p><p id="para-11">联蕙芷以为佩兮，过鲍肆而失香。</p><p id="para-12">正臣端其操行兮，反离谤而见攘。</p><p id="para-13">世俗更而变化兮，伯夷饿于首阳。</p><p id="para-14">独廉洁而不容兮，叔齐久而逾明。</p><p id="para-15">浮云陈而蔽晦兮，使日月乎无光。</p><p id="para-16">忠臣贞而欲谏兮，谗谀毁而在旁。</p><p id="para-17">秋草荣其将实兮，微霜下而夜降。</p><p id="para-18">商风肃而害生兮，百草育而不长。</p><p id="para-19">众并谐以妒贤兮，孤圣特而易伤。</p><p id="para-20">怀计谋而不见用兮，岩穴处而隐藏。</p><p id="para-21">成功隳而不卒兮，子胥死而不葬。</p><p id="para-22">世从俗而变化兮，随风靡而成行。</p><p id="para-23">信直退而毁败兮，虚伪进而得当。</p><p id="para-24">追悔过之无及兮，岂尽忠而有功。</p><p id="para-25">废制度而不用兮，务行私而去公。</p><p id="para-26">终不变而死节兮，惜年齿之未央。</p><p id="para-27">将方舟而下流兮，冀幸君之发蒙。</p><p id="para-28">痛忠言之逆耳兮，恨申子之沉江。</p><p id="para-29">愿悉心之所闻兮，遭值君之不聪。</p><p id="para-30">不开寤而难道兮，不别横之与纵。</p><p id="para-31">听奸臣之浮说兮，绝国家之久长。</p><p id="para-32">灭规矩而不用兮，背绳墨之正方。</p><p id="para-33">离忧患而乃寤兮，若纵火于秋蓬。</p><p id="para-34">业失之而不救兮，尚何论乎祸凶。</p><p id="para-35">彼离畔而朋党兮，独行之士其何望？</p><p id="para-36">日渐染而不自知兮，秋毫微哉而变容。</p><p id="para-37">众轻积而折轴兮，原咎杂而累重。</p><p id="para-38">赴湘沅之流澌兮，恐逐波而复东。</p><p id="para-39">怀沙砾而自沉兮，不忍见君之蔽壅。</p>
 <small>据 <a target="_blank" rel="noopener" href="https://github.com/chinese-poetry/chinese-poetry/tree/master/楚辞">Chinese Poetry《楚辞》</a>整理，部分文字经繁简转换。<a href="/poetry-license.txt">授权说明</a></small>
 <div class="row"><a href="../31/">‹　上一篇</a><a href="../33/">下一篇　›</a></div></article>
@@ -64,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

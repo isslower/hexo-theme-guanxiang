@@ -37,6 +37,17 @@
      document.querySelectorAll('[data-suit]').forEach(x=>x.setAttribute('aria-pressed',String(b===x)))
      deck.forEach(t=>$('.gallery').children[t.id].hidden=b.dataset.suit!=='全部' && (t.suit||'大阿卡纳')!==b.dataset.suit)
    })
+   const daily=deck[Math.floor(Date.parse(today)/86400000)%deck.length]
+   $('#dailyTarot').innerHTML='<a href="/tarot/'+daily.id+'/">'+today+' · '+daily.name+'</a>　'+daily.ask
+   let records=[]
+   try{records=JSON.parse(localStorage.getItem('gx.tarot')||'[]')}catch{}
+   function refreshLog(){
+    $('#tarotPast').replaceChildren(...records.map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
+    try{localStorage.setItem('gx.tarot',JSON.stringify(records))}catch{}
+   }
+   $('#saveTarot').onclick=()=>{const row=[...answer.querySelectorAll('section h2')];if(!row.length)return alert('先翻开一组牌');records=[today+'　'+row.map(x=>x.textContent).join(' / '),...records].slice(0,30);refreshLog()}
+   $('#clearTarot').onclick=()=>{if(confirm('清空本机塔罗牌记？')){records=[];refreshLog()}}
+   refreshLog()
    reset('1')
    $('#draw').disabled=false
    $('#draw').onclick=()=>{

@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>庄子 · 刻意 · 观象</title>
 <meta name="description" content="庄子 · 刻意 · 卷内目录 · 庄子 15 / 33 胠箧 在宥 天地 天道 天运 刻意 缮性 秋水 至乐 达生 山木 全部篇目 › ‹ 庄子目录 典籍书架 刻意 刻意尚行，离世异俗，高论怨诽，为亢而已矣，此山谷之士，非世之人，"><link rel="canonical" href="https://gx.dosbat.com/library/zhuang/15/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="庄子 · 刻意 · 观象"><meta property="og:description" content="庄子 · 刻意 · 卷内目录 · 庄子 15 / 33 胠箧 在宥 天地 天道 天运 刻意 缮性 秋水 至乐 达生 山木 全部篇目 › ‹ 庄子目录 典籍书架 刻意 刻意尚行，离世异俗，高论怨诽，为亢而已矣，此山谷之士，非世之人，"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/zhuang/15/">
+<meta property="og:title" content="庄子 · 刻意 · 观象"><meta property="og:description" content="庄子 · 刻意 · 卷内目录 · 庄子 15 / 33 胠箧 在宥 天地 天道 天运 刻意 缮性 秋水 至乐 达生 山木 全部篇目 › ‹ 庄子目录 典籍书架 刻意 刻意尚行，离世异俗，高论怨诽，为亢而已矣，此山谷之士，非世之人，"><meta property="og:image" content="https://gx.dosbat.com/covers/166ac71ff621b7ff6a1a.webp"><meta property="og:url" content="https://gx.dosbat.com/library/zhuang/15/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"庄子 · 刻意","url":"https://gx.dosbat.com/library/zhuang/15/","image":"https://gx.dosbat.com/covers/166ac71ff621b7ff6a1a.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"庄子","item":"https://gx.dosbat.com/library/zhuang/"},{"@type":"ListItem","position":4,"name":"庄子 · 刻意","item":"https://gx.dosbat.com/library/zhuang/15/"}]}]}</script></head>
 <body data-route="library/zhuang/15/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/zhuang/">庄子</a>　›　庄子 · 刻意</nav>
 
 
 
@@ -51,6 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../10/" >胠箧</a><a href="../11/" >在宥</a><a href="../12/" >天地</a><a href="../13/" >天道</a><a href="../14/" >天运</a><a href="../15/" aria-current="page">刻意</a><a href="../16/" >缮性</a><a href="../17/" >秋水</a><a href="../18/" >至乐</a><a href="../19/" >达生</a><a href="../20/" >山木</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　庄子目录</a><a href="/library/">典籍书架</a></div>
 <h1>刻意</h1>
+
 <p id="para-0">刻意尚行，离世异俗，高论怨诽，为亢而已矣，此山谷之士，非世之人，枯槁赴渊者之所好也。语仁义忠信，恭俭推让，为修而已矣，此平世之士，教诲之人，游居学者之所好也。语大功，立大名，礼君臣，正上下，为治而已矣，此朝廷之士，尊主强国之人，致功幷兼者之所好也。就薮泽，处闲旷，钓鱼闲处，无为而已矣，此江海之士，避世之人，闲暇者之所好也。吹呴呼吸，吐故纳新，熊经鸟申，为寿而已矣，此导引之士，养形之人，彭祖寿考者之所好也。</p><p id="para-1">若夫不刻意而高，无仁义而修，无功名而治，无江海而闲，不导引而寿，无不忘也，无不有也，澹然无极，而众美从之，此天地之道，圣人之德也。故曰：夫恬淡寂漠，虚无无为，此天地之平，而道德之质也，故曰圣人休。休焉则平易矣，平易则恬淡矣。平易恬淡，则忧患不能入，邪气不能袭，故其德全而神不亏。故曰：圣人之生也天行，其死也物化；静而与阴同德，动而与阳同波；不为福先，不为祸始；感而后应，迫而后动，不得已而后起；去知与故，循天之理，故无天灾，无物累，无人非，无鬼责；其生若浮，其死若休；不思虑，不豫谋；光矣而不耀，信矣而不期；其寝不梦，其觉无忧；其神纯粹，其魂不罢。虚无恬淡，乃合天德。</p><p id="para-2">故曰：悲乐者，德之邪；喜怒者，道之过；好恶者，德之失。故心不忧乐，德之至也；一而不变，静之至也；无所于忤，虚之至也；不与物交，淡之至也；无所于逆，粹之至也。故曰：形劳而不休则弊，精用而不已则劳，劳则竭。水之性，不杂则清，莫动则平，郁闭而不流，亦不能清，天德之象也。故曰：纯粹而不杂，静一而不变，淡而无为，动而以天行，此养神之道也。夫有干、越之劒者，柙而藏之，不敢用也，宝之至也。精神四达并流，无所不极，上际于天，下蟠于地，化育万物，不可为象，其名为同帝。</p><p id="para-3">纯素之道，唯神是守；守而勿失，与神为一；一之精通，合于天伦。野语有之曰：「众人重利，廉士重名，贤士尚志，圣人贵精。」故素也者，谓其无所与杂也；纯也者，谓其不亏其神也。能体纯素，谓之真人。</p>
 <small>据<a target="_blank" rel="noopener" href="https://zh.wikisource.org/wiki/莊子">维基文库《庄子》</a>整理，简体转写，部分异体字、标点及底本异文待校。</small>
 <div class="row"><a href="../14/">‹　上一篇</a><a href="../16/">下一篇　›</a></div></article>
@@ -64,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

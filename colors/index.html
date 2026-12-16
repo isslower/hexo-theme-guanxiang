@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>华夏色谱 · 观象</title>
 <meta name="description" content="取意传统色名的观象配色。色值为本站示意，点击可复制。"><link rel="canonical" href="https://gx.dosbat.com/colors/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="华夏色谱 · 观象"><meta property="og:description" content="取意传统色名的观象配色。色值为本站示意，点击可复制。"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/colors/">
+<meta property="og:title" content="华夏色谱 · 观象"><meta property="og:description" content="取意传统色名的观象配色。色值为本站示意，点击可复制。"><meta property="og:image" content="https://gx.dosbat.com/covers/bbdb6b6a3a47a5ae712e.webp"><meta property="og:url" content="https://gx.dosbat.com/colors/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/lunar.js"></script><script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"华夏色谱","url":"https://gx.dosbat.com/colors/","image":"https://gx.dosbat.com/covers/bbdb6b6a3a47a5ae712e.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"华夏色谱","item":"https://gx.dosbat.com/colors/"}]}]}</script></head>
 <body data-route="colors/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -50,80 +50,908 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 <section class="banner"><h1>华夏色谱</h1><p>取意传统色名的观象配色。色值为本站示意，点击可复制。</p></section>
 
-<div class="gxControls"><button id="favorites">只看收藏</button><a href="/wallpapers/">制作壁纸 ›</a><small role="status" id="colorMsg"></small></div>
-<div class="swatches">
+<div class="gxControls"><input id="findColor" type="search" aria-label="检索颜色" placeholder="色名或色值"><button id="favorites">只看收藏</button><a href="/wallpapers/">制作壁纸 ›</a><small role="status" id="colorMsg"></small></div>
+<p>300 色 · 前 24 色为本站配色，余色选自 <a target="_blank" rel="noopener" href="https://github.com/hecodeit/chinese-colors">hecodeit / chinese-colors（ISC）</a>。色值用于屏幕搭配，未作古代实物鉴定。</p><div class="swatches">
 <section id="color-0"><button class="paint" data-color="#8FB2C9" style="background:#8FB2C9" aria-label="复制天青色值"></button>
 <div class="row"><strong>天青</strong><code>#8FB2C9</code><button class="collect" aria-label="收藏天青色" aria-pressed="false">♡</button></div>
-<p>仿雨后天光，取意青瓷釉色。</p><a href="/wallpapers/?color=0">用此色做壁纸　›</a></section>
+<p>仿雨后天光，取意青瓷釉色。</p><small>配色建议 · 紫绛色　<i style="display:inline-block;width:28px;height:12px;background:#722E41"></i></small><br><a href="/wallpapers/?color=0">用此色做壁纸　›</a></section>
 <section id="color-1"><button class="paint" data-color="#789262" style="background:#789262" aria-label="复制竹青色值"></button>
 <div class="row"><strong>竹青</strong><code>#789262</code><button class="collect" aria-label="收藏竹青色" aria-pressed="false">♡</button></div>
-<p>比新叶深一层，像竹竿表面的青皮。</p><a href="/wallpapers/?color=1">用此色做壁纸　›</a></section>
+<p>比新叶深一层，像竹竿表面的青皮。</p><small>配色建议 · 紫铜色　<i style="display:inline-block;width:28px;height:12px;background:#723D45"></i></small><br><a href="/wallpapers/?color=1">用此色做壁纸　›</a></section>
 <section id="color-2"><button class="paint" data-color="#FF461F" style="background:#FF461F" aria-label="复制朱砂色值"></button>
 <div class="row"><strong>朱砂</strong><code>#FF461F</code><button class="collect" aria-label="收藏朱砂色" aria-pressed="false">♡</button></div>
-<p>取意传统矿物颜料，常见于印泥与朱批。</p><a href="/wallpapers/?color=2">用此色做壁纸　›</a></section>
+<p>取意传统矿物颜料，常见于印泥与朱批。</p><small>配色建议 · 枣紫　<i style="display:inline-block;width:28px;height:12px;background:#69282B"></i></small><br><a href="/wallpapers/?color=2">用此色做壁纸　›</a></section>
 <section id="color-3"><button class="paint" data-color="#D6ECF0" style="background:#D6ECF0" aria-label="复制月白色值"></button>
 <div class="row"><strong>月白</strong><code>#D6ECF0</code><button class="collect" aria-label="收藏月白色" aria-pressed="false">♡</button></div>
-<p>月下带青的浅白，旧时也用作衣料色名。</p><a href="/wallpapers/?color=3">用此色做壁纸　›</a></section>
+<p>月下带青的浅白，旧时也用作衣料色名。</p><small>配色建议 · 黒紫　<i style="display:inline-block;width:28px;height:12px;background:#50262B"></i></small><br><a href="/wallpapers/?color=3">用此色做壁纸　›</a></section>
 <section id="color-4"><button class="paint" data-color="#425066" style="background:#425066" aria-label="复制黛蓝色值"></button>
 <div class="row"><strong>黛蓝</strong><code>#425066</code><button class="collect" aria-label="收藏黛蓝色" aria-pressed="false">♡</button></div>
-<p>由画眉的黛色联想到远山。</p><a href="/wallpapers/?color=4">用此色做壁纸　›</a></section>
+<p>由画眉的黛色联想到远山。</p><small>配色建议 · 棕红　<i style="display:inline-block;width:28px;height:12px;background:#7C4B40"></i></small><br><a href="/wallpapers/?color=4">用此色做壁纸　›</a></section>
 <section id="color-5"><button class="paint" data-color="#D9B611" style="background:#D9B611" aria-label="复制秋香色值"></button>
 <div class="row"><strong>秋香</strong><code>#D9B611</code><button class="collect" aria-label="收藏秋香色" aria-pressed="false">♡</button></div>
-<p>黄里微带绿意，常见于古典小说的衣饰描写。</p><a href="/wallpapers/?color=5">用此色做壁纸　›</a></section>
+<p>黄里微带绿意，常见于古典小说的衣饰描写。</p><small>配色建议 · 深釉红　<i style="display:inline-block;width:28px;height:12px;background:#773D38"></i></small><br><a href="/wallpapers/?color=5">用此色做壁纸　›</a></section>
 <section id="color-6"><button class="paint" data-color="#9D2439" style="background:#9D2439" aria-label="复制胭脂色值"></button>
 <div class="row"><strong>胭脂</strong><code>#9D2439</code><button class="collect" aria-label="收藏胭脂色" aria-pressed="false">♡</button></div>
-<p>取意古代妆饰中的红色。</p><a href="/wallpapers/?color=6">用此色做壁纸　›</a></section>
+<p>取意古代妆饰中的红色。</p><small>配色建议 · 紫扇贝色　<i style="display:inline-block;width:28px;height:12px;background:#875A72"></i></small><br><a href="/wallpapers/?color=6">用此色做壁纸　›</a></section>
 <section id="color-7"><button class="paint" data-color="#BCCD8B" style="background:#BCCD8B" aria-label="复制松花色值"></button>
 <div class="row"><strong>松花</strong><code>#BCCD8B</code><button class="collect" aria-label="收藏松花色" aria-pressed="false">♡</button></div>
-<p>松树花粉般的浅黄绿。</p><a href="/wallpapers/?color=7">用此色做壁纸　›</a></section>
+<p>松树花粉般的浅黄绿。</p><small>配色建议 · 深烟红　<i style="display:inline-block;width:28px;height:12px;background:#643441"></i></small><br><a href="/wallpapers/?color=7">用此色做壁纸　›</a></section>
 <section id="color-8"><button class="paint" data-color="#E4C478" style="background:#E4C478" aria-label="复制缃色色值"></button>
 <div class="row"><strong>缃色</strong><code>#E4C478</code><button class="collect" aria-label="收藏缃色色" aria-pressed="false">♡</button></div>
-<p>取意浅黄色丝帛，缃帙也可借指书卷。</p><a href="/wallpapers/?color=8">用此色做壁纸　›</a></section>
+<p>取意浅黄色丝帛，缃帙也可借指书卷。</p><small>配色建议 · 珈琲色　<i style="display:inline-block;width:28px;height:12px;background:#7B5650"></i></small><br><a href="/wallpapers/?color=8">用此色做壁纸　›</a></section>
 <section id="color-9"><button class="paint" data-color="#C4A1AE" style="background:#C4A1AE" aria-label="复制藕荷色值"></button>
 <div class="row"><strong>藕荷</strong><code>#C4A1AE</code><button class="collect" aria-label="收藏藕荷色" aria-pressed="false">♡</button></div>
-<p>带灰的浅紫红，取意荷花与藕节。</p><a href="/wallpapers/?color=9">用此色做壁纸　›</a></section>
+<p>带灰的浅紫红，取意荷花与藕节。</p><small>配色建议 · 豆棕　<i style="display:inline-block;width:28px;height:12px;background:#795253"></i></small><br><a href="/wallpapers/?color=9">用此色做壁纸　›</a></section>
 <section id="color-10"><button class="paint" data-color="#4D9078" style="background:#4D9078" aria-label="复制石绿色值"></button>
 <div class="row"><strong>石绿</strong><code>#4D9078</code><button class="collect" aria-label="收藏石绿色" aria-pressed="false">♡</button></div>
-<p>取意青绿山水画里的矿物绿色。</p><a href="/wallpapers/?color=10">用此色做壁纸　›</a></section>
+<p>取意青绿山水画里的矿物绿色。</p><small>配色建议 · 罗汉果色　<i style="display:inline-block;width:28px;height:12px;background:#7B563F"></i></small><br><a href="/wallpapers/?color=10">用此色做壁纸　›</a></section>
 <section id="color-11"><button class="paint" data-color="#356394" style="background:#356394" aria-label="复制石青色值"></button>
 <div class="row"><strong>石青</strong><code>#356394</code><button class="collect" aria-label="收藏石青色" aria-pressed="false">♡</button></div>
-<p>取意传统青绿山水中的蓝色颜料。</p><a href="/wallpapers/?color=11">用此色做壁纸　›</a></section>
+<p>取意传统青绿山水中的蓝色颜料。</p><small>配色建议 · 深栗色　<i style="display:inline-block;width:28px;height:12px;background:#6F5750"></i></small><br><a href="/wallpapers/?color=11">用此色做壁纸　›</a></section>
 <section id="color-12"><button class="paint" data-color="#873D40" style="background:#873D40" aria-label="复制绛色色值"></button>
 <div class="row"><strong>绛色</strong><code>#873D40</code><button class="collect" aria-label="收藏绛色色" aria-pressed="false">♡</button></div>
-<p>深沉的红，古人用以形容染过的丝帛。</p><a href="/wallpapers/?color=12">用此色做壁纸　›</a></section>
+<p>深沉的红，古人用以形容染过的丝帛。</p><small>配色建议 · 醤色　<i style="display:inline-block;width:28px;height:12px;background:#725338"></i></small><br><a href="/wallpapers/?color=12">用此色做壁纸　›</a></section>
 <section id="color-13"><button class="paint" data-color="#F4CD50" style="background:#F4CD50" aria-label="复制藤黄色值"></button>
 <div class="row"><strong>藤黄</strong><code>#F4CD50</code><button class="collect" aria-label="收藏藤黄色" aria-pressed="false">♡</button></div>
-<p>取意国画用的植物性黄色颜料。</p><a href="/wallpapers/?color=13">用此色做壁纸　›</a></section>
+<p>取意国画用的植物性黄色颜料。</p><small>配色建议 · 深褐色　<i style="display:inline-block;width:28px;height:12px;background:#55473B"></i></small><br><a href="/wallpapers/?color=13">用此色做壁纸　›</a></section>
 <section id="color-14"><button class="paint" data-color="#354752" style="background:#354752" aria-label="复制鸦青色值"></button>
 <div class="row"><strong>鸦青</strong><code>#354752</code><button class="collect" aria-label="收藏鸦青色" aria-pressed="false">♡</button></div>
-<p>乌鸦羽毛在日光下泛出的蓝青。</p><a href="/wallpapers/?color=14">用此色做壁纸　›</a></section>
+<p>乌鸦羽毛在日光下泛出的蓝青。</p><small>配色建议 · 绛紫　<i style="display:inline-block;width:28px;height:12px;background:#704D4E"></i></small><br><a href="/wallpapers/?color=14">用此色做壁纸　›</a></section>
 <section id="color-15"><button class="paint" data-color="#365747" style="background:#365747" aria-label="复制松柏色值"></button>
 <div class="row"><strong>松柏</strong><code>#365747</code><button class="collect" aria-label="收藏松柏色" aria-pressed="false">♡</button></div>
-<p>取自冬日常青的松针与柏叶。</p><a href="/wallpapers/?color=15">用此色做壁纸　›</a></section>
+<p>取自冬日常青的松针与柏叶。</p><small>配色建议 · 深烟　<i style="display:inline-block;width:28px;height:12px;background:#5A4C4C"></i></small><br><a href="/wallpapers/?color=15">用此色做壁纸　›</a></section>
 <section id="color-16"><button class="paint" data-color="#EA8098" style="background:#EA8098" aria-label="复制桃红色值"></button>
 <div class="row"><strong>桃红</strong><code>#EA8098</code><button class="collect" aria-label="收藏桃红色" aria-pressed="false">♡</button></div>
-<p>盛春桃花瓣上的明快粉红。</p><a href="/wallpapers/?color=16">用此色做壁纸　›</a></section>
+<p>盛春桃花瓣上的明快粉红。</p><small>配色建议 · 茄皮紫　<i style="display:inline-block;width:28px;height:12px;background:#674950"></i></small><br><a href="/wallpapers/?color=16">用此色做壁纸　›</a></section>
 <section id="color-17"><button class="paint" data-color="#F4E39D" style="background:#F4E39D" aria-label="复制鹅黄色值"></button>
 <div class="row"><strong>鹅黄</strong><code>#F4E39D</code><button class="collect" aria-label="收藏鹅黄色" aria-pressed="false">♡</button></div>
-<p>雏鹅绒毛般的柔黄。</p><a href="/wallpapers/?color=17">用此色做壁纸　›</a></section>
+<p>雏鹅绒毛般的柔黄。</p><small>配色建议 · 烟栗色　<i style="display:inline-block;width:28px;height:12px;background:#544847"></i></small><br><a href="/wallpapers/?color=17">用此色做壁纸　›</a></section>
 <section id="color-18"><button class="paint" data-color="#98BA73" style="background:#98BA73" aria-label="复制葱绿色值"></button>
 <div class="row"><strong>葱绿</strong><code>#98BA73</code><button class="collect" aria-label="收藏葱绿色" aria-pressed="false">♡</button></div>
-<p>春葱嫩叶的鲜绿。</p><a href="/wallpapers/?color=18">用此色做壁纸　›</a></section>
+<p>春葱嫩叶的鲜绿。</p><small>配色建议 · 将校呢　<i style="display:inline-block;width:28px;height:12px;background:#241D00"></i></small><br><a href="/wallpapers/?color=18">用此色做壁纸　›</a></section>
 <section id="color-19"><button class="paint" data-color="#F6B859" style="background:#F6B859" aria-label="复制杏黄色值"></button>
 <div class="row"><strong>杏黄</strong><code>#F6B859</code><button class="collect" aria-label="收藏杏黄色" aria-pressed="false">♡</button></div>
-<p>杏果将熟时偏橙的暖黄。</p><a href="/wallpapers/?color=19">用此色做壁纸　›</a></section>
+<p>杏果将熟时偏橙的暖黄。</p><small>配色建议 · 中棕灰　<i style="display:inline-block;width:28px;height:12px;background:#A9987C"></i></small><br><a href="/wallpapers/?color=19">用此色做壁纸　›</a></section>
 <section id="color-20"><button class="paint" data-color="#B0A6CB" style="background:#B0A6CB" aria-label="复制雪青色值"></button>
 <div class="row"><strong>雪青</strong><code>#B0A6CB</code><button class="collect" aria-label="收藏雪青色" aria-pressed="false">♡</button></div>
-<p>雪影里微带蓝调的浅紫。</p><a href="/wallpapers/?color=20">用此色做壁纸　›</a></section>
+<p>雪影里微带蓝调的浅紫。</p><small>配色建议 · 姜黄　<i style="display:inline-block;width:28px;height:12px;background:#B49436"></i></small><br><a href="/wallpapers/?color=20">用此色做壁纸　›</a></section>
 <section id="color-21"><button class="paint" data-color="#F4F0E4" style="background:#F4F0E4" aria-label="复制茶白色值"></button>
 <div class="row"><strong>茶白</strong><code>#F4F0E4</code><button class="collect" aria-label="收藏茶白色" aria-pressed="false">♡</button></div>
-<p>如浅色茶花的温润白。</p><a href="/wallpapers/?color=21">用此色做壁纸　›</a></section>
+<p>如浅色茶花的温润白。</p><small>配色建议 · 新芽色　<i style="display:inline-block;width:28px;height:12px;background:#B4A761"></i></small><br><a href="/wallpapers/?color=21">用此色做壁纸　›</a></section>
 <section id="color-22"><button class="paint" data-color="#EDB2B7" style="background:#EDB2B7" aria-label="复制水红色值"></button>
 <div class="row"><strong>水红</strong><code>#EDB2B7</code><button class="collect" aria-label="收藏水红色" aria-pressed="false">♡</button></div>
-<p>像红颜料被清水轻轻化开。</p><a href="/wallpapers/?color=22">用此色做壁纸　›</a></section>
+<p>像红颜料被清水轻轻化开。</p><small>配色建议 · 卡其黄　<i style="display:inline-block;width:28px;height:12px;background:#D5B884"></i></small><br><a href="/wallpapers/?color=22">用此色做壁纸　›</a></section>
 <section id="color-23"><button class="paint" data-color="#302C33" style="background:#302C33" aria-label="复制玄色色值"></button>
 <div class="row"><strong>玄色</strong><code>#302C33</code><button class="collect" aria-label="收藏玄色色" aria-pressed="false">♡</button></div>
-<p>深暗近黑，略带红意，古代衣冠色名。</p><a href="/wallpapers/?color=23">用此色做壁纸　›</a></section></div>
+<p>深暗近黑，略带红意，古代衣冠色名。</p><small>配色建议 · 石黄　<i style="display:inline-block;width:28px;height:12px;background:#F2C04D"></i></small><br><a href="/wallpapers/?color=23">用此色做壁纸　›</a></section>
+<section id="color-24"><button class="paint" data-color="#EAC0CE" style="background:#EAC0CE" aria-label="复制粉凤仙色值"></button>
+<div class="row"><strong>粉凤仙</strong><code>#EAC0CE</code><button class="collect" aria-label="收藏粉凤仙色" aria-pressed="false">♡</button></div>
+<p>fěn fèng xiān · chinese-colors</p><small>配色建议 · 乳棕　<i style="display:inline-block;width:28px;height:12px;background:#C9B481"></i></small><br><a href="/wallpapers/?color=24">用此色做壁纸　›</a></section>
+<section id="color-25"><button class="paint" data-color="#E5B8C3" style="background:#E5B8C3" aria-label="复制浅粉色值"></button>
+<div class="row"><strong>浅粉</strong><code>#E5B8C3</code><button class="collect" aria-label="收藏浅粉色" aria-pressed="false">♡</button></div>
+<p>qiǎn fěn · chinese-colors</p><small>配色建议 · 乳灰　<i style="display:inline-block;width:28px;height:12px;background:#C5BBA3"></i></small><br><a href="/wallpapers/?color=25">用此色做壁纸　›</a></section>
+<section id="color-26"><button class="paint" data-color="#E8AFC5" style="background:#E8AFC5" aria-label="复制淡粉色值"></button>
+<div class="row"><strong>淡粉</strong><code>#E8AFC5</code><button class="collect" aria-label="收藏淡粉色" aria-pressed="false">♡</button></div>
+<p>dàn fěn · chinese-colors</p><small>配色建议 · 蝋黄　<i style="display:inline-block;width:28px;height:12px;background:#EBE1BD"></i></small><br><a href="/wallpapers/?color=26">用此色做壁纸　›</a></section>
+<section id="color-27"><button class="paint" data-color="#EEA5D1" style="background:#EEA5D1" aria-label="复制紫薇花色值"></button>
+<div class="row"><strong>紫薇花</strong><code>#EEA5D1</code><button class="collect" aria-label="收藏紫薇花色" aria-pressed="false">♡</button></div>
+<p>zǐ wéi huā · chinese-colors</p><small>配色建议 · 深银灰　<i style="display:inline-block;width:28px;height:12px;background:#B2AE9B"></i></small><br><a href="/wallpapers/?color=27">用此色做壁纸　›</a></section>
+<section id="color-28"><button class="paint" data-color="#E18DAC" style="background:#E18DAC" aria-label="复制暗粉色值"></button>
+<div class="row"><strong>暗粉</strong><code>#E18DAC</code><button class="collect" aria-label="收藏暗粉色" aria-pressed="false">♡</button></div>
+<p>àn fěn · chinese-colors</p><small>配色建议 · 米灰　<i style="display:inline-block;width:28px;height:12px;background:#C5BFAD"></i></small><br><a href="/wallpapers/?color=28">用此色做壁纸　›</a></section>
+<section id="color-29"><button class="paint" data-color="#EB7FAF" style="background:#EB7FAF" aria-label="复制荷花红色值"></button>
+<div class="row"><strong>荷花红</strong><code>#EB7FAF</code><button class="collect" aria-label="收藏荷花红色" aria-pressed="false">♡</button></div>
+<p>hé huā hóng · chinese-colors</p><small>配色建议 · 牙黄　<i style="display:inline-block;width:28px;height:12px;background:#EBE1B2"></i></small><br><a href="/wallpapers/?color=29">用此色做壁纸　›</a></section>
+<section id="color-30"><button class="paint" data-color="#C3A6CB" style="background:#C3A6CB" aria-label="复制紫水晶色值"></button>
+<div class="row"><strong>紫水晶</strong><code>#C3A6CB</code><button class="collect" aria-label="收藏紫水晶色" aria-pressed="false">♡</button></div>
+<p>zǐ shǔi jīng · chinese-colors</p><small>配色建议 · 枝黄　<i style="display:inline-block;width:28px;height:12px;background:#DBC7A6"></i></small><br><a href="/wallpapers/?color=30">用此色做壁纸　›</a></section>
+<section id="color-31"><button class="paint" data-color="#AB96C5" style="background:#AB96C5" aria-label="复制浅石英紫色值"></button>
+<div class="row"><strong>浅石英紫</strong><code>#AB96C5</code><button class="collect" aria-label="收藏浅石英紫色" aria-pressed="false">♡</button></div>
+<p>qiǎn shí yīng zǐ · chinese-colors</p><small>配色建议 · 丹东石　<i style="display:inline-block;width:28px;height:12px;background:#D7C16B"></i></small><br><a href="/wallpapers/?color=31">用此色做壁纸　›</a></section>
+<section id="color-32"><button class="paint" data-color="#D294D3" style="background:#D294D3" aria-label="复制浅凤仙紫色值"></button>
+<div class="row"><strong>浅凤仙紫</strong><code>#D294D3</code><button class="collect" aria-label="收藏浅凤仙紫色" aria-pressed="false">♡</button></div>
+<p>qiǎn fèng xiān zǐ · chinese-colors</p><small>配色建议 · 黄金色　<i style="display:inline-block;width:28px;height:12px;background:#CCCC66"></i></small><br><a href="/wallpapers/?color=32">用此色做壁纸　›</a></section>
+<section id="color-33"><button class="paint" data-color="#A381BA" style="background:#A381BA" aria-label="复制木槿紫色值"></button>
+<div class="row"><strong>木槿紫</strong><code>#A381BA</code><button class="collect" aria-label="收藏木槿紫色" aria-pressed="false">♡</button></div>
+<p>mù jǐn zǐ · chinese-colors</p><small>配色建议 · 蛋黄　<i style="display:inline-block;width:28px;height:12px;background:#E7B55B"></i></small><br><a href="/wallpapers/?color=33">用此色做壁纸　›</a></section>
+<section id="color-34"><button class="paint" data-color="#DE7AB1" style="background:#DE7AB1" aria-label="复制长春花色色值"></button>
+<div class="row"><strong>长春花色</strong><code>#DE7AB1</code><button class="collect" aria-label="收藏长春花色色" aria-pressed="false">♡</button></div>
+<p>cháng chūn huā sè · chinese-colors</p><small>配色建议 · 槐黄　<i style="display:inline-block;width:28px;height:12px;background:#EFE452"></i></small><br><a href="/wallpapers/?color=34">用此色做壁纸　›</a></section>
+<section id="color-35"><button class="paint" data-color="#9C6680" style="background:#9C6680" aria-label="复制洋葱紫色值"></button>
+<div class="row"><strong>洋葱紫</strong><code>#9C6680</code><button class="collect" aria-label="收藏洋葱紫色" aria-pressed="false">♡</button></div>
+<p>yáng cōng zǐ · chinese-colors</p><small>配色建议 · 明黄　<i style="display:inline-block;width:28px;height:12px;background:#F0C649"></i></small><br><a href="/wallpapers/?color=35">用此色做壁纸　›</a></section>
+<section id="color-36"><button class="paint" data-color="#732E7E" style="background:#732E7E" aria-label="复制紫罗蓝色值"></button>
+<div class="row"><strong>紫罗蓝</strong><code>#732E7E</code><button class="collect" aria-label="收藏紫罗蓝色" aria-pressed="false">♡</button></div>
+<p>zǐ luó lán · chinese-colors</p><small>配色建议 · 丝瓜花黄　<i style="display:inline-block;width:28px;height:12px;background:#F7D550"></i></small><br><a href="/wallpapers/?color=36">用此色做壁纸　›</a></section>
+<section id="color-37"><button class="paint" data-color="#423171" style="background:#423171" aria-label="复制龙胆紫色值"></button>
+<div class="row"><strong>龙胆紫</strong><code>#423171</code><button class="collect" aria-label="收藏龙胆紫色" aria-pressed="false">♡</button></div>
+<p>lóng dǎn zǐ · chinese-colors</p><small>配色建议 · 嫩姜黄　<i style="display:inline-block;width:28px;height:12px;background:#E2BD3B"></i></small><br><a href="/wallpapers/?color=37">用此色做壁纸　›</a></section>
+<section id="color-38"><button class="paint" data-color="#79485A" style="background:#79485A" aria-label="复制雪紫色值"></button>
+<div class="row"><strong>雪紫</strong><code>#79485A</code><button class="collect" aria-label="收藏雪紫色" aria-pressed="false">♡</button></div>
+<p>xuě zǐ · chinese-colors</p><small>配色建议 · 甘草黄　<i style="display:inline-block;width:28px;height:12px;background:#E4CF8E"></i></small><br><a href="/wallpapers/?color=38">用此色做壁纸　›</a></section>
+<section id="color-39"><button class="paint" data-color="#C76079" style="background:#C76079" aria-label="复制红莲灰色值"></button>
+<div class="row"><strong>红莲灰</strong><code>#C76079</code><button class="collect" aria-label="收藏红莲灰色" aria-pressed="false">♡</button></div>
+<p>hóng lián hūi · chinese-colors</p><small>配色建议 · 小鶏黄　<i style="display:inline-block;width:28px;height:12px;background:#E3D289"></i></small><br><a href="/wallpapers/?color=39">用此色做壁纸　›</a></section>
+<section id="color-40"><button class="paint" data-color="#D3547E" style="background:#D3547E" aria-label="复制艶粉色值"></button>
+<div class="row"><strong>艶粉</strong><code>#D3547E</code><button class="collect" aria-label="收藏艶粉色" aria-pressed="false">♡</button></div>
+<p>yàn fěn · chinese-colors</p><small>配色建议 · 芽灰　<i style="display:inline-block;width:28px;height:12px;background:#CCC3AA"></i></small><br><a href="/wallpapers/?color=40">用此色做壁纸　›</a></section>
+<section id="color-41"><button class="paint" data-color="#A54358" style="background:#A54358" aria-label="复制紫粉色值"></button>
+<div class="row"><strong>紫粉</strong><code>#A54358</code><button class="collect" aria-label="收藏紫粉色" aria-pressed="false">♡</button></div>
+<p>zǐ fěn · chinese-colors</p><small>配色建议 · 柠檬黄　<i style="display:inline-block;width:28px;height:12px;background:#E9DB39"></i></small><br><a href="/wallpapers/?color=41">用此色做壁纸　›</a></section>
+<section id="color-42"><button class="paint" data-color="#A52664" style="background:#A52664" aria-label="复制鶏冠花红色值"></button>
+<div class="row"><strong>鶏冠花红</strong><code>#A52664</code><button class="collect" aria-label="收藏鶏冠花红色" aria-pressed="false">♡</button></div>
+<p>jī guān huā hóng · chinese-colors</p><small>配色建议 · 杨桃色　<i style="display:inline-block;width:28px;height:12px;background:#D4D570"></i></small><br><a href="/wallpapers/?color=42">用此色做壁纸　›</a></section>
+<section id="color-43"><button class="paint" data-color="#95509F" style="background:#95509F" aria-label="复制青莲紫色值"></button>
+<div class="row"><strong>青莲紫</strong><code>#95509F</code><button class="collect" aria-label="收藏青莲紫色" aria-pressed="false">♡</button></div>
+<p>qīng lián zǐ · chinese-colors</p><small>配色建议 · 淡黄　<i style="display:inline-block;width:28px;height:12px;background:#EAE3B3"></i></small><br><a href="/wallpapers/?color=43">用此色做壁纸　›</a></section>
+<section id="color-44"><button class="paint" data-color="#A22076" style="background:#A22076" aria-label="复制牵牛紫色值"></button>
+<div class="row"><strong>牵牛紫</strong><code>#A22076</code><button class="collect" aria-label="收藏牵牛紫色" aria-pressed="false">♡</button></div>
+<p>qiān níu zǐ · chinese-colors</p><small>配色建议 · 淡米色　<i style="display:inline-block;width:28px;height:12px;background:#E9E6C5"></i></small><br><a href="/wallpapers/?color=44">用此色做壁纸　›</a></section>
+<section id="color-45"><button class="paint" data-color="#A71368" style="background:#A71368" aria-label="复制品红色值"></button>
+<div class="row"><strong>品红</strong><code>#A71368</code><button class="collect" aria-label="收藏品红色" aria-pressed="false">♡</button></div>
+<p>pǐn hóng · chinese-colors</p><small>配色建议 · 胡粉　<i style="display:inline-block;width:28px;height:12px;background:#EBE8DB"></i></small><br><a href="/wallpapers/?color=45">用此色做壁纸　›</a></section>
+<section id="color-46"><button class="paint" data-color="#AE506B" style="background:#AE506B" aria-label="复制苏木色色值"></button>
+<div class="row"><strong>苏木色</strong><code>#AE506B</code><button class="collect" aria-label="收藏苏木色色" aria-pressed="false">♡</button></div>
+<p>sū mù sè · chinese-colors</p><small>配色建议 · 蛤粉　<i style="display:inline-block;width:28px;height:12px;background:#EDEADC"></i></small><br><a href="/wallpapers/?color=46">用此色做壁纸　›</a></section>
+<section id="color-47"><button class="paint" data-color="#973444" style="background:#973444" aria-label="复制玫瑰红色值"></button>
+<div class="row"><strong>玫瑰红</strong><code>#973444</code><button class="collect" aria-label="收藏玫瑰红色" aria-pressed="false">♡</button></div>
+<p>méi gūi hóng · chinese-colors</p><small>配色建议 · 立徳粉　<i style="display:inline-block;width:28px;height:12px;background:#EDEBE0"></i></small><br><a href="/wallpapers/?color=47">用此色做壁纸　›</a></section>
+<section id="color-48"><button class="paint" data-color="#793D56" style="background:#793D56" aria-label="复制玫瑰灰色值"></button>
+<div class="row"><strong>玫瑰灰</strong><code>#793D56</code><button class="collect" aria-label="收藏玫瑰灰色" aria-pressed="false">♡</button></div>
+<p>méi gūi hūi · chinese-colors</p><small>配色建议 · 牙绿　<i style="display:inline-block;width:28px;height:12px;background:#D9E396"></i></small><br><a href="/wallpapers/?color=48">用此色做壁纸　›</a></section>
+<section id="color-49"><button class="paint" data-color="#952E3A" style="background:#952E3A" aria-label="复制臙脂色值"></button>
+<div class="row"><strong>臙脂</strong><code>#952E3A</code><button class="collect" aria-label="收藏臙脂色" aria-pressed="false">♡</button></div>
+<p>yān zhī · chinese-colors</p><small>配色建议 · 苦瓜绿　<i style="display:inline-block;width:28px;height:12px;background:#CDDB8F"></i></small><br><a href="/wallpapers/?color=49">用此色做壁纸　›</a></section>
+<section id="color-50"><button class="paint" data-color="#AF5E53" style="background:#AF5E53" aria-label="复制辰沙色值"></button>
+<div class="row"><strong>辰沙</strong><code>#AF5E53</code><button class="collect" aria-label="收藏辰沙色" aria-pressed="false">♡</button></div>
+<p>chén shā · chinese-colors</p><small>配色建议 · 草黄　<i style="display:inline-block;width:28px;height:12px;background:#DBCE54"></i></small><br><a href="/wallpapers/?color=50">用此色做壁纸　›</a></section>
+<section id="color-51"><button class="paint" data-color="#AA4D3D" style="background:#AA4D3D" aria-label="复制砖红色值"></button>
+<div class="row"><strong>砖红</strong><code>#AA4D3D</code><button class="collect" aria-label="收藏砖红色" aria-pressed="false">♡</button></div>
+<p>zhuān hóng · chinese-colors</p><small>配色建议 · 枯绿　<i style="display:inline-block;width:28px;height:12px;background:#B7B278"></i></small><br><a href="/wallpapers/?color=51">用此色做壁纸　›</a></section>
+<section id="color-52"><button class="paint" data-color="#A4414F" style="background:#A4414F" aria-label="复制殷红色值"></button>
+<div class="row"><strong>殷红</strong><code>#A4414F</code><button class="collect" aria-label="收藏殷红色" aria-pressed="false">♡</button></div>
+<p>yīn hóng · chinese-colors</p><small>配色建议 · 嫩草绿　<i style="display:inline-block;width:28px;height:12px;background:#7EA174"></i></small><br><a href="/wallpapers/?color=52">用此色做壁纸　›</a></section>
+<section id="color-53"><button class="paint" data-color="#C56978" style="background:#C56978" aria-label="复制银红色值"></button>
+<div class="row"><strong>银红</strong><code>#C56978</code><button class="collect" aria-label="收藏银红色" aria-pressed="false">♡</button></div>
+<p>yín hóng · chinese-colors</p><small>配色建议 · 浅草绿　<i style="display:inline-block;width:28px;height:12px;background:#ABCC89"></i></small><br><a href="/wallpapers/?color=53">用此色做壁纸　›</a></section>
+<section id="color-54"><button class="paint" data-color="#C17886" style="background:#C17886" aria-label="复制肉红色值"></button>
+<div class="row"><strong>肉红</strong><code>#C17886</code><button class="collect" aria-label="收藏肉红色" aria-pressed="false">♡</button></div>
+<p>ròu hóng · chinese-colors</p><small>配色建议 · 铜绿色　<i style="display:inline-block;width:28px;height:12px;background:#A5B795"></i></small><br><a href="/wallpapers/?color=54">用此色做壁纸　›</a></section>
+<section id="color-55"><button class="paint" data-color="#C35655" style="background:#C35655" aria-label="复制妃红色值"></button>
+<div class="row"><strong>妃红</strong><code>#C35655</code><button class="collect" aria-label="收藏妃红色" aria-pressed="false">♡</button></div>
+<p>fēi hóng · chinese-colors</p><small>配色建议 · 青豆色　<i style="display:inline-block;width:28px;height:12px;background:#9BAE86"></i></small><br><a href="/wallpapers/?color=55">用此色做壁纸　›</a></section>
+<section id="color-56"><button class="paint" data-color="#C43739" style="background:#C43739" aria-label="复制猩红色值"></button>
+<div class="row"><strong>猩红</strong><code>#C43739</code><button class="collect" aria-label="收藏猩红色" aria-pressed="false">♡</button></div>
+<p>xīng hóng · chinese-colors</p><small>配色建议 · 黄绿　<i style="display:inline-block;width:28px;height:12px;background:#94A657"></i></small><br><a href="/wallpapers/?color=56">用此色做壁纸　›</a></section>
+<section id="color-57"><button class="paint" data-color="#A03E28" style="background:#A03E28" aria-label="复制血红色值"></button>
+<div class="row"><strong>血红</strong><code>#A03E28</code><button class="collect" aria-label="收藏血红色" aria-pressed="false">♡</button></div>
+<p>xiě hóng · chinese-colors</p><small>配色建议 · 深芽绿　<i style="display:inline-block;width:28px;height:12px;background:#8C9636"></i></small><br><a href="/wallpapers/?color=57">用此色做壁纸　›</a></section>
+<section id="color-58"><button class="paint" data-color="#BB1C33" style="background:#BB1C33" aria-label="复制月季红色值"></button>
+<div class="row"><strong>月季红</strong><code>#BB1C33</code><button class="collect" aria-label="收藏月季红色" aria-pressed="false">♡</button></div>
+<p>yuè jì hóng · chinese-colors</p><small>配色建议 · 夜绿色　<i style="display:inline-block;width:28px;height:12px;background:#5A715F"></i></small><br><a href="/wallpapers/?color=58">用此色做壁纸　›</a></section>
+<section id="color-59"><button class="paint" data-color="#B31F45" style="background:#B31F45" aria-label="复制茉莉花红色值"></button>
+<div class="row"><strong>茉莉花红</strong><code>#B31F45</code><button class="collect" aria-label="收藏茉莉花红色" aria-pressed="false">♡</button></div>
+<p>mò lì huā hóng · chinese-colors</p><small>配色建议 · 军绿　<i style="display:inline-block;width:28px;height:12px;background:#CAD4BA"></i></small><br><a href="/wallpapers/?color=59">用此色做壁纸　›</a></section>
+<section id="color-60"><button class="paint" data-color="#C5283D" style="background:#C5283D" aria-label="复制乌罗松红色值"></button>
+<div class="row"><strong>乌罗松红</strong><code>#C5283D</code><button class="collect" aria-label="收藏乌罗松红色" aria-pressed="false">♡</button></div>
+<p>wū luó sōng hóng · chinese-colors</p><small>配色建议 · 苍绿　<i style="display:inline-block;width:28px;height:12px;background:#4E5F45"></i></small><br><a href="/wallpapers/?color=60">用此色做壁纸　›</a></section>
+<section id="color-61"><button class="paint" data-color="#D13559" style="background:#D13559" aria-label="复制银星海棠色值"></button>
+<div class="row"><strong>银星海棠</strong><code>#D13559</code><button class="collect" aria-label="收藏银星海棠色" aria-pressed="false">♡</button></div>
+<p>yín xīng hǎi táng · chinese-colors</p><small>配色建议 · 橄榄绿　<i style="display:inline-block;width:28px;height:12px;background:#6A6834"></i></small><br><a href="/wallpapers/?color=61">用此色做壁纸　›</a></section>
+<section id="color-62"><button class="paint" data-color="#BC343C" style="background:#BC343C" aria-label="复制象牙红色值"></button>
+<div class="row"><strong>象牙红</strong><code>#BC343C</code><button class="collect" aria-label="收藏象牙红色" aria-pressed="false">♡</button></div>
+<p>xiàng yá hóng · chinese-colors</p><small>配色建议 · 冬瓜绿　<i style="display:inline-block;width:28px;height:12px;background:#519670"></i></small><br><a href="/wallpapers/?color=62">用此色做壁纸　›</a></section>
+<section id="color-63"><button class="paint" data-color="#935458" style="background:#935458" aria-label="复制曙红色值"></button>
+<div class="row"><strong>曙红</strong><code>#935458</code><button class="collect" aria-label="收藏曙红色" aria-pressed="false">♡</button></div>
+<p>shù hóng · chinese-colors</p><small>配色建议 · 荷茎绿　<i style="display:inline-block;width:28px;height:12px;background:#96BB8F"></i></small><br><a href="/wallpapers/?color=63">用此色做壁纸　›</a></section>
+<section id="color-64"><button class="paint" data-color="#B80233" style="background:#B80233" aria-label="复制牡丹红色值"></button>
+<div class="row"><strong>牡丹红</strong><code>#B80233</code><button class="collect" aria-label="收藏牡丹红色" aria-pressed="false">♡</button></div>
+<p>mǔ dān hóng · chinese-colors</p><small>配色建议 · 绿琉璃色　<i style="display:inline-block;width:28px;height:12px;background:#4F7E57"></i></small><br><a href="/wallpapers/?color=64">用此色做壁纸　›</a></section>
+<section id="color-65"><button class="paint" data-color="#CC3536" style="background:#CC3536" aria-label="复制艶红色值"></button>
+<div class="row"><strong>艶红</strong><code>#CC3536</code><button class="collect" aria-label="收藏艶红色" aria-pressed="false">♡</button></div>
+<p>yàn hóng · chinese-colors</p><small>配色建议 · 嫩葱绿　<i style="display:inline-block;width:28px;height:12px;background:#93B469"></i></small><br><a href="/wallpapers/?color=65">用此色做壁纸　›</a></section>
+<section id="color-66"><button class="paint" data-color="#CF292F" style="background:#CF292F" aria-label="复制蕉红色色值"></button>
+<div class="row"><strong>蕉红色</strong><code>#CF292F</code><button class="collect" aria-label="收藏蕉红色色" aria-pressed="false">♡</button></div>
+<p>jiāo hóng sè · chinese-colors</p><small>配色建议 · 鹦鹉绿　<i style="display:inline-block;width:28px;height:12px;background:#008E59"></i></small><br><a href="/wallpapers/?color=66">用此色做壁纸　›</a></section>
+<section id="color-67"><button class="paint" data-color="#D15D5E" style="background:#D15D5E" aria-label="复制银朱色值"></button>
+<div class="row"><strong>银朱</strong><code>#D15D5E</code><button class="collect" aria-label="收藏银朱色" aria-pressed="false">♡</button></div>
+<p>yín zhū · chinese-colors</p><small>配色建议 · 翠绿　<i style="display:inline-block;width:28px;height:12px;background:#006E5F"></i></small><br><a href="/wallpapers/?color=67">用此色做壁纸　›</a></section>
+<section id="color-68"><button class="paint" data-color="#C6574B" style="background:#C6574B" aria-label="复制二朱色值"></button>
+<div class="row"><strong>二朱</strong><code>#C6574B</code><button class="collect" aria-label="收藏二朱色" aria-pressed="false">♡</button></div>
+<p>èr zhū · chinese-colors</p><small>配色建议 · 湖绿　<i style="display:inline-block;width:28px;height:12px;background:#46817E"></i></small><br><a href="/wallpapers/?color=68">用此色做壁纸　›</a></section>
+<section id="color-69"><button class="paint" data-color="#E35C3E" style="background:#E35C3E" aria-label="复制朱膘色值"></button>
+<div class="row"><strong>朱膘</strong><code>#E35C3E</code><button class="collect" aria-label="收藏朱膘色" aria-pressed="false">♡</button></div>
+<p>zhū piǎo · chinese-colors</p><small>配色建议 · 粗孔雀绿　<i style="display:inline-block;width:28px;height:12px;background:#168570"></i></small><br><a href="/wallpapers/?color=69">用此色做壁纸　›</a></section>
+<section id="color-70"><button class="paint" data-color="#EB652D" style="background:#EB652D" aria-label="复制章丹色值"></button>
+<div class="row"><strong>章丹</strong><code>#EB652D</code><button class="collect" aria-label="收藏章丹色" aria-pressed="false">♡</button></div>
+<p>zhāng dān · chinese-colors</p><small>配色建议 · 深绿宝石　<i style="display:inline-block;width:28px;height:12px;background:#2F8F6D"></i></small><br><a href="/wallpapers/?color=70">用此色做壁纸　›</a></section>
+<section id="color-71"><button class="paint" data-color="#C4473D" style="background:#C4473D" aria-label="复制蕃茄红色值"></button>
+<div class="row"><strong>蕃茄红</strong><code>#C4473D</code><button class="collect" aria-label="收藏蕃茄红色" aria-pressed="false">♡</button></div>
+<p>fán qié hóng · chinese-colors</p><small>配色建议 · 灰绿　<i style="display:inline-block;width:28px;height:12px;background:#5C8987"></i></small><br><a href="/wallpapers/?color=71">用此色做壁纸　›</a></section>
+<section id="color-72"><button class="paint" data-color="#D54B44" style="background:#D54B44" aria-label="复制榴花红色值"></button>
+<div class="row"><strong>榴花红</strong><code>#D54B44</code><button class="collect" aria-label="收藏榴花红色" aria-pressed="false">♡</button></div>
+<p>líu huā hóng · chinese-colors</p><small>配色建议 · 冬绿　<i style="display:inline-block;width:28px;height:12px;background:#68927D"></i></small><br><a href="/wallpapers/?color=72">用此色做壁纸　›</a></section>
+<section id="color-73"><button class="paint" data-color="#ED7A3D" style="background:#ED7A3D" aria-label="复制柿子色色值"></button>
+<div class="row"><strong>柿子色</strong><code>#ED7A3D</code><button class="collect" aria-label="收藏柿子色色" aria-pressed="false">♡</button></div>
+<p>shì zǐ sè · chinese-colors</p><small>配色建议 · 巴黎绿　<i style="display:inline-block;width:28px;height:12px;background:#00B483"></i></small><br><a href="/wallpapers/?color=73">用此色做壁纸　›</a></section>
+<section id="color-74"><button class="paint" data-color="#E7693F" style="background:#E7693F" aria-label="复制桔红色值"></button>
+<div class="row"><strong>桔红</strong><code>#E7693F</code><button class="collect" aria-label="收藏桔红色" aria-pressed="false">♡</button></div>
+<p>jié hóng · chinese-colors</p><small>配色建议 · 果绿　<i style="display:inline-block;width:28px;height:12px;background:#8AC28E"></i></small><br><a href="/wallpapers/?color=74">用此色做壁纸　›</a></section>
+<section id="color-75"><button class="paint" data-color="#E8853B" style="background:#E8853B" aria-label="复制桔黄色值"></button>
+<div class="row"><strong>桔黄</strong><code>#E8853B</code><button class="collect" aria-label="收藏桔黄色" aria-pressed="false">♡</button></div>
+<p>jié huáng · chinese-colors</p><small>配色建议 · 玉绿　<i style="display:inline-block;width:28px;height:12px;background:#88D5B9"></i></small><br><a href="/wallpapers/?color=75">用此色做壁纸　›</a></section>
+<section id="color-76"><button class="paint" data-color="#E9745A" style="background:#E9745A" aria-label="复制红扇贝色色值"></button>
+<div class="row"><strong>红扇贝色</strong><code>#E9745A</code><button class="collect" aria-label="收藏红扇贝色色" aria-pressed="false">♡</button></div>
+<p>hóng shàn bèi sè · chinese-colors</p><small>配色建议 · 果灰　<i style="display:inline-block;width:28px;height:12px;background:#88AEA3"></i></small><br><a href="/wallpapers/?color=76">用此色做壁纸　›</a></section>
+<section id="color-77"><button class="paint" data-color="#F89155" style="background:#F89155" aria-label="复制粉橙色色值"></button>
+<div class="row"><strong>粉橙色</strong><code>#F89155</code><button class="collect" aria-label="收藏粉橙色色" aria-pressed="false">♡</button></div>
+<p>fěn chéng sè · chinese-colors</p><small>配色建议 · 碧玉石　<i style="display:inline-block;width:28px;height:12px;background:#569597"></i></small><br><a href="/wallpapers/?color=77">用此色做壁纸　›</a></section>
+<section id="color-78"><button class="paint" data-color="#F07544" style="background:#F07544" aria-label="复制金红色值"></button>
+<div class="row"><strong>金红</strong><code>#F07544</code><button class="collect" aria-label="收藏金红色" aria-pressed="false">♡</button></div>
+<p>jīn hóng · chinese-colors</p><small>配色建议 · 浅松绿　<i style="display:inline-block;width:28px;height:12px;background:#84C0BE"></i></small><br><a href="/wallpapers/?color=78">用此色做壁纸　›</a></section>
+<section id="color-79"><button class="paint" data-color="#E47542" style="background:#E47542" aria-label="复制雄精色值"></button>
+<div class="row"><strong>雄精</strong><code>#E47542</code><button class="collect" aria-label="收藏雄精色" aria-pressed="false">♡</button></div>
+<p>xióng jīng · chinese-colors</p><small>配色建议 · 深松绿　<i style="display:inline-block;width:28px;height:12px;background:#67B4B0"></i></small><br><a href="/wallpapers/?color=79">用此色做壁纸　›</a></section>
+<section id="color-80"><button class="paint" data-color="#C77A3A" style="background:#C77A3A" aria-label="复制金黄色值"></button>
+<div class="row"><strong>金黄</strong><code>#C77A3A</code><button class="collect" aria-label="收藏金黄色" aria-pressed="false">♡</button></div>
+<p>jīn huáng · chinese-colors</p><small>配色建议 · 浅鲜绿　<i style="display:inline-block;width:28px;height:12px;background:#A9E1D3"></i></small><br><a href="/wallpapers/?color=80">用此色做壁纸　›</a></section>
+<section id="color-81"><button class="paint" data-color="#D0853D" style="background:#D0853D" aria-label="复制雄黄色值"></button>
+<div class="row"><strong>雄黄</strong><code>#D0853D</code><button class="collect" aria-label="收藏雄黄色" aria-pressed="false">♡</button></div>
+<p>xióng huáng · chinese-colors</p><small>配色建议 · 三绿　<i style="display:inline-block;width:28px;height:12px;background:#90CAAF"></i></small><br><a href="/wallpapers/?color=81">用此色做壁纸　›</a></section>
+<section id="color-82"><button class="paint" data-color="#E1A14D" style="background:#E1A14D" aria-label="复制虾黄色值"></button>
+<div class="row"><strong>虾黄</strong><code>#E1A14D</code><button class="collect" aria-label="收藏虾黄色" aria-pressed="false">♡</button></div>
+<p>xiā huáng · chinese-colors</p><small>配色建议 · 枝绿　<i style="display:inline-block;width:28px;height:12px;background:#BADED1"></i></small><br><a href="/wallpapers/?color=82">用此色做壁纸　›</a></section>
+<section id="color-83"><button class="paint" data-color="#E1A105" style="background:#E1A105" aria-label="复制艶黄色值"></button>
+<div class="row"><strong>艶黄</strong><code>#E1A105</code><button class="collect" aria-label="收藏艶黄色" aria-pressed="false">♡</button></div>
+<p>yàn huáng · chinese-colors</p><small>配色建议 · 淡灰绿　<i style="display:inline-block;width:28px;height:12px;background:#AEC4B7"></i></small><br><a href="/wallpapers/?color=83">用此色做壁纸　›</a></section>
+<section id="color-84"><button class="paint" data-color="#FCB1AA" style="background:#FCB1AA" aria-label="复制十様锦色值"></button>
+<div class="row"><strong>十様锦</strong><code>#FCB1AA</code><button class="collect" aria-label="收藏十様锦色" aria-pressed="false">♡</button></div>
+<p>shí yàng jǐn · chinese-colors</p><small>配色建议 · 水黄　<i style="display:inline-block;width:28px;height:12px;background:#BED2B6"></i></small><br><a href="/wallpapers/?color=84">用此色做壁纸　›</a></section>
+<section id="color-85"><button class="paint" data-color="#F4A9AA" style="background:#F4A9AA" aria-label="复制凤仙粉色值"></button>
+<div class="row"><strong>凤仙粉</strong><code>#F4A9AA</code><button class="collect" aria-label="收藏凤仙粉色" aria-pressed="false">♡</button></div>
+<p>fèng xiān fěn · chinese-colors</p><small>配色建议 · 淡绿　<i style="display:inline-block;width:28px;height:12px;background:#B8D6C2"></i></small><br><a href="/wallpapers/?color=85">用此色做壁纸　›</a></section>
+<section id="color-86"><button class="paint" data-color="#F1C7BE" style="background:#F1C7BE" aria-label="复制肉粉色值"></button>
+<div class="row"><strong>肉粉</strong><code>#F1C7BE</code><button class="collect" aria-label="收藏肉粉色" aria-pressed="false">♡</button></div>
+<p>ròu fěn · chinese-colors</p><small>配色建议 · 鸭蛋青　<i style="display:inline-block;width:28px;height:12px;background:#D1E3DB"></i></small><br><a href="/wallpapers/?color=86">用此色做壁纸　›</a></section>
+<section id="color-87"><button class="paint" data-color="#F0B69D" style="background:#F0B69D" aria-label="复制肉黄色值"></button>
+<div class="row"><strong>肉黄</strong><code>#F0B69D</code><button class="collect" aria-label="收藏肉黄色" aria-pressed="false">♡</button></div>
+<p>ròu huáng · chinese-colors</p><small>配色建议 · 浅水绿　<i style="display:inline-block;width:28px;height:12px;background:#BBE2D6"></i></small><br><a href="/wallpapers/?color=87">用此色做壁纸　›</a></section>
+<section id="color-88"><button class="paint" data-color="#B65B46" style="background:#B65B46" aria-label="复制釉红色值"></button>
+<div class="row"><strong>釉红</strong><code>#B65B46</code><button class="collect" aria-label="收藏釉红色" aria-pressed="false">♡</button></div>
+<p>yòu hóng · chinese-colors</p><small>配色建议 · 浅青瓷釉色　<i style="display:inline-block;width:28px;height:12px;background:#CADDD5"></i></small><br><a href="/wallpapers/?color=88">用此色做壁纸　›</a></section>
+<section id="color-89"><button class="paint" data-color="#BB848C" style="background:#BB848C" aria-label="复制红灰莲色值"></button>
+<div class="row"><strong>红灰莲</strong><code>#BB848C</code><button class="collect" aria-label="收藏红灰莲色" aria-pressed="false">♡</button></div>
+<p>hóng hūi lián · chinese-colors</p><small>配色建议 · 龙泉青瓷釉色　<i style="display:inline-block;width:28px;height:12px;background:#B1C5B4"></i></small><br><a href="/wallpapers/?color=89">用此色做壁纸　›</a></section>
+<section id="color-90"><button class="paint" data-color="#DA9583" style="background:#DA9583" aria-label="复制蛤蜊粉色值"></button>
+<div class="row"><strong>蛤蜊粉</strong><code>#DA9583</code><button class="collect" aria-label="收藏蛤蜊粉色" aria-pressed="false">♡</button></div>
+<p>há lí fěn · chinese-colors</p><small>配色建议 · 春绿　<i style="display:inline-block;width:28px;height:12px;background:#E3EFD1"></i></small><br><a href="/wallpapers/?color=90">用此色做壁纸　›</a></section>
+<section id="color-91"><button class="paint" data-color="#4D1919" style="background:#4D1919" aria-label="复制锈红色值"></button>
+<div class="row"><strong>锈红</strong><code>#4D1919</code><button class="collect" aria-label="收藏锈红色" aria-pressed="false">♡</button></div>
+<p>xìu hóng · chinese-colors</p><small>配色建议 · 月白色　<i style="display:inline-block;width:28px;height:12px;background:#D1E2DE"></i></small><br><a href="/wallpapers/?color=91">用此色做壁纸　›</a></section>
+<section id="color-92"><button class="paint" data-color="#A95352" style="background:#A95352" aria-label="复制土红色值"></button>
+<div class="row"><strong>土红</strong><code>#A95352</code><button class="collect" aria-label="收藏土红色" aria-pressed="false">♡</button></div>
+<p>tǔ hóng · chinese-colors</p><small>配色建议 · 锈绿　<i style="display:inline-block;width:28px;height:12px;background:#B8C8B7"></i></small><br><a href="/wallpapers/?color=92">用此色做壁纸　›</a></section>
+<section id="color-93"><button class="paint" data-color="#C06B49" style="background:#C06B49" aria-label="复制玛瑙色色值"></button>
+<div class="row"><strong>玛瑙色</strong><code>#C06B49</code><button class="collect" aria-label="收藏玛瑙色色" aria-pressed="false">♡</button></div>
+<p>mǎ nǎo sè · chinese-colors</p><small>配色建议 · 蝋白　<i style="display:inline-block;width:28px;height:12px;background:#E7E5D0"></i></small><br><a href="/wallpapers/?color=93">用此色做壁纸　›</a></section>
+<section id="color-94"><button class="paint" data-color="#C37E5F" style="background:#C37E5F" aria-label="复制赭石色色值"></button>
+<div class="row"><strong>赭石色</strong><code>#C37E5F</code><button class="collect" aria-label="收藏赭石色色" aria-pressed="false">♡</button></div>
+<p>zhě shí sè · chinese-colors</p><small>配色建议 · 芦灰　<i style="display:inline-block;width:28px;height:12px;background:#A9B08F"></i></small><br><a href="/wallpapers/?color=94">用此色做壁纸　›</a></section>
+<section id="color-95"><button class="paint" data-color="#B56F58" style="background:#B56F58" aria-label="复制赭红色值"></button>
+<div class="row"><strong>赭红</strong><code>#B56F58</code><button class="collect" aria-label="收藏赭红色" aria-pressed="false">♡</button></div>
+<p>zhě hóng · chinese-colors</p><small>配色建议 · 虾灰　<i style="display:inline-block;width:28px;height:12px;background:#B7B99C"></i></small><br><a href="/wallpapers/?color=95">用此色做壁纸　›</a></section>
+<section id="color-96"><button class="paint" data-color="#C18453" style="background:#C18453" aria-label="复制红狐色色值"></button>
+<div class="row"><strong>红狐色</strong><code>#C18453</code><button class="collect" aria-label="收藏红狐色色" aria-pressed="false">♡</button></div>
+<p>hóng hú sè · chinese-colors</p><small>配色建议 · 大理石色　<i style="display:inline-block;width:28px;height:12px;background:#A2B2A9"></i></small><br><a href="/wallpapers/?color=96">用此色做壁纸　›</a></section>
+<section id="color-97"><button class="paint" data-color="#A5855E" style="background:#A5855E" aria-label="复制黄棕色色值"></button>
+<div class="row"><strong>黄棕色</strong><code>#A5855E</code><button class="collect" aria-label="收藏黄棕色色" aria-pressed="false">♡</button></div>
+<p>huáng zōng sè · chinese-colors</p><small>配色建议 · 法国梧桐皮色　<i style="display:inline-block;width:28px;height:12px;background:#919481"></i></small><br><a href="/wallpapers/?color=97">用此色做壁纸　›</a></section>
+<section id="color-98"><button class="paint" data-color="#B8844F" style="background:#B8844F" aria-label="复制棕茶色值"></button>
+<div class="row"><strong>棕茶</strong><code>#B8844F</code><button class="collect" aria-label="收藏棕茶色" aria-pressed="false">♡</button></div>
+<p>zōng chá · chinese-colors</p><small>配色建议 · 中条虾绿　<i style="display:inline-block;width:28px;height:12px;background:#7F877A"></i></small><br><a href="/wallpapers/?color=98">用此色做壁纸　›</a></section>
+<section id="color-99"><button class="paint" data-color="#9B7E62" style="background:#9B7E62" aria-label="复制中驼色值"></button>
+<div class="row"><strong>中驼</strong><code>#9B7E62</code><button class="collect" aria-label="收藏中驼色" aria-pressed="false">♡</button></div>
+<p>zhōng tuó · chinese-colors</p><small>配色建议 · 灰米　<i style="display:inline-block;width:28px;height:12px;background:#B6B196"></i></small><br><a href="/wallpapers/?color=99">用此色做壁纸　›</a></section>
+<section id="color-100"><button class="paint" data-color="#CE9335" style="background:#CE9335" aria-label="复制土黄色值"></button>
+<div class="row"><strong>土黄</strong><code>#CE9335</code><button class="collect" aria-label="收藏土黄色" aria-pressed="false">♡</button></div>
+<p>tǔ huáng · chinese-colors</p><small>配色建议 · 松绿色　<i style="display:inline-block;width:28px;height:12px;background:#BEC5B5"></i></small><br><a href="/wallpapers/?color=100">用此色做壁纸　›</a></section>
+<section id="color-101"><button class="paint" data-color="#B37349" style="background:#B37349" aria-label="复制树皮色色值"></button>
+<div class="row"><strong>树皮色</strong><code>#B37349</code><button class="collect" aria-label="收藏树皮色色" aria-pressed="false">♡</button></div>
+<p>shù pí sè · chinese-colors</p><small>配色建议 · 暗灰　<i style="display:inline-block;width:28px;height:12px;background:#647372"></i></small><br><a href="/wallpapers/?color=101">用此色做壁纸　›</a></section>
+<section id="color-102"><button class="paint" data-color="#BB855D" style="background:#BB855D" aria-label="复制桂皮色色值"></button>
+<div class="row"><strong>桂皮色</strong><code>#BB855D</code><button class="collect" aria-label="收藏桂皮色色" aria-pressed="false">♡</button></div>
+<p>gùi pí sè · chinese-colors</p><small>配色建议 · 卡其绿　<i style="display:inline-block;width:28px;height:12px;background:#647370"></i></small><br><a href="/wallpapers/?color=102">用此色做壁纸　›</a></section>
+<section id="color-103"><button class="paint" data-color="#E3B587" style="background:#E3B587" aria-label="复制土布色色值"></button>
+<div class="row"><strong>土布色</strong><code>#E3B587</code><button class="collect" aria-label="收藏土布色色" aria-pressed="false">♡</button></div>
+<p>tǔ bù sè · chinese-colors</p><small>配色建议 · 蟹青　<i style="display:inline-block;width:28px;height:12px;background:#7A988E"></i></small><br><a href="/wallpapers/?color=103">用此色做壁纸　›</a></section>
+<section id="color-104"><button class="paint" data-color="#E2AF45" style="background:#E2AF45" aria-label="复制黄琉璃色值"></button>
+<div class="row"><strong>黄琉璃</strong><code>#E2AF45</code><button class="collect" aria-label="收藏黄琉璃色" aria-pressed="false">♡</button></div>
+<p>huáng líu lí · chinese-colors</p><small>配色建议 · 青虾色　<i style="display:inline-block;width:28px;height:12px;background:#7A988B"></i></small><br><a href="/wallpapers/?color=104">用此色做壁纸　›</a></section>
+<section id="color-105"><button class="paint" data-color="#C48D39" style="background:#C48D39" aria-label="复制琉璃色色值"></button>
+<div class="row"><strong>琉璃色</strong><code>#C48D39</code><button class="collect" aria-label="收藏琉璃色色" aria-pressed="false">♡</button></div>
+<p>líu lí sè · chinese-colors</p><small>配色建议 · 玉石蓝　<i style="display:inline-block;width:28px;height:12px;background:#507883"></i></small><br><a href="/wallpapers/?color=105">用此色做壁纸　›</a></section>
+<section id="color-106"><button class="paint" data-color="#DC943B" style="background:#DC943B" aria-label="复制檀香色色值"></button>
+<div class="row"><strong>檀香色</strong><code>#DC943B</code><button class="collect" aria-label="收藏檀香色色" aria-pressed="false">♡</button></div>
+<p>tán xiāng sè · chinese-colors</p><small>配色建议 · 橄榄灰　<i style="display:inline-block;width:28px;height:12px;background:#7C9283"></i></small><br><a href="/wallpapers/?color=106">用此色做壁纸　›</a></section>
+<section id="color-107"><button class="paint" data-color="#C65306" style="background:#C65306" aria-label="复制苍黄色值"></button>
+<div class="row"><strong>苍黄</strong><code>#C65306</code><button class="collect" aria-label="收藏苍黄色" aria-pressed="false">♡</button></div>
+<p>cāng huáng · chinese-colors</p><small>配色建议 · 老绿　<i style="display:inline-block;width:28px;height:12px;background:#3D6E53"></i></small><br><a href="/wallpapers/?color=107">用此色做壁纸　›</a></section>
+<section id="color-108"><button class="paint" data-color="#E1BDA2" style="background:#E1BDA2" aria-label="复制米红色值"></button>
+<div class="row"><strong>米红</strong><code>#E1BDA2</code><button class="collect" aria-label="收藏米红色" aria-pressed="false">♡</button></div>
+<p>mǐ hóng · chinese-colors</p><small>配色建议 · 墨绿　<i style="display:inline-block;width:28px;height:12px;background:#3F5B50"></i></small><br><a href="/wallpapers/?color=108">用此色做壁纸　›</a></section>
+<section id="color-109"><button class="paint" data-color="#D79B75" style="background:#D79B75" aria-label="复制玛瑙粉色值"></button>
+<div class="row"><strong>玛瑙粉</strong><code>#D79B75</code><button class="collect" aria-label="收藏玛瑙粉色" aria-pressed="false">♡</button></div>
+<p>mǎ nǎo fěn · chinese-colors</p><small>配色建议 · 焦茶色　<i style="display:inline-block;width:28px;height:12px;background:#5C5A46"></i></small><br><a href="/wallpapers/?color=109">用此色做壁纸　›</a></section>
+<section id="color-110"><button class="paint" data-color="#F4B974" style="background:#F4B974" aria-label="复制向日黄色值"></button>
+<div class="row"><strong>向日黄</strong><code>#F4B974</code><button class="collect" aria-label="收藏向日黄色" aria-pressed="false">♡</button></div>
+<p>xiàng rì huáng · chinese-colors</p><small>配色建议 · 茶绿　<i style="display:inline-block;width:28px;height:12px;background:#5C614F"></i></small><br><a href="/wallpapers/?color=110">用此色做壁纸　›</a></section>
+<section id="color-111"><button class="paint" data-color="#DEA87A" style="background:#DEA87A" aria-label="复制浅黄棕色值"></button>
+<div class="row"><strong>浅黄棕</strong><code>#DEA87A</code><button class="collect" aria-label="收藏浅黄棕色" aria-pressed="false">♡</button></div>
+<p>qiǎn huáng zōng · chinese-colors</p><small>配色建议 · 鉄绿　<i style="display:inline-block;width:28px;height:12px;background:#5E6042"></i></small><br><a href="/wallpapers/?color=111">用此色做壁纸　›</a></section>
+<section id="color-112"><button class="paint" data-color="#F1B67F" style="background:#F1B67F" aria-label="复制南瓜黄色值"></button>
+<div class="row"><strong>南瓜黄</strong><code>#F1B67F</code><button class="collect" aria-label="收藏南瓜黄色" aria-pressed="false">♡</button></div>
+<p>nán guā huáng · chinese-colors</p><small>配色建议 · 油绿　<i style="display:inline-block;width:28px;height:12px;background:#45554A"></i></small><br><a href="/wallpapers/?color=112">用此色做壁纸　›</a></section>
+<section id="color-113"><button class="paint" data-color="#D8AD85" style="background:#D8AD85" aria-label="复制骆驼色色值"></button>
+<div class="row"><strong>骆驼色</strong><code>#D8AD85</code><button class="collect" aria-label="收藏骆驼色色" aria-pressed="false">♡</button></div>
+<p>luò tuó sè · chinese-colors</p><small>配色建议 · 草灰色　<i style="display:inline-block;width:28px;height:12px;background:#675B46"></i></small><br><a href="/wallpapers/?color=113">用此色做壁纸　›</a></section>
+<section id="color-114"><button class="paint" data-color="#E2C2A4" style="background:#E2C2A4" aria-label="复制芦黄色值"></button>
+<div class="row"><strong>芦黄</strong><code>#E2C2A4</code><button class="collect" aria-label="收藏芦黄色" aria-pressed="false">♡</button></div>
+<p>lú huáng · chinese-colors</p><small>配色建议 · 暗苔绿　<i style="display:inline-block;width:28px;height:12px;background:#4A6F5D"></i></small><br><a href="/wallpapers/?color=114">用此色做壁纸　›</a></section>
+<section id="color-115"><button class="paint" data-color="#DA9558" style="background:#DA9558" aria-label="复制浅桔黄色值"></button>
+<div class="row"><strong>浅桔黄</strong><code>#DA9558</code><button class="collect" aria-label="收藏浅桔黄色" aria-pressed="false">♡</button></div>
+<p>qiǎn jié huáng · chinese-colors</p><small>配色建议 · 毛绿　<i style="display:inline-block;width:28px;height:12px;background:#155461"></i></small><br><a href="/wallpapers/?color=115">用此色做壁纸　›</a></section>
+<section id="color-116"><button class="paint" data-color="#E7BB7C" style="background:#E7BB7C" aria-label="复制鹿皮色色值"></button>
+<div class="row"><strong>鹿皮色</strong><code>#E7BB7C</code><button class="collect" aria-label="收藏鹿皮色色" aria-pressed="false">♡</button></div>
+<p>lù pí sè · chinese-colors</p><small>配色建议 · 深灰　<i style="display:inline-block;width:28px;height:12px;background:#576768"></i></small><br><a href="/wallpapers/?color=116">用此色做壁纸　›</a></section>
+<section id="color-117"><button class="paint" data-color="#BB9755" style="background:#BB9755" aria-label="复制鹿皮棕色值"></button>
+<div class="row"><strong>鹿皮棕</strong><code>#BB9755</code><button class="collect" aria-label="收藏鹿皮棕色" aria-pressed="false">♡</button></div>
+<p>lù pí zōng · chinese-colors</p><small>配色建议 · 鹊灰　<i style="display:inline-block;width:28px;height:12px;background:#455667"></i></small><br><a href="/wallpapers/?color=117">用此色做壁纸　›</a></section>
+<section id="color-118"><button class="paint" data-color="#F4D7B4" style="background:#F4D7B4" aria-label="复制真丝绸色色值"></button>
+<div class="row"><strong>真丝绸色</strong><code>#F4D7B4</code><button class="collect" aria-label="收藏真丝绸色色" aria-pressed="false">♡</button></div>
+<p>zhēn sī chóu sè · chinese-colors</p><small>配色建议 · 深瓦灰　<i style="display:inline-block;width:28px;height:12px;background:#637179"></i></small><br><a href="/wallpapers/?color=118">用此色做壁纸　›</a></section>
+<section id="color-119"><button class="paint" data-color="#F0D6AC" style="background:#F0D6AC" aria-label="复制富春纺色色值"></button>
+<div class="row"><strong>富春纺色</strong><code>#F0D6AC</code><button class="collect" aria-label="收藏富春纺色色" aria-pressed="false">♡</button></div>
+<p>fù chūn fǎng sè · chinese-colors</p><small>配色建议 · 苔灰　<i style="display:inline-block;width:28px;height:12px;background:#58665E"></i></small><br><a href="/wallpapers/?color=119">用此色做壁纸　›</a></section>
+<section id="color-120"><button class="paint" data-color="#EEE1CA" style="background:#EEE1CA" aria-label="复制乳白色色值"></button>
+<div class="row"><strong>乳白色</strong><code>#EEE1CA</code><button class="collect" aria-label="收藏乳白色色" aria-pressed="false">♡</button></div>
+<p>rǔ bái sè · chinese-colors</p><small>配色建议 · 蟹蓝　<i style="display:inline-block;width:28px;height:12px;background:#658A98"></i></small><br><a href="/wallpapers/?color=120">用此色做壁纸　›</a></section>
+<section id="color-121"><button class="paint" data-color="#EFE0B9" style="background:#EFE0B9" aria-label="复制乳黄色色值"></button>
+<div class="row"><strong>乳黄色</strong><code>#EFE0B9</code><button class="collect" aria-label="收藏乳黄色色" aria-pressed="false">♡</button></div>
+<p>rǔ huáng sè · chinese-colors</p><small>配色建议 · 冬灰色　<i style="display:inline-block;width:28px;height:12px;background:#6D817D"></i></small><br><a href="/wallpapers/?color=121">用此色做壁纸　›</a></section>
+<section id="color-122"><button class="paint" data-color="#EADCD6" style="background:#EADCD6" aria-label="复制甘石粉色值"></button>
+<div class="row"><strong>甘石粉</strong><code>#EADCD6</code><button class="collect" aria-label="收藏甘石粉色" aria-pressed="false">♡</button></div>
+<p>gān shí fěn · chinese-colors</p><small>配色建议 · 云灰　<i style="display:inline-block;width:28px;height:12px;background:#AAC2C4"></i></small><br><a href="/wallpapers/?color=122">用此色做壁纸　›</a></section>
+<section id="color-123"><button class="paint" data-color="#EACDD1" style="background:#EACDD1" aria-label="复制浅血牙色值"></button>
+<div class="row"><strong>浅血牙</strong><code>#EACDD1</code><button class="collect" aria-label="收藏浅血牙色" aria-pressed="false">♡</button></div>
+<p>qiǎn xiě yá · chinese-colors</p><small>配色建议 · 鸽灰　<i style="display:inline-block;width:28px;height:12px;background:#95B1BA"></i></small><br><a href="/wallpapers/?color=123">用此色做壁纸　›</a></section>
+<section id="color-124"><button class="paint" data-color="#E1DBCD" style="background:#E1DBCD" aria-label="复制浅棕灰色值"></button>
+<div class="row"><strong>浅棕灰</strong><code>#E1DBCD</code><button class="collect" aria-label="收藏浅棕灰色" aria-pressed="false">♡</button></div>
+<p>qiǎn zōng hūi · chinese-colors</p><small>配色建议 · 蓝灰色　<i style="display:inline-block;width:28px;height:12px;background:#8AA4A8"></i></small><br><a href="/wallpapers/?color=124">用此色做壁纸　›</a></section>
+<section id="color-125"><button class="paint" data-color="#DAC5B3" style="background:#DAC5B3" aria-label="复制粉棕色值"></button>
+<div class="row"><strong>粉棕</strong><code>#DAC5B3</code><button class="collect" aria-label="收藏粉棕色" aria-pressed="false">♡</button></div>
+<p>fěn zōng · chinese-colors</p><small>配色建议 · 水貂灰　<i style="display:inline-block;width:28px;height:12px;background:#949C97"></i></small><br><a href="/wallpapers/?color=125">用此色做壁纸　›</a></section>
+<section id="color-126"><button class="paint" data-color="#EEDECC" style="background:#EEDECC" aria-label="复制浅肉粉色值"></button>
+<div class="row"><strong>浅肉粉</strong><code>#EEDECC</code><button class="collect" aria-label="收藏浅肉粉色" aria-pressed="false">♡</button></div>
+<p>qiǎn ròu fěn · chinese-colors</p><small>配色建议 · 春蓝　<i style="display:inline-block;width:28px;height:12px;background:#7BA1A8"></i></small><br><a href="/wallpapers/?color=126">用此色做壁纸　›</a></section>
+<section id="color-127"><button class="paint" data-color="#C9AE8C" style="background:#C9AE8C" aria-label="复制浅驼色色值"></button>
+<div class="row"><strong>浅驼色</strong><code>#C9AE8C</code><button class="collect" aria-label="收藏浅驼色色" aria-pressed="false">♡</button></div>
+<p>qiǎn tuó sè · chinese-colors</p><small>配色建议 · 灰蓝　<i style="display:inline-block;width:28px;height:12px;background:#5D828A"></i></small><br><a href="/wallpapers/?color=127">用此色做壁纸　›</a></section>
+<section id="color-128"><button class="paint" data-color="#B0A085" style="background:#B0A085" aria-label="复制浅棕茶色值"></button>
+<div class="row"><strong>浅棕茶</strong><code>#B0A085</code><button class="collect" aria-label="收藏浅棕茶色" aria-pressed="false">♡</button></div>
+<p>qiǎn zōng chá · chinese-colors</p><small>配色建议 · 湖蓝灰　<i style="display:inline-block;width:28px;height:12px;background:#59808E"></i></small><br><a href="/wallpapers/?color=128">用此色做壁纸　›</a></section>
+<section id="color-129"><button class="paint" data-color="#B89A83" style="background:#B89A83" aria-label="复制肉棕灰色值"></button>
+<div class="row"><strong>肉棕灰</strong><code>#B89A83</code><button class="collect" aria-label="收藏肉棕灰色" aria-pressed="false">♡</button></div>
+<p>ròu zōng hūi · chinese-colors</p><small>配色建议 · 竹月色　<i style="display:inline-block;width:28px;height:12px;background:#5E90B8"></i></small><br><a href="/wallpapers/?color=129">用此色做壁纸　›</a></section>
+<section id="color-130"><button class="paint" data-color="#D2AE8C" style="background:#D2AE8C" aria-label="复制肉棕色值"></button>
+<div class="row"><strong>肉棕</strong><code>#D2AE8C</code><button class="collect" aria-label="收藏肉棕色" aria-pressed="false">♡</button></div>
+<p>ròu zōng · chinese-colors</p><small>配色建议 · 钴蓝　<i style="display:inline-block;width:28px;height:12px;background:#6493AF"></i></small><br><a href="/wallpapers/?color=130">用此色做壁纸　›</a></section>
+<section id="color-131"><button class="paint" data-color="#896C50" style="background:#896C50" aria-label="复制珈琲棕色值"></button>
+<div class="row"><strong>珈琲棕</strong><code>#896C50</code><button class="collect" aria-label="收藏珈琲棕色" aria-pressed="false">♡</button></div>
+<p>jiā bèi zōng · chinese-colors</p><small>配色建议 · 品绿　<i style="display:inline-block;width:28px;height:12px;background:#00828B"></i></small><br><a href="/wallpapers/?color=131">用此色做壁纸　›</a></section>
+<section id="color-132"><button class="paint" data-color="#9B603F" style="background:#9B603F" aria-label="复制黄鸭色色值"></button>
+<div class="row"><strong>黄鸭色</strong><code>#9B603F</code><button class="collect" aria-label="收藏黄鸭色色" aria-pressed="false">♡</button></div>
+<p>huáng yā sè · chinese-colors</p><small>配色建议 · 深竹月　<i style="display:inline-block;width:28px;height:12px;background:#2578B5"></i></small><br><a href="/wallpapers/?color=132">用此色做壁纸　›</a></section>
+<section id="color-133"><button class="paint" data-color="#6E4D40" style="background:#6E4D40" aria-label="复制烟色色值"></button>
+<div class="row"><strong>烟色</strong><code>#6E4D40</code><button class="collect" aria-label="收藏烟色色" aria-pressed="false">♡</button></div>
+<p>yān sè · chinese-colors</p><small>配色建议 · 琉璃蓝　<i style="display:inline-block;width:28px;height:12px;background:#1A638A"></i></small><br><a href="/wallpapers/?color=133">用此色做壁纸　›</a></section>
+<section id="color-134"><button class="paint" data-color="#84624E" style="background:#84624E" aria-label="复制朱古力色色值"></button>
+<div class="row"><strong>朱古力色</strong><code>#84624E</code><button class="collect" aria-label="收藏朱古力色色" aria-pressed="false">♡</button></div>
+<p>zhū gǔ lì sè · chinese-colors</p><small>配色建议 · 毛月色　<i style="display:inline-block;width:28px;height:12px;background:#3A89B0"></i></small><br><a href="/wallpapers/?color=134">用此色做壁纸　›</a></section>
+<section id="color-135"><button class="paint" data-color="#89303F" style="background:#89303F" aria-label="复制枣红色值"></button>
+<div class="row"><strong>枣红</strong><code>#89303F</code><button class="collect" aria-label="收藏枣红色" aria-pressed="false">♡</button></div>
+<p>zǎo hóng · chinese-colors</p><small>配色建议 · 柏坊灰蓝　<i style="display:inline-block;width:28px;height:12px;background:#4E1892"></i></small><br><a href="/wallpapers/?color=135">用此色做壁纸　›</a></section>
+<section id="color-136"><button class="paint" data-color="#6D4D56" style="background:#6D4D56" aria-label="复制葡萄灰色值"></button>
+<div class="row"><strong>葡萄灰</strong><code>#6D4D56</code><button class="collect" aria-label="收藏葡萄灰色" aria-pressed="false">♡</button></div>
+<p>pú táo hūi · chinese-colors</p><small>配色建议 · 浅土蓝　<i style="display:inline-block;width:28px;height:12px;background:#1F5574"></i></small><br><a href="/wallpapers/?color=136">用此色做壁纸　›</a></section>
+<section id="color-137"><button class="paint" data-color="#722E41" style="background:#722E41" aria-label="复制紫绛色色值"></button>
+<div class="row"><strong>紫绛色</strong><code>#722E41</code><button class="collect" aria-label="收藏紫绛色色" aria-pressed="false">♡</button></div>
+<p>zǐ jiàng sè · chinese-colors</p><small>配色建议 · 北京毛蓝　<i style="display:inline-block;width:28px;height:12px;background:#276893"></i></small><br><a href="/wallpapers/?color=137">用此色做壁纸　›</a></section>
+<section id="color-138"><button class="paint" data-color="#723D45" style="background:#723D45" aria-label="复制紫铜色色值"></button>
+<div class="row"><strong>紫铜色</strong><code>#723D45</code><button class="collect" aria-label="收藏紫铜色色" aria-pressed="false">♡</button></div>
+<p>zǐ tóng sè · chinese-colors</p><small>配色建议 · 绒蓝　<i style="display:inline-block;width:28px;height:12px;background:#31678D"></i></small><br><a href="/wallpapers/?color=138">用此色做壁纸　›</a></section>
+<section id="color-139"><button class="paint" data-color="#69282B" style="background:#69282B" aria-label="复制枣紫色值"></button>
+<div class="row"><strong>枣紫</strong><code>#69282B</code><button class="collect" aria-label="收藏枣紫色" aria-pressed="false">♡</button></div>
+<p>zǎo zǐ · chinese-colors</p><small>配色建议 · 浅海昌蓝　<i style="display:inline-block;width:28px;height:12px;background:#3C5E91"></i></small><br><a href="/wallpapers/?color=139">用此色做壁纸　›</a></section>
+<section id="color-140"><button class="paint" data-color="#50262B" style="background:#50262B" aria-label="复制黒紫色值"></button>
+<div class="row"><strong>黒紫</strong><code>#50262B</code><button class="collect" aria-label="收藏黒紫色" aria-pressed="false">♡</button></div>
+<p>hēi zǐ · chinese-colors</p><small>配色建议 · 海蓝　<i style="display:inline-block;width:28px;height:12px;background:#17507D"></i></small><br><a href="/wallpapers/?color=140">用此色做壁纸　›</a></section>
+<section id="color-141"><button class="paint" data-color="#7C4B40" style="background:#7C4B40" aria-label="复制棕红色值"></button>
+<div class="row"><strong>棕红</strong><code>#7C4B40</code><button class="collect" aria-label="收藏棕红色" aria-pressed="false">♡</button></div>
+<p>zōng hóng · chinese-colors</p><small>配色建议 · 深毛月色　<i style="display:inline-block;width:28px;height:12px;background:#2B5F8E"></i></small><br><a href="/wallpapers/?color=141">用此色做壁纸　›</a></section>
+<section id="color-142"><button class="paint" data-color="#773D38" style="background:#773D38" aria-label="复制深釉红色值"></button>
+<div class="row"><strong>深釉红</strong><code>#773D38</code><button class="collect" aria-label="收藏深釉红色" aria-pressed="false">♡</button></div>
+<p>shēn yòu hóng · chinese-colors</p><small>配色建议 · 深毛蓝　<i style="display:inline-block;width:28px;height:12px;background:#244462"></i></small><br><a href="/wallpapers/?color=142">用此色做壁纸　›</a></section>
+<section id="color-143"><button class="paint" data-color="#875A72" style="background:#875A72" aria-label="复制紫扇贝色色值"></button>
+<div class="row"><strong>紫扇贝色</strong><code>#875A72</code><button class="collect" aria-label="收藏紫扇贝色色" aria-pressed="false">♡</button></div>
+<p>zǐ shàn bèi sè · chinese-colors</p><small>配色建议 · 深蓝　<i style="display:inline-block;width:28px;height:12px;background:#213D62"></i></small><br><a href="/wallpapers/?color=143">用此色做壁纸　›</a></section>
+<section id="color-144"><button class="paint" data-color="#643441" style="background:#643441" aria-label="复制深烟红色值"></button>
+<div class="row"><strong>深烟红</strong><code>#643441</code><button class="collect" aria-label="收藏深烟红色" aria-pressed="false">♡</button></div>
+<p>shēn yān hóng · chinese-colors</p><small>配色建议 · 靛蓝　<i style="display:inline-block;width:28px;height:12px;background:#293150"></i></small><br><a href="/wallpapers/?color=144">用此色做壁纸　›</a></section>
+<section id="color-145"><button class="paint" data-color="#7B5650" style="background:#7B5650" aria-label="复制珈琲色色值"></button>
+<div class="row"><strong>珈琲色</strong><code>#7B5650</code><button class="collect" aria-label="收藏珈琲色色" aria-pressed="false">♡</button></div>
+<p>jiā bèi sè · chinese-colors</p><small>配色建议 · 労働布色　<i style="display:inline-block;width:28px;height:12px;background:#25446B"></i></small><br><a href="/wallpapers/?color=145">用此色做壁纸　›</a></section>
+<section id="color-146"><button class="paint" data-color="#795253" style="background:#795253" aria-label="复制豆棕色值"></button>
+<div class="row"><strong>豆棕</strong><code>#795253</code><button class="collect" aria-label="收藏豆棕色" aria-pressed="false">♡</button></div>
+<p>dòu zōng · chinese-colors</p><small>配色建议 · 蔵蓝　<i style="display:inline-block;width:28px;height:12px;background:#25386B"></i></small><br><a href="/wallpapers/?color=146">用此色做壁纸　›</a></section>
+<section id="color-147"><button class="paint" data-color="#7B563F" style="background:#7B563F" aria-label="复制罗汉果色色值"></button>
+<div class="row"><strong>罗汉果色</strong><code>#7B563F</code><button class="collect" aria-label="收藏罗汉果色色" aria-pressed="false">♡</button></div>
+<p>luó hàn guǒ sè · chinese-colors</p><small>配色建议 · 鲜蓝　<i style="display:inline-block;width:28px;height:12px;background:#004DB5"></i></small><br><a href="/wallpapers/?color=147">用此色做壁纸　›</a></section>
+<section id="color-148"><button class="paint" data-color="#6F5750" style="background:#6F5750" aria-label="复制深栗色色值"></button>
+<div class="row"><strong>深栗色</strong><code>#6F5750</code><button class="collect" aria-label="收藏深栗色色" aria-pressed="false">♡</button></div>
+<p>shēn lì sè · chinese-colors</p><small>配色建议 · 孔雀蓝　<i style="display:inline-block;width:28px;height:12px;background:#0041A5"></i></small><br><a href="/wallpapers/?color=148">用此色做壁纸　›</a></section>
+<section id="color-149"><button class="paint" data-color="#725338" style="background:#725338" aria-label="复制醤色色值"></button>
+<div class="row"><strong>醤色</strong><code>#725338</code><button class="collect" aria-label="收藏醤色色" aria-pressed="false">♡</button></div>
+<p>jiàng sè · chinese-colors</p><small>配色建议 · 群青　<i style="display:inline-block;width:28px;height:12px;background:#084495"></i></small><br><a href="/wallpapers/?color=149">用此色做壁纸　›</a></section>
+<section id="color-150"><button class="paint" data-color="#55473B" style="background:#55473B" aria-label="复制深褐色色值"></button>
+<div class="row"><strong>深褐色</strong><code>#55473B</code><button class="collect" aria-label="收藏深褐色色" aria-pressed="false">♡</button></div>
+<p>shēn hé sè · chinese-colors</p><small>配色建议 · 宝石蓝　<i style="display:inline-block;width:28px;height:12px;background:#1F3696"></i></small><br><a href="/wallpapers/?color=150">用此色做壁纸　›</a></section>
+<section id="color-151"><button class="paint" data-color="#704D4E" style="background:#704D4E" aria-label="复制绛紫色值"></button>
+<div class="row"><strong>绛紫</strong><code>#704D4E</code><button class="collect" aria-label="收藏绛紫色" aria-pressed="false">♡</button></div>
+<p>jiàng zǐ · chinese-colors</p><small>配色建议 · 绀青　<i style="display:inline-block;width:28px;height:12px;background:#3F486C"></i></small><br><a href="/wallpapers/?color=151">用此色做壁纸　›</a></section>
+<section id="color-152"><button class="paint" data-color="#5A4C4C" style="background:#5A4C4C" aria-label="复制深烟色值"></button>
+<div class="row"><strong>深烟</strong><code>#5A4C4C</code><button class="collect" aria-label="收藏深烟色" aria-pressed="false">♡</button></div>
+<p>shēn yān · chinese-colors</p><small>配色建议 · 钛鉄　<i style="display:inline-block;width:28px;height:12px;background:#282E55"></i></small><br><a href="/wallpapers/?color=152">用此色做壁纸　›</a></section>
+<section id="color-153"><button class="paint" data-color="#674950" style="background:#674950" aria-label="复制茄皮紫色值"></button>
+<div class="row"><strong>茄皮紫</strong><code>#674950</code><button class="collect" aria-label="收藏茄皮紫色" aria-pressed="false">♡</button></div>
+<p>qié pí zǐ · chinese-colors</p><small>配色建议 · 蔵黒蓝　<i style="display:inline-block;width:28px;height:12px;background:#37344C"></i></small><br><a href="/wallpapers/?color=153">用此色做壁纸　›</a></section>
+<section id="color-154"><button class="paint" data-color="#544847" style="background:#544847" aria-label="复制烟栗色色值"></button>
+<div class="row"><strong>烟栗色</strong><code>#544847</code><button class="collect" aria-label="收藏烟栗色色" aria-pressed="false">♡</button></div>
+<p>yān lì sè · chinese-colors</p><small>配色建议 · 灯草灰　<i style="display:inline-block;width:28px;height:12px;background:#363532"></i></small><br><a href="/wallpapers/?color=154">用此色做壁纸　›</a></section>
+<section id="color-155"><button class="paint" data-color="#241D00" style="background:#241D00" aria-label="复制将校呢色值"></button>
+<div class="row"><strong>将校呢</strong><code>#241D00</code><button class="collect" aria-label="收藏将校呢色" aria-pressed="false">♡</button></div>
+<p>jiāng xiào ní · chinese-colors</p><small>配色建议 · 元青　<i style="display:inline-block;width:28px;height:12px;background:#3E3C3D"></i></small><br><a href="/wallpapers/?color=155">用此色做壁纸　›</a></section>
+<section id="color-156"><button class="paint" data-color="#A9987C" style="background:#A9987C" aria-label="复制中棕灰色值"></button>
+<div class="row"><strong>中棕灰</strong><code>#A9987C</code><button class="collect" aria-label="收藏中棕灰色" aria-pressed="false">♡</button></div>
+<p>zhōng zōng hūi · chinese-colors</p><small>配色建议 · 粗晶皀　<i style="display:inline-block;width:28px;height:12px;background:#43454A"></i></small><br><a href="/wallpapers/?color=156">用此色做壁纸　›</a></section>
+<section id="color-157"><button class="paint" data-color="#B49436" style="background:#B49436" aria-label="复制姜黄色值"></button>
+<div class="row"><strong>姜黄</strong><code>#B49436</code><button class="collect" aria-label="收藏姜黄色" aria-pressed="false">♡</button></div>
+<p>jiāng huáng · chinese-colors</p><small>配色建议 · 红皀　<i style="display:inline-block;width:28px;height:12px;background:#4F5355"></i></small><br><a href="/wallpapers/?color=157">用此色做壁纸　›</a></section>
+<section id="color-158"><button class="paint" data-color="#B4A761" style="background:#B4A761" aria-label="复制新芽色色值"></button>
+<div class="row"><strong>新芽色</strong><code>#B4A761</code><button class="collect" aria-label="收藏新芽色色" aria-pressed="false">♡</button></div>
+<p>xīn yá sè · chinese-colors</p><small>配色建议 · 鉄青　<i style="display:inline-block;width:28px;height:12px;background:#404A57"></i></small><br><a href="/wallpapers/?color=158">用此色做壁纸　›</a></section>
+<section id="color-159"><button class="paint" data-color="#D5B884" style="background:#D5B884" aria-label="复制卡其黄色值"></button>
+<div class="row"><strong>卡其黄</strong><code>#D5B884</code><button class="collect" aria-label="收藏卡其黄色" aria-pressed="false">♡</button></div>
+<p>qiǎ qí huáng · chinese-colors</p><small>配色建议 · 鉄灰　<i style="display:inline-block;width:28px;height:12px;background:#37444B"></i></small><br><a href="/wallpapers/?color=159">用此色做壁纸　›</a></section>
+<section id="color-160"><button class="paint" data-color="#F2C04D" style="background:#F2C04D" aria-label="复制石黄色值"></button>
+<div class="row"><strong>石黄</strong><code>#F2C04D</code><button class="collect" aria-label="收藏石黄色" aria-pressed="false">♡</button></div>
+<p>shí huáng · chinese-colors</p><small>配色建议 · 青金色　<i style="display:inline-block;width:28px;height:12px;background:#687FA5"></i></small><br><a href="/wallpapers/?color=160">用此色做壁纸　›</a></section>
+<section id="color-161"><button class="paint" data-color="#C9B481" style="background:#C9B481" aria-label="复制乳棕色值"></button>
+<div class="row"><strong>乳棕</strong><code>#C9B481</code><button class="collect" aria-label="收藏乳棕色" aria-pressed="false">♡</button></div>
+<p>rǔ zōng · chinese-colors</p><small>配色建议 · 银蓝　<i style="display:inline-block;width:28px;height:12px;background:#B5C1CF"></i></small><br><a href="/wallpapers/?color=161">用此色做壁纸　›</a></section>
+<section id="color-162"><button class="paint" data-color="#C5BBA3" style="background:#C5BBA3" aria-label="复制乳灰色值"></button>
+<div class="row"><strong>乳灰</strong><code>#C5BBA3</code><button class="collect" aria-label="收藏乳灰色" aria-pressed="false">♡</button></div>
+<p>rǔ hūi · chinese-colors</p><small>配色建议 · 雪灰　<i style="display:inline-block;width:28px;height:12px;background:#CAD0D3"></i></small><br><a href="/wallpapers/?color=162">用此色做壁纸　›</a></section>
+<section id="color-163"><button class="paint" data-color="#EBE1BD" style="background:#EBE1BD" aria-label="复制蝋黄色值"></button>
+<div class="row"><strong>蝋黄</strong><code>#EBE1BD</code><button class="collect" aria-label="收藏蝋黄色" aria-pressed="false">♡</button></div>
+<p>là huáng · chinese-colors</p><small>配色建议 · 天青　<i style="display:inline-block;width:28px;height:12px;background:#8FB2C9"></i></small><br><a href="/wallpapers/?color=163">用此色做壁纸　›</a></section>
+<section id="color-164"><button class="paint" data-color="#B2AE9B" style="background:#B2AE9B" aria-label="复制深银灰色值"></button>
+<div class="row"><strong>深银灰</strong><code>#B2AE9B</code><button class="collect" aria-label="收藏深银灰色" aria-pressed="false">♡</button></div>
+<p>shēn yín hūi · chinese-colors</p><small>配色建议 · 竹青　<i style="display:inline-block;width:28px;height:12px;background:#789262"></i></small><br><a href="/wallpapers/?color=164">用此色做壁纸　›</a></section>
+<section id="color-165"><button class="paint" data-color="#C5BFAD" style="background:#C5BFAD" aria-label="复制米灰色值"></button>
+<div class="row"><strong>米灰</strong><code>#C5BFAD</code><button class="collect" aria-label="收藏米灰色" aria-pressed="false">♡</button></div>
+<p>mǐ hūi · chinese-colors</p><small>配色建议 · 朱砂　<i style="display:inline-block;width:28px;height:12px;background:#FF461F"></i></small><br><a href="/wallpapers/?color=165">用此色做壁纸　›</a></section>
+<section id="color-166"><button class="paint" data-color="#EBE1B2" style="background:#EBE1B2" aria-label="复制牙黄色值"></button>
+<div class="row"><strong>牙黄</strong><code>#EBE1B2</code><button class="collect" aria-label="收藏牙黄色" aria-pressed="false">♡</button></div>
+<p>yá huáng · chinese-colors</p><small>配色建议 · 月白　<i style="display:inline-block;width:28px;height:12px;background:#D6ECF0"></i></small><br><a href="/wallpapers/?color=166">用此色做壁纸　›</a></section>
+<section id="color-167"><button class="paint" data-color="#DBC7A6" style="background:#DBC7A6" aria-label="复制枝黄色值"></button>
+<div class="row"><strong>枝黄</strong><code>#DBC7A6</code><button class="collect" aria-label="收藏枝黄色" aria-pressed="false">♡</button></div>
+<p>zhī huáng · chinese-colors</p><small>配色建议 · 黛蓝　<i style="display:inline-block;width:28px;height:12px;background:#425066"></i></small><br><a href="/wallpapers/?color=167">用此色做壁纸　›</a></section>
+<section id="color-168"><button class="paint" data-color="#D7C16B" style="background:#D7C16B" aria-label="复制丹东石色值"></button>
+<div class="row"><strong>丹东石</strong><code>#D7C16B</code><button class="collect" aria-label="收藏丹东石色" aria-pressed="false">♡</button></div>
+<p>dān dōng shí · chinese-colors</p><small>配色建议 · 秋香　<i style="display:inline-block;width:28px;height:12px;background:#D9B611"></i></small><br><a href="/wallpapers/?color=168">用此色做壁纸　›</a></section>
+<section id="color-169"><button class="paint" data-color="#CCCC66" style="background:#CCCC66" aria-label="复制黄金色色值"></button>
+<div class="row"><strong>黄金色</strong><code>#CCCC66</code><button class="collect" aria-label="收藏黄金色色" aria-pressed="false">♡</button></div>
+<p>huáng jīn sè · chinese-colors</p><small>配色建议 · 胭脂　<i style="display:inline-block;width:28px;height:12px;background:#9D2439"></i></small><br><a href="/wallpapers/?color=169">用此色做壁纸　›</a></section>
+<section id="color-170"><button class="paint" data-color="#E7B55B" style="background:#E7B55B" aria-label="复制蛋黄色值"></button>
+<div class="row"><strong>蛋黄</strong><code>#E7B55B</code><button class="collect" aria-label="收藏蛋黄色" aria-pressed="false">♡</button></div>
+<p>dàn huáng · chinese-colors</p><small>配色建议 · 松花　<i style="display:inline-block;width:28px;height:12px;background:#BCCD8B"></i></small><br><a href="/wallpapers/?color=170">用此色做壁纸　›</a></section>
+<section id="color-171"><button class="paint" data-color="#EFE452" style="background:#EFE452" aria-label="复制槐黄色值"></button>
+<div class="row"><strong>槐黄</strong><code>#EFE452</code><button class="collect" aria-label="收藏槐黄色" aria-pressed="false">♡</button></div>
+<p>huái huáng · chinese-colors</p><small>配色建议 · 缃色　<i style="display:inline-block;width:28px;height:12px;background:#E4C478"></i></small><br><a href="/wallpapers/?color=171">用此色做壁纸　›</a></section>
+<section id="color-172"><button class="paint" data-color="#F0C649" style="background:#F0C649" aria-label="复制明黄色值"></button>
+<div class="row"><strong>明黄</strong><code>#F0C649</code><button class="collect" aria-label="收藏明黄色" aria-pressed="false">♡</button></div>
+<p>míng huáng · chinese-colors</p><small>配色建议 · 藕荷　<i style="display:inline-block;width:28px;height:12px;background:#C4A1AE"></i></small><br><a href="/wallpapers/?color=172">用此色做壁纸　›</a></section>
+<section id="color-173"><button class="paint" data-color="#F7D550" style="background:#F7D550" aria-label="复制丝瓜花黄色值"></button>
+<div class="row"><strong>丝瓜花黄</strong><code>#F7D550</code><button class="collect" aria-label="收藏丝瓜花黄色" aria-pressed="false">♡</button></div>
+<p>sī guā huā huáng · chinese-colors</p><small>配色建议 · 石绿　<i style="display:inline-block;width:28px;height:12px;background:#4D9078"></i></small><br><a href="/wallpapers/?color=173">用此色做壁纸　›</a></section>
+<section id="color-174"><button class="paint" data-color="#E2BD3B" style="background:#E2BD3B" aria-label="复制嫩姜黄色值"></button>
+<div class="row"><strong>嫩姜黄</strong><code>#E2BD3B</code><button class="collect" aria-label="收藏嫩姜黄色" aria-pressed="false">♡</button></div>
+<p>nèn jiāng huáng · chinese-colors</p><small>配色建议 · 石青　<i style="display:inline-block;width:28px;height:12px;background:#356394"></i></small><br><a href="/wallpapers/?color=174">用此色做壁纸　›</a></section>
+<section id="color-175"><button class="paint" data-color="#E4CF8E" style="background:#E4CF8E" aria-label="复制甘草黄色值"></button>
+<div class="row"><strong>甘草黄</strong><code>#E4CF8E</code><button class="collect" aria-label="收藏甘草黄色" aria-pressed="false">♡</button></div>
+<p>gān cǎo huáng · chinese-colors</p><small>配色建议 · 绛色　<i style="display:inline-block;width:28px;height:12px;background:#873D40"></i></small><br><a href="/wallpapers/?color=175">用此色做壁纸　›</a></section>
+<section id="color-176"><button class="paint" data-color="#E3D289" style="background:#E3D289" aria-label="复制小鶏黄色值"></button>
+<div class="row"><strong>小鶏黄</strong><code>#E3D289</code><button class="collect" aria-label="收藏小鶏黄色" aria-pressed="false">♡</button></div>
+<p>xiǎo jī huáng · chinese-colors</p><small>配色建议 · 藤黄　<i style="display:inline-block;width:28px;height:12px;background:#F4CD50"></i></small><br><a href="/wallpapers/?color=176">用此色做壁纸　›</a></section>
+<section id="color-177"><button class="paint" data-color="#CCC3AA" style="background:#CCC3AA" aria-label="复制芽灰色值"></button>
+<div class="row"><strong>芽灰</strong><code>#CCC3AA</code><button class="collect" aria-label="收藏芽灰色" aria-pressed="false">♡</button></div>
+<p>yá hūi · chinese-colors</p><small>配色建议 · 鸦青　<i style="display:inline-block;width:28px;height:12px;background:#354752"></i></small><br><a href="/wallpapers/?color=177">用此色做壁纸　›</a></section>
+<section id="color-178"><button class="paint" data-color="#E9DB39" style="background:#E9DB39" aria-label="复制柠檬黄色值"></button>
+<div class="row"><strong>柠檬黄</strong><code>#E9DB39</code><button class="collect" aria-label="收藏柠檬黄色" aria-pressed="false">♡</button></div>
+<p>níng méng huáng · chinese-colors</p><small>配色建议 · 松柏　<i style="display:inline-block;width:28px;height:12px;background:#365747"></i></small><br><a href="/wallpapers/?color=178">用此色做壁纸　›</a></section>
+<section id="color-179"><button class="paint" data-color="#D4D570" style="background:#D4D570" aria-label="复制杨桃色色值"></button>
+<div class="row"><strong>杨桃色</strong><code>#D4D570</code><button class="collect" aria-label="收藏杨桃色色" aria-pressed="false">♡</button></div>
+<p>yáng táo sè · chinese-colors</p><small>配色建议 · 桃红　<i style="display:inline-block;width:28px;height:12px;background:#EA8098"></i></small><br><a href="/wallpapers/?color=179">用此色做壁纸　›</a></section>
+<section id="color-180"><button class="paint" data-color="#EAE3B3" style="background:#EAE3B3" aria-label="复制淡黄色值"></button>
+<div class="row"><strong>淡黄</strong><code>#EAE3B3</code><button class="collect" aria-label="收藏淡黄色" aria-pressed="false">♡</button></div>
+<p>dàn huáng · chinese-colors</p><small>配色建议 · 鹅黄　<i style="display:inline-block;width:28px;height:12px;background:#F4E39D"></i></small><br><a href="/wallpapers/?color=180">用此色做壁纸　›</a></section>
+<section id="color-181"><button class="paint" data-color="#E9E6C5" style="background:#E9E6C5" aria-label="复制淡米色色值"></button>
+<div class="row"><strong>淡米色</strong><code>#E9E6C5</code><button class="collect" aria-label="收藏淡米色色" aria-pressed="false">♡</button></div>
+<p>dàn mǐ sè · chinese-colors</p><small>配色建议 · 葱绿　<i style="display:inline-block;width:28px;height:12px;background:#98BA73"></i></small><br><a href="/wallpapers/?color=181">用此色做壁纸　›</a></section>
+<section id="color-182"><button class="paint" data-color="#EBE8DB" style="background:#EBE8DB" aria-label="复制胡粉色值"></button>
+<div class="row"><strong>胡粉</strong><code>#EBE8DB</code><button class="collect" aria-label="收藏胡粉色" aria-pressed="false">♡</button></div>
+<p>hú fěn · chinese-colors</p><small>配色建议 · 杏黄　<i style="display:inline-block;width:28px;height:12px;background:#F6B859"></i></small><br><a href="/wallpapers/?color=182">用此色做壁纸　›</a></section>
+<section id="color-183"><button class="paint" data-color="#EDEADC" style="background:#EDEADC" aria-label="复制蛤粉色值"></button>
+<div class="row"><strong>蛤粉</strong><code>#EDEADC</code><button class="collect" aria-label="收藏蛤粉色" aria-pressed="false">♡</button></div>
+<p>há fěn · chinese-colors</p><small>配色建议 · 雪青　<i style="display:inline-block;width:28px;height:12px;background:#B0A6CB"></i></small><br><a href="/wallpapers/?color=183">用此色做壁纸　›</a></section>
+<section id="color-184"><button class="paint" data-color="#EDEBE0" style="background:#EDEBE0" aria-label="复制立徳粉色值"></button>
+<div class="row"><strong>立徳粉</strong><code>#EDEBE0</code><button class="collect" aria-label="收藏立徳粉色" aria-pressed="false">♡</button></div>
+<p>lì dé fěn · chinese-colors</p><small>配色建议 · 茶白　<i style="display:inline-block;width:28px;height:12px;background:#F4F0E4"></i></small><br><a href="/wallpapers/?color=184">用此色做壁纸　›</a></section>
+<section id="color-185"><button class="paint" data-color="#D9E396" style="background:#D9E396" aria-label="复制牙绿色值"></button>
+<div class="row"><strong>牙绿</strong><code>#D9E396</code><button class="collect" aria-label="收藏牙绿色" aria-pressed="false">♡</button></div>
+<p>yá lv̀ · chinese-colors</p><small>配色建议 · 水红　<i style="display:inline-block;width:28px;height:12px;background:#EDB2B7"></i></small><br><a href="/wallpapers/?color=185">用此色做壁纸　›</a></section>
+<section id="color-186"><button class="paint" data-color="#CDDB8F" style="background:#CDDB8F" aria-label="复制苦瓜绿色值"></button>
+<div class="row"><strong>苦瓜绿</strong><code>#CDDB8F</code><button class="collect" aria-label="收藏苦瓜绿色" aria-pressed="false">♡</button></div>
+<p>kǔ guā lv̀ · chinese-colors</p><small>配色建议 · 玄色　<i style="display:inline-block;width:28px;height:12px;background:#302C33"></i></small><br><a href="/wallpapers/?color=186">用此色做壁纸　›</a></section>
+<section id="color-187"><button class="paint" data-color="#DBCE54" style="background:#DBCE54" aria-label="复制草黄色值"></button>
+<div class="row"><strong>草黄</strong><code>#DBCE54</code><button class="collect" aria-label="收藏草黄色" aria-pressed="false">♡</button></div>
+<p>cǎo huáng · chinese-colors</p><small>配色建议 · 粉凤仙　<i style="display:inline-block;width:28px;height:12px;background:#EAC0CE"></i></small><br><a href="/wallpapers/?color=187">用此色做壁纸　›</a></section>
+<section id="color-188"><button class="paint" data-color="#B7B278" style="background:#B7B278" aria-label="复制枯绿色值"></button>
+<div class="row"><strong>枯绿</strong><code>#B7B278</code><button class="collect" aria-label="收藏枯绿色" aria-pressed="false">♡</button></div>
+<p>kū lv̀ · chinese-colors</p><small>配色建议 · 浅粉　<i style="display:inline-block;width:28px;height:12px;background:#E5B8C3"></i></small><br><a href="/wallpapers/?color=188">用此色做壁纸　›</a></section>
+<section id="color-189"><button class="paint" data-color="#7EA174" style="background:#7EA174" aria-label="复制嫩草绿色值"></button>
+<div class="row"><strong>嫩草绿</strong><code>#7EA174</code><button class="collect" aria-label="收藏嫩草绿色" aria-pressed="false">♡</button></div>
+<p>nèn cǎo lv̀ · chinese-colors</p><small>配色建议 · 淡粉　<i style="display:inline-block;width:28px;height:12px;background:#E8AFC5"></i></small><br><a href="/wallpapers/?color=189">用此色做壁纸　›</a></section>
+<section id="color-190"><button class="paint" data-color="#ABCC89" style="background:#ABCC89" aria-label="复制浅草绿色值"></button>
+<div class="row"><strong>浅草绿</strong><code>#ABCC89</code><button class="collect" aria-label="收藏浅草绿色" aria-pressed="false">♡</button></div>
+<p>qiǎn cǎo lv̀ · chinese-colors</p><small>配色建议 · 紫薇花　<i style="display:inline-block;width:28px;height:12px;background:#EEA5D1"></i></small><br><a href="/wallpapers/?color=190">用此色做壁纸　›</a></section>
+<section id="color-191"><button class="paint" data-color="#A5B795" style="background:#A5B795" aria-label="复制铜绿色色值"></button>
+<div class="row"><strong>铜绿色</strong><code>#A5B795</code><button class="collect" aria-label="收藏铜绿色色" aria-pressed="false">♡</button></div>
+<p>tóng lv̀ sè · chinese-colors</p><small>配色建议 · 暗粉　<i style="display:inline-block;width:28px;height:12px;background:#E18DAC"></i></small><br><a href="/wallpapers/?color=191">用此色做壁纸　›</a></section>
+<section id="color-192"><button class="paint" data-color="#9BAE86" style="background:#9BAE86" aria-label="复制青豆色色值"></button>
+<div class="row"><strong>青豆色</strong><code>#9BAE86</code><button class="collect" aria-label="收藏青豆色色" aria-pressed="false">♡</button></div>
+<p>qīng dòu sè · chinese-colors</p><small>配色建议 · 荷花红　<i style="display:inline-block;width:28px;height:12px;background:#EB7FAF"></i></small><br><a href="/wallpapers/?color=192">用此色做壁纸　›</a></section>
+<section id="color-193"><button class="paint" data-color="#94A657" style="background:#94A657" aria-label="复制黄绿色值"></button>
+<div class="row"><strong>黄绿</strong><code>#94A657</code><button class="collect" aria-label="收藏黄绿色" aria-pressed="false">♡</button></div>
+<p>huáng lv̀ · chinese-colors</p><small>配色建议 · 紫水晶　<i style="display:inline-block;width:28px;height:12px;background:#C3A6CB"></i></small><br><a href="/wallpapers/?color=193">用此色做壁纸　›</a></section>
+<section id="color-194"><button class="paint" data-color="#8C9636" style="background:#8C9636" aria-label="复制深芽绿色值"></button>
+<div class="row"><strong>深芽绿</strong><code>#8C9636</code><button class="collect" aria-label="收藏深芽绿色" aria-pressed="false">♡</button></div>
+<p>shēn yá lv̀ · chinese-colors</p><small>配色建议 · 浅石英紫　<i style="display:inline-block;width:28px;height:12px;background:#AB96C5"></i></small><br><a href="/wallpapers/?color=194">用此色做壁纸　›</a></section>
+<section id="color-195"><button class="paint" data-color="#5A715F" style="background:#5A715F" aria-label="复制夜绿色色值"></button>
+<div class="row"><strong>夜绿色</strong><code>#5A715F</code><button class="collect" aria-label="收藏夜绿色色" aria-pressed="false">♡</button></div>
+<p>yè lv̀ sè · chinese-colors</p><small>配色建议 · 浅凤仙紫　<i style="display:inline-block;width:28px;height:12px;background:#D294D3"></i></small><br><a href="/wallpapers/?color=195">用此色做壁纸　›</a></section>
+<section id="color-196"><button class="paint" data-color="#CAD4BA" style="background:#CAD4BA" aria-label="复制军绿色值"></button>
+<div class="row"><strong>军绿</strong><code>#CAD4BA</code><button class="collect" aria-label="收藏军绿色" aria-pressed="false">♡</button></div>
+<p>jūn lv̀ · chinese-colors</p><small>配色建议 · 木槿紫　<i style="display:inline-block;width:28px;height:12px;background:#A381BA"></i></small><br><a href="/wallpapers/?color=196">用此色做壁纸　›</a></section>
+<section id="color-197"><button class="paint" data-color="#4E5F45" style="background:#4E5F45" aria-label="复制苍绿色值"></button>
+<div class="row"><strong>苍绿</strong><code>#4E5F45</code><button class="collect" aria-label="收藏苍绿色" aria-pressed="false">♡</button></div>
+<p>cāng lv̀ · chinese-colors</p><small>配色建议 · 长春花色　<i style="display:inline-block;width:28px;height:12px;background:#DE7AB1"></i></small><br><a href="/wallpapers/?color=197">用此色做壁纸　›</a></section>
+<section id="color-198"><button class="paint" data-color="#6A6834" style="background:#6A6834" aria-label="复制橄榄绿色值"></button>
+<div class="row"><strong>橄榄绿</strong><code>#6A6834</code><button class="collect" aria-label="收藏橄榄绿色" aria-pressed="false">♡</button></div>
+<p>gǎn lǎn lv̀ · chinese-colors</p><small>配色建议 · 洋葱紫　<i style="display:inline-block;width:28px;height:12px;background:#9C6680"></i></small><br><a href="/wallpapers/?color=198">用此色做壁纸　›</a></section>
+<section id="color-199"><button class="paint" data-color="#519670" style="background:#519670" aria-label="复制冬瓜绿色值"></button>
+<div class="row"><strong>冬瓜绿</strong><code>#519670</code><button class="collect" aria-label="收藏冬瓜绿色" aria-pressed="false">♡</button></div>
+<p>dōng guā lv̀ · chinese-colors</p><small>配色建议 · 紫罗蓝　<i style="display:inline-block;width:28px;height:12px;background:#732E7E"></i></small><br><a href="/wallpapers/?color=199">用此色做壁纸　›</a></section>
+<section id="color-200"><button class="paint" data-color="#96BB8F" style="background:#96BB8F" aria-label="复制荷茎绿色值"></button>
+<div class="row"><strong>荷茎绿</strong><code>#96BB8F</code><button class="collect" aria-label="收藏荷茎绿色" aria-pressed="false">♡</button></div>
+<p>hé jīng lv̀ · chinese-colors</p><small>配色建议 · 龙胆紫　<i style="display:inline-block;width:28px;height:12px;background:#423171"></i></small><br><a href="/wallpapers/?color=200">用此色做壁纸　›</a></section>
+<section id="color-201"><button class="paint" data-color="#4F7E57" style="background:#4F7E57" aria-label="复制绿琉璃色色值"></button>
+<div class="row"><strong>绿琉璃色</strong><code>#4F7E57</code><button class="collect" aria-label="收藏绿琉璃色色" aria-pressed="false">♡</button></div>
+<p>lv̀ líu lí sè · chinese-colors</p><small>配色建议 · 雪紫　<i style="display:inline-block;width:28px;height:12px;background:#79485A"></i></small><br><a href="/wallpapers/?color=201">用此色做壁纸　›</a></section>
+<section id="color-202"><button class="paint" data-color="#93B469" style="background:#93B469" aria-label="复制嫩葱绿色值"></button>
+<div class="row"><strong>嫩葱绿</strong><code>#93B469</code><button class="collect" aria-label="收藏嫩葱绿色" aria-pressed="false">♡</button></div>
+<p>nèn cōng lv̀ · chinese-colors</p><small>配色建议 · 红莲灰　<i style="display:inline-block;width:28px;height:12px;background:#C76079"></i></small><br><a href="/wallpapers/?color=202">用此色做壁纸　›</a></section>
+<section id="color-203"><button class="paint" data-color="#008E59" style="background:#008E59" aria-label="复制鹦鹉绿色值"></button>
+<div class="row"><strong>鹦鹉绿</strong><code>#008E59</code><button class="collect" aria-label="收藏鹦鹉绿色" aria-pressed="false">♡</button></div>
+<p>yīng wǔ lv̀ · chinese-colors</p><small>配色建议 · 艶粉　<i style="display:inline-block;width:28px;height:12px;background:#D3547E"></i></small><br><a href="/wallpapers/?color=203">用此色做壁纸　›</a></section>
+<section id="color-204"><button class="paint" data-color="#006E5F" style="background:#006E5F" aria-label="复制翠绿色值"></button>
+<div class="row"><strong>翠绿</strong><code>#006E5F</code><button class="collect" aria-label="收藏翠绿色" aria-pressed="false">♡</button></div>
+<p>cùi lv̀ · chinese-colors</p><small>配色建议 · 紫粉　<i style="display:inline-block;width:28px;height:12px;background:#A54358"></i></small><br><a href="/wallpapers/?color=204">用此色做壁纸　›</a></section>
+<section id="color-205"><button class="paint" data-color="#46817E" style="background:#46817E" aria-label="复制湖绿色值"></button>
+<div class="row"><strong>湖绿</strong><code>#46817E</code><button class="collect" aria-label="收藏湖绿色" aria-pressed="false">♡</button></div>
+<p>hú lv̀ · chinese-colors</p><small>配色建议 · 鶏冠花红　<i style="display:inline-block;width:28px;height:12px;background:#A52664"></i></small><br><a href="/wallpapers/?color=205">用此色做壁纸　›</a></section>
+<section id="color-206"><button class="paint" data-color="#168570" style="background:#168570" aria-label="复制粗孔雀绿色值"></button>
+<div class="row"><strong>粗孔雀绿</strong><code>#168570</code><button class="collect" aria-label="收藏粗孔雀绿色" aria-pressed="false">♡</button></div>
+<p>cū kǒng què lv̀ · chinese-colors</p><small>配色建议 · 青莲紫　<i style="display:inline-block;width:28px;height:12px;background:#95509F"></i></small><br><a href="/wallpapers/?color=206">用此色做壁纸　›</a></section>
+<section id="color-207"><button class="paint" data-color="#2F8F6D" style="background:#2F8F6D" aria-label="复制深绿宝石色值"></button>
+<div class="row"><strong>深绿宝石</strong><code>#2F8F6D</code><button class="collect" aria-label="收藏深绿宝石色" aria-pressed="false">♡</button></div>
+<p>shēn lv̀ bǎo shí · chinese-colors</p><small>配色建议 · 牵牛紫　<i style="display:inline-block;width:28px;height:12px;background:#A22076"></i></small><br><a href="/wallpapers/?color=207">用此色做壁纸　›</a></section>
+<section id="color-208"><button class="paint" data-color="#5C8987" style="background:#5C8987" aria-label="复制灰绿色值"></button>
+<div class="row"><strong>灰绿</strong><code>#5C8987</code><button class="collect" aria-label="收藏灰绿色" aria-pressed="false">♡</button></div>
+<p>hūi lv̀ · chinese-colors</p><small>配色建议 · 品红　<i style="display:inline-block;width:28px;height:12px;background:#A71368"></i></small><br><a href="/wallpapers/?color=208">用此色做壁纸　›</a></section>
+<section id="color-209"><button class="paint" data-color="#68927D" style="background:#68927D" aria-label="复制冬绿色值"></button>
+<div class="row"><strong>冬绿</strong><code>#68927D</code><button class="collect" aria-label="收藏冬绿色" aria-pressed="false">♡</button></div>
+<p>dōng lv̀ · chinese-colors</p><small>配色建议 · 苏木色　<i style="display:inline-block;width:28px;height:12px;background:#AE506B"></i></small><br><a href="/wallpapers/?color=209">用此色做壁纸　›</a></section>
+<section id="color-210"><button class="paint" data-color="#00B483" style="background:#00B483" aria-label="复制巴黎绿色值"></button>
+<div class="row"><strong>巴黎绿</strong><code>#00B483</code><button class="collect" aria-label="收藏巴黎绿色" aria-pressed="false">♡</button></div>
+<p>bā lí lv̀ · chinese-colors</p><small>配色建议 · 玫瑰红　<i style="display:inline-block;width:28px;height:12px;background:#973444"></i></small><br><a href="/wallpapers/?color=210">用此色做壁纸　›</a></section>
+<section id="color-211"><button class="paint" data-color="#8AC28E" style="background:#8AC28E" aria-label="复制果绿色值"></button>
+<div class="row"><strong>果绿</strong><code>#8AC28E</code><button class="collect" aria-label="收藏果绿色" aria-pressed="false">♡</button></div>
+<p>guǒ lv̀ · chinese-colors</p><small>配色建议 · 玫瑰灰　<i style="display:inline-block;width:28px;height:12px;background:#793D56"></i></small><br><a href="/wallpapers/?color=211">用此色做壁纸　›</a></section>
+<section id="color-212"><button class="paint" data-color="#88D5B9" style="background:#88D5B9" aria-label="复制玉绿色值"></button>
+<div class="row"><strong>玉绿</strong><code>#88D5B9</code><button class="collect" aria-label="收藏玉绿色" aria-pressed="false">♡</button></div>
+<p>yù lv̀ · chinese-colors</p><small>配色建议 · 臙脂　<i style="display:inline-block;width:28px;height:12px;background:#952E3A"></i></small><br><a href="/wallpapers/?color=212">用此色做壁纸　›</a></section>
+<section id="color-213"><button class="paint" data-color="#88AEA3" style="background:#88AEA3" aria-label="复制果灰色值"></button>
+<div class="row"><strong>果灰</strong><code>#88AEA3</code><button class="collect" aria-label="收藏果灰色" aria-pressed="false">♡</button></div>
+<p>guǒ hūi · chinese-colors</p><small>配色建议 · 辰沙　<i style="display:inline-block;width:28px;height:12px;background:#AF5E53"></i></small><br><a href="/wallpapers/?color=213">用此色做壁纸　›</a></section>
+<section id="color-214"><button class="paint" data-color="#569597" style="background:#569597" aria-label="复制碧玉石色值"></button>
+<div class="row"><strong>碧玉石</strong><code>#569597</code><button class="collect" aria-label="收藏碧玉石色" aria-pressed="false">♡</button></div>
+<p>bì yù shí · chinese-colors</p><small>配色建议 · 砖红　<i style="display:inline-block;width:28px;height:12px;background:#AA4D3D"></i></small><br><a href="/wallpapers/?color=214">用此色做壁纸　›</a></section>
+<section id="color-215"><button class="paint" data-color="#84C0BE" style="background:#84C0BE" aria-label="复制浅松绿色值"></button>
+<div class="row"><strong>浅松绿</strong><code>#84C0BE</code><button class="collect" aria-label="收藏浅松绿色" aria-pressed="false">♡</button></div>
+<p>qiǎn sōng lv̀ · chinese-colors</p><small>配色建议 · 殷红　<i style="display:inline-block;width:28px;height:12px;background:#A4414F"></i></small><br><a href="/wallpapers/?color=215">用此色做壁纸　›</a></section>
+<section id="color-216"><button class="paint" data-color="#67B4B0" style="background:#67B4B0" aria-label="复制深松绿色值"></button>
+<div class="row"><strong>深松绿</strong><code>#67B4B0</code><button class="collect" aria-label="收藏深松绿色" aria-pressed="false">♡</button></div>
+<p>shēn sōng lv̀ · chinese-colors</p><small>配色建议 · 银红　<i style="display:inline-block;width:28px;height:12px;background:#C56978"></i></small><br><a href="/wallpapers/?color=216">用此色做壁纸　›</a></section>
+<section id="color-217"><button class="paint" data-color="#A9E1D3" style="background:#A9E1D3" aria-label="复制浅鲜绿色值"></button>
+<div class="row"><strong>浅鲜绿</strong><code>#A9E1D3</code><button class="collect" aria-label="收藏浅鲜绿色" aria-pressed="false">♡</button></div>
+<p>qiǎn xiān lv̀ · chinese-colors</p><small>配色建议 · 肉红　<i style="display:inline-block;width:28px;height:12px;background:#C17886"></i></small><br><a href="/wallpapers/?color=217">用此色做壁纸　›</a></section>
+<section id="color-218"><button class="paint" data-color="#90CAAF" style="background:#90CAAF" aria-label="复制三绿色值"></button>
+<div class="row"><strong>三绿</strong><code>#90CAAF</code><button class="collect" aria-label="收藏三绿色" aria-pressed="false">♡</button></div>
+<p>sān lv̀ · chinese-colors</p><small>配色建议 · 妃红　<i style="display:inline-block;width:28px;height:12px;background:#C35655"></i></small><br><a href="/wallpapers/?color=218">用此色做壁纸　›</a></section>
+<section id="color-219"><button class="paint" data-color="#BADED1" style="background:#BADED1" aria-label="复制枝绿色值"></button>
+<div class="row"><strong>枝绿</strong><code>#BADED1</code><button class="collect" aria-label="收藏枝绿色" aria-pressed="false">♡</button></div>
+<p>zhī lv̀ · chinese-colors</p><small>配色建议 · 猩红　<i style="display:inline-block;width:28px;height:12px;background:#C43739"></i></small><br><a href="/wallpapers/?color=219">用此色做壁纸　›</a></section>
+<section id="color-220"><button class="paint" data-color="#AEC4B7" style="background:#AEC4B7" aria-label="复制淡灰绿色值"></button>
+<div class="row"><strong>淡灰绿</strong><code>#AEC4B7</code><button class="collect" aria-label="收藏淡灰绿色" aria-pressed="false">♡</button></div>
+<p>dàn hūi lv̀ · chinese-colors</p><small>配色建议 · 血红　<i style="display:inline-block;width:28px;height:12px;background:#A03E28"></i></small><br><a href="/wallpapers/?color=220">用此色做壁纸　›</a></section>
+<section id="color-221"><button class="paint" data-color="#BED2B6" style="background:#BED2B6" aria-label="复制水黄色值"></button>
+<div class="row"><strong>水黄</strong><code>#BED2B6</code><button class="collect" aria-label="收藏水黄色" aria-pressed="false">♡</button></div>
+<p>shǔi huáng · chinese-colors</p><small>配色建议 · 月季红　<i style="display:inline-block;width:28px;height:12px;background:#BB1C33"></i></small><br><a href="/wallpapers/?color=221">用此色做壁纸　›</a></section>
+<section id="color-222"><button class="paint" data-color="#B8D6C2" style="background:#B8D6C2" aria-label="复制淡绿色值"></button>
+<div class="row"><strong>淡绿</strong><code>#B8D6C2</code><button class="collect" aria-label="收藏淡绿色" aria-pressed="false">♡</button></div>
+<p>dàn lv̀ · chinese-colors</p><small>配色建议 · 茉莉花红　<i style="display:inline-block;width:28px;height:12px;background:#B31F45"></i></small><br><a href="/wallpapers/?color=222">用此色做壁纸　›</a></section>
+<section id="color-223"><button class="paint" data-color="#D1E3DB" style="background:#D1E3DB" aria-label="复制鸭蛋青色值"></button>
+<div class="row"><strong>鸭蛋青</strong><code>#D1E3DB</code><button class="collect" aria-label="收藏鸭蛋青色" aria-pressed="false">♡</button></div>
+<p>yā dàn qīng · chinese-colors</p><small>配色建议 · 乌罗松红　<i style="display:inline-block;width:28px;height:12px;background:#C5283D"></i></small><br><a href="/wallpapers/?color=223">用此色做壁纸　›</a></section>
+<section id="color-224"><button class="paint" data-color="#BBE2D6" style="background:#BBE2D6" aria-label="复制浅水绿色值"></button>
+<div class="row"><strong>浅水绿</strong><code>#BBE2D6</code><button class="collect" aria-label="收藏浅水绿色" aria-pressed="false">♡</button></div>
+<p>qiǎn shǔi lv̀ · chinese-colors</p><small>配色建议 · 银星海棠　<i style="display:inline-block;width:28px;height:12px;background:#D13559"></i></small><br><a href="/wallpapers/?color=224">用此色做壁纸　›</a></section>
+<section id="color-225"><button class="paint" data-color="#CADDD5" style="background:#CADDD5" aria-label="复制浅青瓷釉色色值"></button>
+<div class="row"><strong>浅青瓷釉色</strong><code>#CADDD5</code><button class="collect" aria-label="收藏浅青瓷釉色色" aria-pressed="false">♡</button></div>
+<p>qiǎn qīng cí yòu sè · chinese-colors</p><small>配色建议 · 象牙红　<i style="display:inline-block;width:28px;height:12px;background:#BC343C"></i></small><br><a href="/wallpapers/?color=225">用此色做壁纸　›</a></section>
+<section id="color-226"><button class="paint" data-color="#B1C5B4" style="background:#B1C5B4" aria-label="复制龙泉青瓷釉色色值"></button>
+<div class="row"><strong>龙泉青瓷釉色</strong><code>#B1C5B4</code><button class="collect" aria-label="收藏龙泉青瓷釉色色" aria-pressed="false">♡</button></div>
+<p>lóng quán qīng cí yòu sè · chinese-colors</p><small>配色建议 · 曙红　<i style="display:inline-block;width:28px;height:12px;background:#935458"></i></small><br><a href="/wallpapers/?color=226">用此色做壁纸　›</a></section>
+<section id="color-227"><button class="paint" data-color="#E3EFD1" style="background:#E3EFD1" aria-label="复制春绿色值"></button>
+<div class="row"><strong>春绿</strong><code>#E3EFD1</code><button class="collect" aria-label="收藏春绿色" aria-pressed="false">♡</button></div>
+<p>chūn lv̀ · chinese-colors</p><small>配色建议 · 牡丹红　<i style="display:inline-block;width:28px;height:12px;background:#B80233"></i></small><br><a href="/wallpapers/?color=227">用此色做壁纸　›</a></section>
+<section id="color-228"><button class="paint" data-color="#D1E2DE" style="background:#D1E2DE" aria-label="复制月白色色值"></button>
+<div class="row"><strong>月白色</strong><code>#D1E2DE</code><button class="collect" aria-label="收藏月白色色" aria-pressed="false">♡</button></div>
+<p>yuè bái sè · chinese-colors</p><small>配色建议 · 艶红　<i style="display:inline-block;width:28px;height:12px;background:#CC3536"></i></small><br><a href="/wallpapers/?color=228">用此色做壁纸　›</a></section>
+<section id="color-229"><button class="paint" data-color="#B8C8B7" style="background:#B8C8B7" aria-label="复制锈绿色值"></button>
+<div class="row"><strong>锈绿</strong><code>#B8C8B7</code><button class="collect" aria-label="收藏锈绿色" aria-pressed="false">♡</button></div>
+<p>xìu lv̀ · chinese-colors</p><small>配色建议 · 蕉红色　<i style="display:inline-block;width:28px;height:12px;background:#CF292F"></i></small><br><a href="/wallpapers/?color=229">用此色做壁纸　›</a></section>
+<section id="color-230"><button class="paint" data-color="#E7E5D0" style="background:#E7E5D0" aria-label="复制蝋白色值"></button>
+<div class="row"><strong>蝋白</strong><code>#E7E5D0</code><button class="collect" aria-label="收藏蝋白色" aria-pressed="false">♡</button></div>
+<p>là bái · chinese-colors</p><small>配色建议 · 银朱　<i style="display:inline-block;width:28px;height:12px;background:#D15D5E"></i></small><br><a href="/wallpapers/?color=230">用此色做壁纸　›</a></section>
+<section id="color-231"><button class="paint" data-color="#A9B08F" style="background:#A9B08F" aria-label="复制芦灰色值"></button>
+<div class="row"><strong>芦灰</strong><code>#A9B08F</code><button class="collect" aria-label="收藏芦灰色" aria-pressed="false">♡</button></div>
+<p>lú hūi · chinese-colors</p><small>配色建议 · 二朱　<i style="display:inline-block;width:28px;height:12px;background:#C6574B"></i></small><br><a href="/wallpapers/?color=231">用此色做壁纸　›</a></section>
+<section id="color-232"><button class="paint" data-color="#B7B99C" style="background:#B7B99C" aria-label="复制虾灰色值"></button>
+<div class="row"><strong>虾灰</strong><code>#B7B99C</code><button class="collect" aria-label="收藏虾灰色" aria-pressed="false">♡</button></div>
+<p>xiā hūi · chinese-colors</p><small>配色建议 · 朱膘　<i style="display:inline-block;width:28px;height:12px;background:#E35C3E"></i></small><br><a href="/wallpapers/?color=232">用此色做壁纸　›</a></section>
+<section id="color-233"><button class="paint" data-color="#A2B2A9" style="background:#A2B2A9" aria-label="复制大理石色色值"></button>
+<div class="row"><strong>大理石色</strong><code>#A2B2A9</code><button class="collect" aria-label="收藏大理石色色" aria-pressed="false">♡</button></div>
+<p>dà lǐ shí sè · chinese-colors</p><small>配色建议 · 章丹　<i style="display:inline-block;width:28px;height:12px;background:#EB652D"></i></small><br><a href="/wallpapers/?color=233">用此色做壁纸　›</a></section>
+<section id="color-234"><button class="paint" data-color="#919481" style="background:#919481" aria-label="复制法国梧桐皮色色值"></button>
+<div class="row"><strong>法国梧桐皮色</strong><code>#919481</code><button class="collect" aria-label="收藏法国梧桐皮色色" aria-pressed="false">♡</button></div>
+<p>fǎ guó wú tóng pí sè · chinese-colors</p><small>配色建议 · 蕃茄红　<i style="display:inline-block;width:28px;height:12px;background:#C4473D"></i></small><br><a href="/wallpapers/?color=234">用此色做壁纸　›</a></section>
+<section id="color-235"><button class="paint" data-color="#7F877A" style="background:#7F877A" aria-label="复制中条虾绿色值"></button>
+<div class="row"><strong>中条虾绿</strong><code>#7F877A</code><button class="collect" aria-label="收藏中条虾绿色" aria-pressed="false">♡</button></div>
+<p>zhōng tiáo xiā lv̀ · chinese-colors</p><small>配色建议 · 榴花红　<i style="display:inline-block;width:28px;height:12px;background:#D54B44"></i></small><br><a href="/wallpapers/?color=235">用此色做壁纸　›</a></section>
+<section id="color-236"><button class="paint" data-color="#B6B196" style="background:#B6B196" aria-label="复制灰米色值"></button>
+<div class="row"><strong>灰米</strong><code>#B6B196</code><button class="collect" aria-label="收藏灰米色" aria-pressed="false">♡</button></div>
+<p>hūi mǐ · chinese-colors</p><small>配色建议 · 柿子色　<i style="display:inline-block;width:28px;height:12px;background:#ED7A3D"></i></small><br><a href="/wallpapers/?color=236">用此色做壁纸　›</a></section>
+<section id="color-237"><button class="paint" data-color="#BEC5B5" style="background:#BEC5B5" aria-label="复制松绿色色值"></button>
+<div class="row"><strong>松绿色</strong><code>#BEC5B5</code><button class="collect" aria-label="收藏松绿色色" aria-pressed="false">♡</button></div>
+<p>sōng lv̀ sè · chinese-colors</p><small>配色建议 · 桔红　<i style="display:inline-block;width:28px;height:12px;background:#E7693F"></i></small><br><a href="/wallpapers/?color=237">用此色做壁纸　›</a></section>
+<section id="color-238"><button class="paint" data-color="#647372" style="background:#647372" aria-label="复制暗灰色值"></button>
+<div class="row"><strong>暗灰</strong><code>#647372</code><button class="collect" aria-label="收藏暗灰色" aria-pressed="false">♡</button></div>
+<p>àn hūi · chinese-colors</p><small>配色建议 · 桔黄　<i style="display:inline-block;width:28px;height:12px;background:#E8853B"></i></small><br><a href="/wallpapers/?color=238">用此色做壁纸　›</a></section>
+<section id="color-239"><button class="paint" data-color="#647370" style="background:#647370" aria-label="复制卡其绿色值"></button>
+<div class="row"><strong>卡其绿</strong><code>#647370</code><button class="collect" aria-label="收藏卡其绿色" aria-pressed="false">♡</button></div>
+<p>qiǎ qí lv̀ · chinese-colors</p><small>配色建议 · 红扇贝色　<i style="display:inline-block;width:28px;height:12px;background:#E9745A"></i></small><br><a href="/wallpapers/?color=239">用此色做壁纸　›</a></section>
+<section id="color-240"><button class="paint" data-color="#7A988E" style="background:#7A988E" aria-label="复制蟹青色值"></button>
+<div class="row"><strong>蟹青</strong><code>#7A988E</code><button class="collect" aria-label="收藏蟹青色" aria-pressed="false">♡</button></div>
+<p>xiè qīng · chinese-colors</p><small>配色建议 · 粉橙色　<i style="display:inline-block;width:28px;height:12px;background:#F89155"></i></small><br><a href="/wallpapers/?color=240">用此色做壁纸　›</a></section>
+<section id="color-241"><button class="paint" data-color="#7A988B" style="background:#7A988B" aria-label="复制青虾色色值"></button>
+<div class="row"><strong>青虾色</strong><code>#7A988B</code><button class="collect" aria-label="收藏青虾色色" aria-pressed="false">♡</button></div>
+<p>qīng xiā sè · chinese-colors</p><small>配色建议 · 金红　<i style="display:inline-block;width:28px;height:12px;background:#F07544"></i></small><br><a href="/wallpapers/?color=241">用此色做壁纸　›</a></section>
+<section id="color-242"><button class="paint" data-color="#507883" style="background:#507883" aria-label="复制玉石蓝色值"></button>
+<div class="row"><strong>玉石蓝</strong><code>#507883</code><button class="collect" aria-label="收藏玉石蓝色" aria-pressed="false">♡</button></div>
+<p>yù shí lán · chinese-colors</p><small>配色建议 · 雄精　<i style="display:inline-block;width:28px;height:12px;background:#E47542"></i></small><br><a href="/wallpapers/?color=242">用此色做壁纸　›</a></section>
+<section id="color-243"><button class="paint" data-color="#7C9283" style="background:#7C9283" aria-label="复制橄榄灰色值"></button>
+<div class="row"><strong>橄榄灰</strong><code>#7C9283</code><button class="collect" aria-label="收藏橄榄灰色" aria-pressed="false">♡</button></div>
+<p>gǎn lǎn hūi · chinese-colors</p><small>配色建议 · 金黄　<i style="display:inline-block;width:28px;height:12px;background:#C77A3A"></i></small><br><a href="/wallpapers/?color=243">用此色做壁纸　›</a></section>
+<section id="color-244"><button class="paint" data-color="#3D6E53" style="background:#3D6E53" aria-label="复制老绿色值"></button>
+<div class="row"><strong>老绿</strong><code>#3D6E53</code><button class="collect" aria-label="收藏老绿色" aria-pressed="false">♡</button></div>
+<p>lǎo lv̀ · chinese-colors</p><small>配色建议 · 雄黄　<i style="display:inline-block;width:28px;height:12px;background:#D0853D"></i></small><br><a href="/wallpapers/?color=244">用此色做壁纸　›</a></section>
+<section id="color-245"><button class="paint" data-color="#3F5B50" style="background:#3F5B50" aria-label="复制墨绿色值"></button>
+<div class="row"><strong>墨绿</strong><code>#3F5B50</code><button class="collect" aria-label="收藏墨绿色" aria-pressed="false">♡</button></div>
+<p>mò lv̀ · chinese-colors</p><small>配色建议 · 虾黄　<i style="display:inline-block;width:28px;height:12px;background:#E1A14D"></i></small><br><a href="/wallpapers/?color=245">用此色做壁纸　›</a></section>
+<section id="color-246"><button class="paint" data-color="#5C5A46" style="background:#5C5A46" aria-label="复制焦茶色色值"></button>
+<div class="row"><strong>焦茶色</strong><code>#5C5A46</code><button class="collect" aria-label="收藏焦茶色色" aria-pressed="false">♡</button></div>
+<p>jiāo chá sè · chinese-colors</p><small>配色建议 · 艶黄　<i style="display:inline-block;width:28px;height:12px;background:#E1A105"></i></small><br><a href="/wallpapers/?color=246">用此色做壁纸　›</a></section>
+<section id="color-247"><button class="paint" data-color="#5C614F" style="background:#5C614F" aria-label="复制茶绿色值"></button>
+<div class="row"><strong>茶绿</strong><code>#5C614F</code><button class="collect" aria-label="收藏茶绿色" aria-pressed="false">♡</button></div>
+<p>chá lv̀ · chinese-colors</p><small>配色建议 · 十様锦　<i style="display:inline-block;width:28px;height:12px;background:#FCB1AA"></i></small><br><a href="/wallpapers/?color=247">用此色做壁纸　›</a></section>
+<section id="color-248"><button class="paint" data-color="#5E6042" style="background:#5E6042" aria-label="复制鉄绿色值"></button>
+<div class="row"><strong>鉄绿</strong><code>#5E6042</code><button class="collect" aria-label="收藏鉄绿色" aria-pressed="false">♡</button></div>
+<p>tiě lv̀ · chinese-colors</p><small>配色建议 · 凤仙粉　<i style="display:inline-block;width:28px;height:12px;background:#F4A9AA"></i></small><br><a href="/wallpapers/?color=248">用此色做壁纸　›</a></section>
+<section id="color-249"><button class="paint" data-color="#45554A" style="background:#45554A" aria-label="复制油绿色值"></button>
+<div class="row"><strong>油绿</strong><code>#45554A</code><button class="collect" aria-label="收藏油绿色" aria-pressed="false">♡</button></div>
+<p>yóu lv̀ · chinese-colors</p><small>配色建议 · 肉粉　<i style="display:inline-block;width:28px;height:12px;background:#F1C7BE"></i></small><br><a href="/wallpapers/?color=249">用此色做壁纸　›</a></section>
+<section id="color-250"><button class="paint" data-color="#675B46" style="background:#675B46" aria-label="复制草灰色色值"></button>
+<div class="row"><strong>草灰色</strong><code>#675B46</code><button class="collect" aria-label="收藏草灰色色" aria-pressed="false">♡</button></div>
+<p>cǎo hūi sè · chinese-colors</p><small>配色建议 · 肉黄　<i style="display:inline-block;width:28px;height:12px;background:#F0B69D"></i></small><br><a href="/wallpapers/?color=250">用此色做壁纸　›</a></section>
+<section id="color-251"><button class="paint" data-color="#4A6F5D" style="background:#4A6F5D" aria-label="复制暗苔绿色值"></button>
+<div class="row"><strong>暗苔绿</strong><code>#4A6F5D</code><button class="collect" aria-label="收藏暗苔绿色" aria-pressed="false">♡</button></div>
+<p>àn tái lv̀ · chinese-colors</p><small>配色建议 · 釉红　<i style="display:inline-block;width:28px;height:12px;background:#B65B46"></i></small><br><a href="/wallpapers/?color=251">用此色做壁纸　›</a></section>
+<section id="color-252"><button class="paint" data-color="#155461" style="background:#155461" aria-label="复制毛绿色值"></button>
+<div class="row"><strong>毛绿</strong><code>#155461</code><button class="collect" aria-label="收藏毛绿色" aria-pressed="false">♡</button></div>
+<p>máo lv̀ · chinese-colors</p><small>配色建议 · 红灰莲　<i style="display:inline-block;width:28px;height:12px;background:#BB848C"></i></small><br><a href="/wallpapers/?color=252">用此色做壁纸　›</a></section>
+<section id="color-253"><button class="paint" data-color="#576768" style="background:#576768" aria-label="复制深灰色值"></button>
+<div class="row"><strong>深灰</strong><code>#576768</code><button class="collect" aria-label="收藏深灰色" aria-pressed="false">♡</button></div>
+<p>shēn hūi · chinese-colors</p><small>配色建议 · 蛤蜊粉　<i style="display:inline-block;width:28px;height:12px;background:#DA9583"></i></small><br><a href="/wallpapers/?color=253">用此色做壁纸　›</a></section>
+<section id="color-254"><button class="paint" data-color="#455667" style="background:#455667" aria-label="复制鹊灰色值"></button>
+<div class="row"><strong>鹊灰</strong><code>#455667</code><button class="collect" aria-label="收藏鹊灰色" aria-pressed="false">♡</button></div>
+<p>què hūi · chinese-colors</p><small>配色建议 · 锈红　<i style="display:inline-block;width:28px;height:12px;background:#4D1919"></i></small><br><a href="/wallpapers/?color=254">用此色做壁纸　›</a></section>
+<section id="color-255"><button class="paint" data-color="#637179" style="background:#637179" aria-label="复制深瓦灰色值"></button>
+<div class="row"><strong>深瓦灰</strong><code>#637179</code><button class="collect" aria-label="收藏深瓦灰色" aria-pressed="false">♡</button></div>
+<p>shēn wǎ hūi · chinese-colors</p><small>配色建议 · 土红　<i style="display:inline-block;width:28px;height:12px;background:#A95352"></i></small><br><a href="/wallpapers/?color=255">用此色做壁纸　›</a></section>
+<section id="color-256"><button class="paint" data-color="#58665E" style="background:#58665E" aria-label="复制苔灰色值"></button>
+<div class="row"><strong>苔灰</strong><code>#58665E</code><button class="collect" aria-label="收藏苔灰色" aria-pressed="false">♡</button></div>
+<p>tái hūi · chinese-colors</p><small>配色建议 · 玛瑙色　<i style="display:inline-block;width:28px;height:12px;background:#C06B49"></i></small><br><a href="/wallpapers/?color=256">用此色做壁纸　›</a></section>
+<section id="color-257"><button class="paint" data-color="#658A98" style="background:#658A98" aria-label="复制蟹蓝色值"></button>
+<div class="row"><strong>蟹蓝</strong><code>#658A98</code><button class="collect" aria-label="收藏蟹蓝色" aria-pressed="false">♡</button></div>
+<p>xiè lán · chinese-colors</p><small>配色建议 · 赭石色　<i style="display:inline-block;width:28px;height:12px;background:#C37E5F"></i></small><br><a href="/wallpapers/?color=257">用此色做壁纸　›</a></section>
+<section id="color-258"><button class="paint" data-color="#6D817D" style="background:#6D817D" aria-label="复制冬灰色色值"></button>
+<div class="row"><strong>冬灰色</strong><code>#6D817D</code><button class="collect" aria-label="收藏冬灰色色" aria-pressed="false">♡</button></div>
+<p>dōng hūi sè · chinese-colors</p><small>配色建议 · 赭红　<i style="display:inline-block;width:28px;height:12px;background:#B56F58"></i></small><br><a href="/wallpapers/?color=258">用此色做壁纸　›</a></section>
+<section id="color-259"><button class="paint" data-color="#AAC2C4" style="background:#AAC2C4" aria-label="复制云灰色值"></button>
+<div class="row"><strong>云灰</strong><code>#AAC2C4</code><button class="collect" aria-label="收藏云灰色" aria-pressed="false">♡</button></div>
+<p>yún hūi · chinese-colors</p><small>配色建议 · 红狐色　<i style="display:inline-block;width:28px;height:12px;background:#C18453"></i></small><br><a href="/wallpapers/?color=259">用此色做壁纸　›</a></section>
+<section id="color-260"><button class="paint" data-color="#95B1BA" style="background:#95B1BA" aria-label="复制鸽灰色值"></button>
+<div class="row"><strong>鸽灰</strong><code>#95B1BA</code><button class="collect" aria-label="收藏鸽灰色" aria-pressed="false">♡</button></div>
+<p>gē hūi · chinese-colors</p><small>配色建议 · 黄棕色　<i style="display:inline-block;width:28px;height:12px;background:#A5855E"></i></small><br><a href="/wallpapers/?color=260">用此色做壁纸　›</a></section>
+<section id="color-261"><button class="paint" data-color="#8AA4A8" style="background:#8AA4A8" aria-label="复制蓝灰色色值"></button>
+<div class="row"><strong>蓝灰色</strong><code>#8AA4A8</code><button class="collect" aria-label="收藏蓝灰色色" aria-pressed="false">♡</button></div>
+<p>lán hūi sè · chinese-colors</p><small>配色建议 · 棕茶　<i style="display:inline-block;width:28px;height:12px;background:#B8844F"></i></small><br><a href="/wallpapers/?color=261">用此色做壁纸　›</a></section>
+<section id="color-262"><button class="paint" data-color="#949C97" style="background:#949C97" aria-label="复制水貂灰色值"></button>
+<div class="row"><strong>水貂灰</strong><code>#949C97</code><button class="collect" aria-label="收藏水貂灰色" aria-pressed="false">♡</button></div>
+<p>shǔi diāo hūi · chinese-colors</p><small>配色建议 · 中驼　<i style="display:inline-block;width:28px;height:12px;background:#9B7E62"></i></small><br><a href="/wallpapers/?color=262">用此色做壁纸　›</a></section>
+<section id="color-263"><button class="paint" data-color="#7BA1A8" style="background:#7BA1A8" aria-label="复制春蓝色值"></button>
+<div class="row"><strong>春蓝</strong><code>#7BA1A8</code><button class="collect" aria-label="收藏春蓝色" aria-pressed="false">♡</button></div>
+<p>chūn lán · chinese-colors</p><small>配色建议 · 土黄　<i style="display:inline-block;width:28px;height:12px;background:#CE9335"></i></small><br><a href="/wallpapers/?color=263">用此色做壁纸　›</a></section>
+<section id="color-264"><button class="paint" data-color="#5D828A" style="background:#5D828A" aria-label="复制灰蓝色值"></button>
+<div class="row"><strong>灰蓝</strong><code>#5D828A</code><button class="collect" aria-label="收藏灰蓝色" aria-pressed="false">♡</button></div>
+<p>hūi lán · chinese-colors</p><small>配色建议 · 树皮色　<i style="display:inline-block;width:28px;height:12px;background:#B37349"></i></small><br><a href="/wallpapers/?color=264">用此色做壁纸　›</a></section>
+<section id="color-265"><button class="paint" data-color="#59808E" style="background:#59808E" aria-label="复制湖蓝灰色值"></button>
+<div class="row"><strong>湖蓝灰</strong><code>#59808E</code><button class="collect" aria-label="收藏湖蓝灰色" aria-pressed="false">♡</button></div>
+<p>hú lán hūi · chinese-colors</p><small>配色建议 · 桂皮色　<i style="display:inline-block;width:28px;height:12px;background:#BB855D"></i></small><br><a href="/wallpapers/?color=265">用此色做壁纸　›</a></section>
+<section id="color-266"><button class="paint" data-color="#5E90B8" style="background:#5E90B8" aria-label="复制竹月色色值"></button>
+<div class="row"><strong>竹月色</strong><code>#5E90B8</code><button class="collect" aria-label="收藏竹月色色" aria-pressed="false">♡</button></div>
+<p>zhú yuè sè · chinese-colors</p><small>配色建议 · 土布色　<i style="display:inline-block;width:28px;height:12px;background:#E3B587"></i></small><br><a href="/wallpapers/?color=266">用此色做壁纸　›</a></section>
+<section id="color-267"><button class="paint" data-color="#6493AF" style="background:#6493AF" aria-label="复制钴蓝色值"></button>
+<div class="row"><strong>钴蓝</strong><code>#6493AF</code><button class="collect" aria-label="收藏钴蓝色" aria-pressed="false">♡</button></div>
+<p>gǔ lán · chinese-colors</p><small>配色建议 · 黄琉璃　<i style="display:inline-block;width:28px;height:12px;background:#E2AF45"></i></small><br><a href="/wallpapers/?color=267">用此色做壁纸　›</a></section>
+<section id="color-268"><button class="paint" data-color="#00828B" style="background:#00828B" aria-label="复制品绿色值"></button>
+<div class="row"><strong>品绿</strong><code>#00828B</code><button class="collect" aria-label="收藏品绿色" aria-pressed="false">♡</button></div>
+<p>pǐn lv̀ · chinese-colors</p><small>配色建议 · 琉璃色　<i style="display:inline-block;width:28px;height:12px;background:#C48D39"></i></small><br><a href="/wallpapers/?color=268">用此色做壁纸　›</a></section>
+<section id="color-269"><button class="paint" data-color="#2578B5" style="background:#2578B5" aria-label="复制深竹月色值"></button>
+<div class="row"><strong>深竹月</strong><code>#2578B5</code><button class="collect" aria-label="收藏深竹月色" aria-pressed="false">♡</button></div>
+<p>shēn zhú yuè · chinese-colors</p><small>配色建议 · 檀香色　<i style="display:inline-block;width:28px;height:12px;background:#DC943B"></i></small><br><a href="/wallpapers/?color=269">用此色做壁纸　›</a></section>
+<section id="color-270"><button class="paint" data-color="#1A638A" style="background:#1A638A" aria-label="复制琉璃蓝色值"></button>
+<div class="row"><strong>琉璃蓝</strong><code>#1A638A</code><button class="collect" aria-label="收藏琉璃蓝色" aria-pressed="false">♡</button></div>
+<p>líu lí lán · chinese-colors</p><small>配色建议 · 苍黄　<i style="display:inline-block;width:28px;height:12px;background:#C65306"></i></small><br><a href="/wallpapers/?color=270">用此色做壁纸　›</a></section>
+<section id="color-271"><button class="paint" data-color="#3A89B0" style="background:#3A89B0" aria-label="复制毛月色色值"></button>
+<div class="row"><strong>毛月色</strong><code>#3A89B0</code><button class="collect" aria-label="收藏毛月色色" aria-pressed="false">♡</button></div>
+<p>máo yuè sè · chinese-colors</p><small>配色建议 · 米红　<i style="display:inline-block;width:28px;height:12px;background:#E1BDA2"></i></small><br><a href="/wallpapers/?color=271">用此色做壁纸　›</a></section>
+<section id="color-272"><button class="paint" data-color="#4E1892" style="background:#4E1892" aria-label="复制柏坊灰蓝色值"></button>
+<div class="row"><strong>柏坊灰蓝</strong><code>#4E1892</code><button class="collect" aria-label="收藏柏坊灰蓝色" aria-pressed="false">♡</button></div>
+<p>bǎi fāng hūi lán · chinese-colors</p><small>配色建议 · 玛瑙粉　<i style="display:inline-block;width:28px;height:12px;background:#D79B75"></i></small><br><a href="/wallpapers/?color=272">用此色做壁纸　›</a></section>
+<section id="color-273"><button class="paint" data-color="#1F5574" style="background:#1F5574" aria-label="复制浅土蓝色值"></button>
+<div class="row"><strong>浅土蓝</strong><code>#1F5574</code><button class="collect" aria-label="收藏浅土蓝色" aria-pressed="false">♡</button></div>
+<p>qiǎn tǔ lán · chinese-colors</p><small>配色建议 · 向日黄　<i style="display:inline-block;width:28px;height:12px;background:#F4B974"></i></small><br><a href="/wallpapers/?color=273">用此色做壁纸　›</a></section>
+<section id="color-274"><button class="paint" data-color="#276893" style="background:#276893" aria-label="复制北京毛蓝色值"></button>
+<div class="row"><strong>北京毛蓝</strong><code>#276893</code><button class="collect" aria-label="收藏北京毛蓝色" aria-pressed="false">♡</button></div>
+<p>běi jīng máo lán · chinese-colors</p><small>配色建议 · 浅黄棕　<i style="display:inline-block;width:28px;height:12px;background:#DEA87A"></i></small><br><a href="/wallpapers/?color=274">用此色做壁纸　›</a></section>
+<section id="color-275"><button class="paint" data-color="#31678D" style="background:#31678D" aria-label="复制绒蓝色值"></button>
+<div class="row"><strong>绒蓝</strong><code>#31678D</code><button class="collect" aria-label="收藏绒蓝色" aria-pressed="false">♡</button></div>
+<p>róng lán · chinese-colors</p><small>配色建议 · 南瓜黄　<i style="display:inline-block;width:28px;height:12px;background:#F1B67F"></i></small><br><a href="/wallpapers/?color=275">用此色做壁纸　›</a></section>
+<section id="color-276"><button class="paint" data-color="#3C5E91" style="background:#3C5E91" aria-label="复制浅海昌蓝色值"></button>
+<div class="row"><strong>浅海昌蓝</strong><code>#3C5E91</code><button class="collect" aria-label="收藏浅海昌蓝色" aria-pressed="false">♡</button></div>
+<p>qiǎn hǎi chāng lán · chinese-colors</p><small>配色建议 · 骆驼色　<i style="display:inline-block;width:28px;height:12px;background:#D8AD85"></i></small><br><a href="/wallpapers/?color=276">用此色做壁纸　›</a></section>
+<section id="color-277"><button class="paint" data-color="#17507D" style="background:#17507D" aria-label="复制海蓝色值"></button>
+<div class="row"><strong>海蓝</strong><code>#17507D</code><button class="collect" aria-label="收藏海蓝色" aria-pressed="false">♡</button></div>
+<p>hǎi lán · chinese-colors</p><small>配色建议 · 芦黄　<i style="display:inline-block;width:28px;height:12px;background:#E2C2A4"></i></small><br><a href="/wallpapers/?color=277">用此色做壁纸　›</a></section>
+<section id="color-278"><button class="paint" data-color="#2B5F8E" style="background:#2B5F8E" aria-label="复制深毛月色色值"></button>
+<div class="row"><strong>深毛月色</strong><code>#2B5F8E</code><button class="collect" aria-label="收藏深毛月色色" aria-pressed="false">♡</button></div>
+<p>shēn máo yuè sè · chinese-colors</p><small>配色建议 · 浅桔黄　<i style="display:inline-block;width:28px;height:12px;background:#DA9558"></i></small><br><a href="/wallpapers/?color=278">用此色做壁纸　›</a></section>
+<section id="color-279"><button class="paint" data-color="#244462" style="background:#244462" aria-label="复制深毛蓝色值"></button>
+<div class="row"><strong>深毛蓝</strong><code>#244462</code><button class="collect" aria-label="收藏深毛蓝色" aria-pressed="false">♡</button></div>
+<p>shēn máo lán · chinese-colors</p><small>配色建议 · 鹿皮色　<i style="display:inline-block;width:28px;height:12px;background:#E7BB7C"></i></small><br><a href="/wallpapers/?color=279">用此色做壁纸　›</a></section>
+<section id="color-280"><button class="paint" data-color="#213D62" style="background:#213D62" aria-label="复制深蓝色值"></button>
+<div class="row"><strong>深蓝</strong><code>#213D62</code><button class="collect" aria-label="收藏深蓝色" aria-pressed="false">♡</button></div>
+<p>shēn lán · chinese-colors</p><small>配色建议 · 鹿皮棕　<i style="display:inline-block;width:28px;height:12px;background:#BB9755"></i></small><br><a href="/wallpapers/?color=280">用此色做壁纸　›</a></section>
+<section id="color-281"><button class="paint" data-color="#293150" style="background:#293150" aria-label="复制靛蓝色值"></button>
+<div class="row"><strong>靛蓝</strong><code>#293150</code><button class="collect" aria-label="收藏靛蓝色" aria-pressed="false">♡</button></div>
+<p>diàn lán · chinese-colors</p><small>配色建议 · 真丝绸色　<i style="display:inline-block;width:28px;height:12px;background:#F4D7B4"></i></small><br><a href="/wallpapers/?color=281">用此色做壁纸　›</a></section>
+<section id="color-282"><button class="paint" data-color="#25446B" style="background:#25446B" aria-label="复制労働布色色值"></button>
+<div class="row"><strong>労働布色</strong><code>#25446B</code><button class="collect" aria-label="收藏労働布色色" aria-pressed="false">♡</button></div>
+<p>láo dòng bù sè · chinese-colors</p><small>配色建议 · 富春纺色　<i style="display:inline-block;width:28px;height:12px;background:#F0D6AC"></i></small><br><a href="/wallpapers/?color=282">用此色做壁纸　›</a></section>
+<section id="color-283"><button class="paint" data-color="#25386B" style="background:#25386B" aria-label="复制蔵蓝色值"></button>
+<div class="row"><strong>蔵蓝</strong><code>#25386B</code><button class="collect" aria-label="收藏蔵蓝色" aria-pressed="false">♡</button></div>
+<p>zāng lán · chinese-colors</p><small>配色建议 · 乳白色　<i style="display:inline-block;width:28px;height:12px;background:#EEE1CA"></i></small><br><a href="/wallpapers/?color=283">用此色做壁纸　›</a></section>
+<section id="color-284"><button class="paint" data-color="#004DB5" style="background:#004DB5" aria-label="复制鲜蓝色值"></button>
+<div class="row"><strong>鲜蓝</strong><code>#004DB5</code><button class="collect" aria-label="收藏鲜蓝色" aria-pressed="false">♡</button></div>
+<p>xiān lán · chinese-colors</p><small>配色建议 · 乳黄色　<i style="display:inline-block;width:28px;height:12px;background:#EFE0B9"></i></small><br><a href="/wallpapers/?color=284">用此色做壁纸　›</a></section>
+<section id="color-285"><button class="paint" data-color="#0041A5" style="background:#0041A5" aria-label="复制孔雀蓝色值"></button>
+<div class="row"><strong>孔雀蓝</strong><code>#0041A5</code><button class="collect" aria-label="收藏孔雀蓝色" aria-pressed="false">♡</button></div>
+<p>kǒng què lán · chinese-colors</p><small>配色建议 · 甘石粉　<i style="display:inline-block;width:28px;height:12px;background:#EADCD6"></i></small><br><a href="/wallpapers/?color=285">用此色做壁纸　›</a></section>
+<section id="color-286"><button class="paint" data-color="#084495" style="background:#084495" aria-label="复制群青色值"></button>
+<div class="row"><strong>群青</strong><code>#084495</code><button class="collect" aria-label="收藏群青色" aria-pressed="false">♡</button></div>
+<p>qún qīng · chinese-colors</p><small>配色建议 · 浅血牙　<i style="display:inline-block;width:28px;height:12px;background:#EACDD1"></i></small><br><a href="/wallpapers/?color=286">用此色做壁纸　›</a></section>
+<section id="color-287"><button class="paint" data-color="#1F3696" style="background:#1F3696" aria-label="复制宝石蓝色值"></button>
+<div class="row"><strong>宝石蓝</strong><code>#1F3696</code><button class="collect" aria-label="收藏宝石蓝色" aria-pressed="false">♡</button></div>
+<p>bǎo shí lán · chinese-colors</p><small>配色建议 · 浅棕灰　<i style="display:inline-block;width:28px;height:12px;background:#E1DBCD"></i></small><br><a href="/wallpapers/?color=287">用此色做壁纸　›</a></section>
+<section id="color-288"><button class="paint" data-color="#3F486C" style="background:#3F486C" aria-label="复制绀青色值"></button>
+<div class="row"><strong>绀青</strong><code>#3F486C</code><button class="collect" aria-label="收藏绀青色" aria-pressed="false">♡</button></div>
+<p>gàn qīng · chinese-colors</p><small>配色建议 · 粉棕　<i style="display:inline-block;width:28px;height:12px;background:#DAC5B3"></i></small><br><a href="/wallpapers/?color=288">用此色做壁纸　›</a></section>
+<section id="color-289"><button class="paint" data-color="#282E55" style="background:#282E55" aria-label="复制钛鉄色值"></button>
+<div class="row"><strong>钛鉄</strong><code>#282E55</code><button class="collect" aria-label="收藏钛鉄色" aria-pressed="false">♡</button></div>
+<p>tài tiě · chinese-colors</p><small>配色建议 · 浅肉粉　<i style="display:inline-block;width:28px;height:12px;background:#EEDECC"></i></small><br><a href="/wallpapers/?color=289">用此色做壁纸　›</a></section>
+<section id="color-290"><button class="paint" data-color="#37344C" style="background:#37344C" aria-label="复制蔵黒蓝色值"></button>
+<div class="row"><strong>蔵黒蓝</strong><code>#37344C</code><button class="collect" aria-label="收藏蔵黒蓝色" aria-pressed="false">♡</button></div>
+<p>zāng hēi lán · chinese-colors</p><small>配色建议 · 浅驼色　<i style="display:inline-block;width:28px;height:12px;background:#C9AE8C"></i></small><br><a href="/wallpapers/?color=290">用此色做壁纸　›</a></section>
+<section id="color-291"><button class="paint" data-color="#363532" style="background:#363532" aria-label="复制灯草灰色值"></button>
+<div class="row"><strong>灯草灰</strong><code>#363532</code><button class="collect" aria-label="收藏灯草灰色" aria-pressed="false">♡</button></div>
+<p>dēng cǎo hūi · chinese-colors</p><small>配色建议 · 浅棕茶　<i style="display:inline-block;width:28px;height:12px;background:#B0A085"></i></small><br><a href="/wallpapers/?color=291">用此色做壁纸　›</a></section>
+<section id="color-292"><button class="paint" data-color="#3E3C3D" style="background:#3E3C3D" aria-label="复制元青色值"></button>
+<div class="row"><strong>元青</strong><code>#3E3C3D</code><button class="collect" aria-label="收藏元青色" aria-pressed="false">♡</button></div>
+<p>yuán qīng · chinese-colors</p><small>配色建议 · 肉棕灰　<i style="display:inline-block;width:28px;height:12px;background:#B89A83"></i></small><br><a href="/wallpapers/?color=292">用此色做壁纸　›</a></section>
+<section id="color-293"><button class="paint" data-color="#43454A" style="background:#43454A" aria-label="复制粗晶皀色值"></button>
+<div class="row"><strong>粗晶皀</strong><code>#43454A</code><button class="collect" aria-label="收藏粗晶皀色" aria-pressed="false">♡</button></div>
+<p>cū jīng bī · chinese-colors</p><small>配色建议 · 肉棕　<i style="display:inline-block;width:28px;height:12px;background:#D2AE8C"></i></small><br><a href="/wallpapers/?color=293">用此色做壁纸　›</a></section>
+<section id="color-294"><button class="paint" data-color="#4F5355" style="background:#4F5355" aria-label="复制红皀色值"></button>
+<div class="row"><strong>红皀</strong><code>#4F5355</code><button class="collect" aria-label="收藏红皀色" aria-pressed="false">♡</button></div>
+<p>hóng bī · chinese-colors</p><small>配色建议 · 珈琲棕　<i style="display:inline-block;width:28px;height:12px;background:#896C50"></i></small><br><a href="/wallpapers/?color=294">用此色做壁纸　›</a></section>
+<section id="color-295"><button class="paint" data-color="#404A57" style="background:#404A57" aria-label="复制鉄青色值"></button>
+<div class="row"><strong>鉄青</strong><code>#404A57</code><button class="collect" aria-label="收藏鉄青色" aria-pressed="false">♡</button></div>
+<p>tiě qīng · chinese-colors</p><small>配色建议 · 黄鸭色　<i style="display:inline-block;width:28px;height:12px;background:#9B603F"></i></small><br><a href="/wallpapers/?color=295">用此色做壁纸　›</a></section>
+<section id="color-296"><button class="paint" data-color="#37444B" style="background:#37444B" aria-label="复制鉄灰色值"></button>
+<div class="row"><strong>鉄灰</strong><code>#37444B</code><button class="collect" aria-label="收藏鉄灰色" aria-pressed="false">♡</button></div>
+<p>tiě hūi · chinese-colors</p><small>配色建议 · 烟色　<i style="display:inline-block;width:28px;height:12px;background:#6E4D40"></i></small><br><a href="/wallpapers/?color=296">用此色做壁纸　›</a></section>
+<section id="color-297"><button class="paint" data-color="#687FA5" style="background:#687FA5" aria-label="复制青金色色值"></button>
+<div class="row"><strong>青金色</strong><code>#687FA5</code><button class="collect" aria-label="收藏青金色色" aria-pressed="false">♡</button></div>
+<p>qīng jīn sè · chinese-colors</p><small>配色建议 · 朱古力色　<i style="display:inline-block;width:28px;height:12px;background:#84624E"></i></small><br><a href="/wallpapers/?color=297">用此色做壁纸　›</a></section>
+<section id="color-298"><button class="paint" data-color="#B5C1CF" style="background:#B5C1CF" aria-label="复制银蓝色值"></button>
+<div class="row"><strong>银蓝</strong><code>#B5C1CF</code><button class="collect" aria-label="收藏银蓝色" aria-pressed="false">♡</button></div>
+<p>yín lán · chinese-colors</p><small>配色建议 · 枣红　<i style="display:inline-block;width:28px;height:12px;background:#89303F"></i></small><br><a href="/wallpapers/?color=298">用此色做壁纸　›</a></section>
+<section id="color-299"><button class="paint" data-color="#CAD0D3" style="background:#CAD0D3" aria-label="复制雪灰色值"></button>
+<div class="row"><strong>雪灰</strong><code>#CAD0D3</code><button class="collect" aria-label="收藏雪灰色" aria-pressed="false">♡</button></div>
+<p>xuě hūi · chinese-colors</p><small>配色建议 · 葡萄灰　<i style="display:inline-block;width:28px;height:12px;background:#6D4D56"></i></small><br><a href="/wallpapers/?color=299">用此色做壁纸　›</a></section></div>
 
 
 <div class="gxControls"><a href="/topics/">万象专题</a><a href="/#todayView">今日观象</a><a href="/credits.html#topics">资料说明</a></div>
@@ -138,7 +966,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

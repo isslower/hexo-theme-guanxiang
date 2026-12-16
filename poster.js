@@ -84,12 +84,13 @@
    for(const row of rows){c.fillText(row,540,y);y+=size*1.76}
    c.shadowBlur=0
    c.fillStyle='#faf6e9e6';c.fillRect(308,h-155,464,66)
-   c.fillStyle='#284940';font(30);c.fillText('gx.dosbat.com',540,h-110)
+   c.fillStyle='#284940';font(30);c.fillText('gx.dosbat.com',540,h-110);window.GXstamp?.(c,location.origin+location.pathname,860,h-204,142)
    return new Promise(resolve=>canvas.toBlob(resolve))
  }
  button.onclick=async()=>{
    button.disabled=true
    try{
+     if(!window.GXstamp)await window.loadSeal()
      const blob=await paint()
      if(objectURL)URL.revokeObjectURL(objectURL)
      objectURL=URL.createObjectURL(blob)

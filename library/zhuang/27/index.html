@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>庄子 · 寓言 · 观象</title>
 <meta name="description" content="庄子 · 寓言 · 卷内目录 · 庄子 27 / 33 知北游 庚桑楚 徐无鬼 则阳 外物 寓言 让王 盗跖 说剑 渔父 列御寇 全部篇目 › ‹ 庄子目录 典籍书架 寓言 寓言十九，重言十七，巵言日出，和以天倪。寓言十九，藉外论"><link rel="canonical" href="https://gx.dosbat.com/library/zhuang/27/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="庄子 · 寓言 · 观象"><meta property="og:description" content="庄子 · 寓言 · 卷内目录 · 庄子 27 / 33 知北游 庚桑楚 徐无鬼 则阳 外物 寓言 让王 盗跖 说剑 渔父 列御寇 全部篇目 › ‹ 庄子目录 典籍书架 寓言 寓言十九，重言十七，巵言日出，和以天倪。寓言十九，藉外论"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/zhuang/27/">
+<meta property="og:title" content="庄子 · 寓言 · 观象"><meta property="og:description" content="庄子 · 寓言 · 卷内目录 · 庄子 27 / 33 知北游 庚桑楚 徐无鬼 则阳 外物 寓言 让王 盗跖 说剑 渔父 列御寇 全部篇目 › ‹ 庄子目录 典籍书架 寓言 寓言十九，重言十七，巵言日出，和以天倪。寓言十九，藉外论"><meta property="og:image" content="https://gx.dosbat.com/covers/863c22f6375067ee4313.webp"><meta property="og:url" content="https://gx.dosbat.com/library/zhuang/27/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"庄子 · 寓言","url":"https://gx.dosbat.com/library/zhuang/27/","image":"https://gx.dosbat.com/covers/863c22f6375067ee4313.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"庄子","item":"https://gx.dosbat.com/library/zhuang/"},{"@type":"ListItem","position":4,"name":"庄子 · 寓言","item":"https://gx.dosbat.com/library/zhuang/27/"}]}]}</script></head>
 <body data-route="library/zhuang/27/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/zhuang/">庄子</a>　›　庄子 · 寓言</nav>
 
 
 
@@ -51,6 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../22/" >知北游</a><a href="../23/" >庚桑楚</a><a href="../24/" >徐无鬼</a><a href="../25/" >则阳</a><a href="../26/" >外物</a><a href="../27/" aria-current="page">寓言</a><a href="../28/" >让王</a><a href="../29/" >盗跖</a><a href="../30/" >说剑</a><a href="../31/" >渔父</a><a href="../32/" >列御寇</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　庄子目录</a><a href="/library/">典籍书架</a></div>
 <h1>寓言</h1>
+
 <p id="para-0">寓言十九，重言十七，巵言日出，和以天倪。寓言十九，藉外论之。亲父不为其子媒，亲父誉之，不若非其父者也。非吾罪也，人之罪也。与己同则应，不与己同则反。同于己，为是之；异于己，为非之。重言十七，所以己言也。是为耆艾，年先矣，而无经纬本末以期年耆者，是非先也。人而无以先人，无人道也。人而无人道，是之谓陈人。巵言日出，和以天倪，因以曼衍，所以穷年。不言则齐，齐与言不齐。言与齐不齐也，故曰无言。言无言，终身言，未尝不言；终身不言，未尝不言。有自也而可，有自也而不可，有自也而然，有自也而不然。恶乎然？然于然。恶乎不然？不然于不然。恶乎可？可于可。恶乎不可？不可于不可。物固有所然，物固有所可，无物不然，无物不可。非巵言日出，和以天倪，孰得其久？万物皆种也，以不同形相禅，始卒若环，莫得其伦，是谓天均。天均者，天倪也。</p><p id="para-1">庄子谓惠子曰：「孔子行年六十而六十化，始时所是，卒而非之。未知今之所谓是之，非五十九非也？」惠子曰：「孔子勤志服知也。」庄子曰：「孔子谢之矣，而其未之尝言。孔子云：『夫受才乎大本，复灵以生。鸣而当律，言而当法，利义陈乎前，而好恶是非，直服人之口而已矣。使人乃以心服，而不敢蘁，立定天下之定。』已乎已乎，吾且不得及彼乎！」</p><p id="para-2">曾子再仕而心再化，曰：「吾及亲仕，三釜而心乐。后仕，三千钟，（而）不洎，吾心悲。」弟子问于仲尼曰：「若参者，可谓无所县其罪乎？」曰：「既已县矣，夫无所县者，可以有哀乎？彼视三釜三千钟，如鹳（雀）蚊（虻）相过乎前也。」</p><p id="para-3">颜成子游谓东郭子綦曰：「自吾闻子之言，一年而野，二年而从，三年而通，四年而物，五年而来，六年而鬼入，七年而天成，八年而不知死、不知生，九年而大妙。」</p><p id="para-4">生有为，死也劝公，以其死也有自也；而生，阳也，无自也。而果然乎？恶乎其所适，恶乎其所不适？天有历数，地有人据，吾恶乎求之？莫知其所终，若之何其无命也？莫知其所始，若之何其有命也？有以相应也，若之何其无鬼邪？无以相应也，若之何其有鬼邪？</p><p id="para-5">众罔两问于影曰：「若向也俯而今也仰，向也括而今也被发，向也坐而今也起，向也行而今也止，何也？」影曰：「叟叟也，奚稍问也？予有而不知其所以。予，蜩甲也，蛇蜕也，似之而非也。火与日，吾屯也。阴与夜，吾代也。彼，吾所以有待邪？而况乎以有待者乎？彼来则我与之来，彼往则我与之往，彼强阳则我与之强阳。强阳者，又何以有问乎？」</p><p id="para-6">阳子居南之沛，老耼西游于秦。邀于郊，至于梁，而遇老子。老子中道仰天而叹曰：「始以汝为可教，今不可也。」阳子居不荅。至舍，进盥漱巾栉，脱屦户外，膝行而前，曰：「向者弟子欲请夫子，夫子行不闲，是以不敢。今闲矣，请问某过？」老子曰：「而睢睢盱盱，而谁与居？大白若辱，盛德若不足。」阳子居蹵然变容，曰：「敬闻命矣！」其往也，舍者迎将其家，公执席，妻执巾栉，舍者避席，炀者避灶；其反也，舍者与之争席矣。</p>
 <small>据<a target="_blank" rel="noopener" href="https://zh.wikisource.org/wiki/莊子">维基文库《庄子》</a>整理，简体转写，部分异体字、标点及底本异文待校。</small>
 <div class="row"><a href="../26/">‹　上一篇</a><a href="../28/">下一篇　›</a></div></article>
@@ -64,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

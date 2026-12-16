@@ -22,6 +22,12 @@
  $('#forget').onclick=()=>{remember('');search()}
  results.addEventListener('click',e=>{if(e.target.closest('a')){if(field.value.trim())remember(field.value.trim().slice(0,70));dialog.close()}})
  const cache={},pending={},fail=new Set()
+ let indexLoaded=false
+ field.addEventListener('focus',()=>{
+  if(indexLoaded)return
+  indexLoaded=true
+  fetch('/lookup.json').then(r=>r.json()).then(rows=>{entries.push(...rows);search()}).catch(()=>indexLoaded=false)
+ })
  function load(part){
   if(cache[part]||pending[part])return
   pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(data=>{cache[part]=data.map(([t,p,b])=>[t,p,b,'',compact(b)]);fail.delete(part);search()}).catch(()=>{fail.add(part);status.textContent='部分正文未加载，可继续搜索目录。'}).finally(()=>delete pending[part])
@@ -67,12 +73,24 @@
    if(items.length>shown){let b=document.createElement('button');b.textContent='显示更多 ›';b.onclick=()=>{b.remove();more()};results.append(b)}
   }
   more()
+  if(!s&&q&&['main','tools','library'].some(k=>!cache[k])){
+   const full=document.createElement('button');full.textContent='检索全部正文 ›'
+   full.onclick=()=>['main','tools','library'].forEach(load);results.append(full)
+  }
  }
  let timer
  scope.onchange=field.oninput=()=>{
   search();clearTimeout(timer)
   if(field.value.trim()||scope.value)timer=setTimeout(()=>{
    const parts=scope.value? [scope.value==='library'?'library':['tarot','yijing'].includes(scope.value)?'tools':'main']:['main','tools','library']
+   const q=compact(field.value.trim())
+   if(!scope.value&&entries.some(([t])=>compact(t)===q))return
+   if(!scope.value&&q.length<=1)return
+   if(!scope.value&&q.length>1&&entries.some(([t,p])=>p.startsWith('/library/')&&compact(t).includes(q))){
+    const books=new Set(entries.filter(([t,p])=>p.startsWith('/library/')&&compact(t).includes(q)).map(([,p])=>p.split('/')[2]).filter(Boolean))
+    if(books.size&&books.size<=2){books.forEach(id=>load('book-'+id));return}
+   }
+   if(!scope.value&&entries.some(([t,,b])=>compact(t+' '+(b||'')).includes(q)))return
    parts.forEach(load)
   },140)
  }

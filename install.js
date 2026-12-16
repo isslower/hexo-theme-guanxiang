@@ -12,6 +12,14 @@
      status('正在准备离线页面…')
      const first=!navigator.serviceWorker.controller
      const r=await navigator.serviceWorker.register('/sw.js')
+     const update=()=>{
+      if(!r.waiting||!navigator.serviceWorker.controller||document.getElementById('gxUpdate'))return
+      const btn=document.createElement('button');btn.id='gxUpdate';btn.className='cta';btn.textContent='新版已就绪 · 刷新'
+      btn.onclick=()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});r.waiting?.postMessage({type:'activate'})}
+      document.body.append(btn)
+     }
+     update()
+     r.addEventListener('updatefound',()=>r.installing?.addEventListener('statechange',update))
      if(r.installing)r.installing.addEventListener('statechange',e=>{
        if(e.target.state==='redundant'&&!r.active)status('离线缓存未完成，请联网后刷新。')
      })

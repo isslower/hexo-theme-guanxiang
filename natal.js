@@ -49,6 +49,28 @@
    const [lat,lon,z]=inputs.map(e=>+e.value)
    const time=new Date(Date.parse($('#natDate').value+'T'+$('#natTime').value+'Z')-z*3600000)
    const deg=bodies.map(b=>norm(A.Ecliptic(A.GeoVector(b,time,true)).elon)).concat(angles(time,new A.Observer(lat,lon,0)))
+   const phase=A.MoonPhase(time)
+   $('#phaseBirth').textContent='生日月相 · '+['新月','峨眉月','上弦','盈凸月','满月','亏凸月','下弦','残月'][Math.round(phase/45)%8]+' · 亮面约 '+Math.round(A.Illumination('Moon',time).phase_fraction*100)+'%'
+   $('#partnerDate').value||=today
+   function compare(t,label){
+    const links=[]
+    bodies.forEach((body,j)=>{
+     const v=A.Ecliptic(A.GeoVector(body,t,true)).elon
+     deg.slice(0,10).forEach((u,i)=>{
+      const d=Math.abs(norm(v-u+180)-180)
+      for(const [angle,orb,aspect] of aspects)if(Math.abs(d-angle)<=orb)links.push([Math.abs(d-angle),'本命'+full[i]+' · '+label+full[j]+'　'+aspect])
+     })
+    })
+    $('#pairResult').innerHTML='<small>'+t.toISOString().slice(0,16)+' UTC · 按偏差排列</small>'+links.sort((a,b)=>a[0]-b[0]).map(([n,s])=>'<p>'+s+' · '+n.toFixed(2)+'°</p>').join('')
+   }
+   $('#pairResult').replaceChildren()
+   $('#transits').onclick=()=>compare(new Date(),'行运')
+   $('#compareTwo').onclick=()=>{
+    const d=$('#partnerDate').value,h=$('#partnerTime').value,z=$('#partnerZone')
+    if(!valid(d)||!h||!z.value||!z.checkValidity())return alert('请检查日期、时刻和时区')
+    compare(new Date(Date.parse(d+'T'+h+'Z')-Number(z.value)*36e5),'对方')
+   }
+   $('#transits').disabled=$('#compareTwo').disabled=false
    const pairs=[]
    for(let i=0;i<10;i++)for(let j=0;j<i;j++){
     const d=Math.abs(norm(deg[i]-deg[j]+180)-180)
@@ -60,6 +82,6 @@
    output.innerHTML='<div class="natGrid">'+wheel(deg,pairs)+'<div><h2>日月与上升</h2>'+[0,1,10].map(i=>'<p>'+full[i]+' · '+fmt(deg[i])+'<br><small>'+themes[i]+'　/　'+traits[sign(deg[i])]+'</small></p>').join('')+'<small>盘面左侧为上升方向。引线内端标注实际位置，红线为刑冲，青线为拱与六合，金线为合相。</small></div></div><h2>落座与宫位</h2><div class="natRows">'+deg.map((v,i)=>'<p data-lon="'+v+'"><b>'+full[i]+'</b>　'+fmt(v)+' · '+((sign(v)-sign(deg[10])+12)%12+1)+' 宫<br><small>'+themes[i]+' · '+traits[sign(v)]+'</small></p>').join('')+'</div><h2>行星相位</h2><div class="natRows">'+(pairs.map(([i,j,k,o])=>'<p>'+full[j]+' · '+full[i]+'　'+aspects[k][2]+' '+aspects[k][0]+'°<br><small>'+aspects[k][3]+' · 偏差 '+o.toFixed(2)+'°</small></p>').join('')||'无容许度内的主要相位')+'</div>'
   }catch(e){output.replaceChildren();status.textContent=A?e.message:'星历未加载，请刷新页面重试。'}
  }
- form.oninput=()=>{output.replaceChildren();status.textContent='输入已更新，请重新绘制星盘。'}
+ form.oninput=()=>{$('#phaseBirth').textContent='';$('#pairResult').replaceChildren();$('#transits').disabled=$('#compareTwo').disabled=true;output.replaceChildren();status.textContent='输入已更新，请重新绘制星盘。'}
  form.onsubmit=e=>{e.preventDefault();draw()};draw()
 })()

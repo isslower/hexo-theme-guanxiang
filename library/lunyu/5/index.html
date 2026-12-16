@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>论语 · 公冶长篇 · 观象</title>
 <meta name="description" content="论语 · 公冶长篇 · 卷内目录 · 论语 5 / 20 学而篇 为政篇 八佾篇 里仁篇 公冶长篇 雍也篇 述而篇 泰伯篇 子罕篇 乡党篇 全部篇目 › ‹ 论语目录 典籍书架 公冶长篇 子谓公冶长：“可妻也，虽在缧绁之中，非其罪也！"><link rel="canonical" href="https://gx.dosbat.com/library/lunyu/5/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="论语 · 公冶长篇 · 观象"><meta property="og:description" content="论语 · 公冶长篇 · 卷内目录 · 论语 5 / 20 学而篇 为政篇 八佾篇 里仁篇 公冶长篇 雍也篇 述而篇 泰伯篇 子罕篇 乡党篇 全部篇目 › ‹ 论语目录 典籍书架 公冶长篇 子谓公冶长：“可妻也，虽在缧绁之中，非其罪也！"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/lunyu/5/">
+<meta property="og:title" content="论语 · 公冶长篇 · 观象"><meta property="og:description" content="论语 · 公冶长篇 · 卷内目录 · 论语 5 / 20 学而篇 为政篇 八佾篇 里仁篇 公冶长篇 雍也篇 述而篇 泰伯篇 子罕篇 乡党篇 全部篇目 › ‹ 论语目录 典籍书架 公冶长篇 子谓公冶长：“可妻也，虽在缧绁之中，非其罪也！"><meta property="og:image" content="https://gx.dosbat.com/covers/9da4b7bedccf461afc7a.webp"><meta property="og:url" content="https://gx.dosbat.com/library/lunyu/5/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"论语 · 公冶长篇","url":"https://gx.dosbat.com/library/lunyu/5/","image":"https://gx.dosbat.com/covers/9da4b7bedccf461afc7a.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"论语","item":"https://gx.dosbat.com/library/lunyu/"},{"@type":"ListItem","position":4,"name":"论语 · 公冶长篇","item":"https://gx.dosbat.com/library/lunyu/5/"}]}]}</script></head>
 <body data-route="library/lunyu/5/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/lunyu/">论语</a>　›　论语 · 公冶长篇</nav>
 
 
 
@@ -51,6 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../1/" >学而篇</a><a href="../2/" >为政篇</a><a href="../3/" >八佾篇</a><a href="../4/" >里仁篇</a><a href="../5/" aria-current="page">公冶长篇</a><a href="../6/" >雍也篇</a><a href="../7/" >述而篇</a><a href="../8/" >泰伯篇</a><a href="../9/" >子罕篇</a><a href="../10/" >乡党篇</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　论语目录</a><a href="/library/">典籍书架</a></div>
 <h1>公冶长篇</h1>
+
 <p id="para-0">子谓公冶长：“可妻也，虽在缧绁之中，非其罪也！”以其子妻之。</p><p id="para-1">子谓南容：“邦有道不废；邦无道免于刑戮。”以其兄之子妻之。</p><p id="para-2">子谓子贱：“君子哉若人！鲁无君子者，斯焉取斯？”</p><p id="para-3">子贡问曰：“赐也何如？”子曰：“女器也。”曰：“何器也？”曰：“瑚琏也。”</p><p id="para-4">或曰：“雍也仁而不佞。”子曰：“焉用佞？御人以口给，屡憎于人。不知其仁，焉用佞？”</p><p id="para-5">子使漆雕开仕，对曰：“吾斯之未能信。”子说。</p><p id="para-6">子曰：“道不行，乘桴浮于海，从我者其由与？”子路闻之喜，子曰：“由也好勇过我，无所取材。”</p><p id="para-7">孟武伯问：“子路仁乎？”子曰：“不知也。”又问，子曰：“由也，千乘之国，可使治其赋也，不知其仁也。”“求也何如？”子曰：“求也，千室之邑、百乘之家，可使为之宰也，不知其仁也。”“赤也何如？”子曰：“赤也，束带立于朝，可使与宾客言也，不知其仁也。”</p><p id="para-8">子谓子贡曰：“女与回也孰愈？”对曰：“赐也何敢望回？回也闻一以知十，赐也闻一以知二。”子曰：“弗如也，吾与女弗如也！”</p><p id="para-9">宰予昼寝，子曰：“朽木不可雕也，粪土之墙不可杇也，于予与何诛？”子曰：“始吾于人也，听其言而信其行；今吾于人也，听其言而观其行。于予与改是。”</p><p id="para-10">子曰：“吾未见刚者。”或对曰：“申枨。”子曰：“枨也欲，焉得刚。”</p><p id="para-11">子贡曰：“我不欲人之加诸我也，吾亦欲无加诸人。”子曰：“赐也，非尔所及也。”</p><p id="para-12">子贡曰：“夫子之文章，可得而闻也；夫子之言性与天道，不可得而闻也。”</p><p id="para-13">子路有闻，未之能行，唯恐有闻。</p><p id="para-14">子贡问曰：“孔文子何以谓之文也？”子曰：“敏而好学，不耻下问，是以谓之文也。”</p><p id="para-15">子谓子产：“有君子之道四焉：其行己也恭，其事上也敬，其养民也惠，其使民也义。”</p><p id="para-16">子曰：“晏平仲善与人交，久而敬之。”</p><p id="para-17">子曰：“臧文仲居蔡，山节藻棁，何如其知也？”</p><p id="para-18">子张问曰：“令尹子文三仕为令尹，无喜色，三已之无愠色，旧令尹之政必以告新令尹，何如？”子曰：“忠矣。”曰：“仁矣乎？”曰：“未知，焉得仁？”“崔子弑齐君，陈文子有马十乘，弃而违之。至于他邦，则曰：‘犹吾大夫崔子也。’违之。之一邦，则又曰：‘犹吾大夫崔子也。’违之，何如？”子曰：“清矣。”曰：“仁矣乎？”曰：“未知，焉得仁？”</p><p id="para-19">季文子三思而后行，子闻之曰：“再斯可矣。”</p><p id="para-20">子曰：“宁武子，邦有道则知，邦无道则愚。其知可及也，其愚不可及也。”</p><p id="para-21">子在陈，曰：“归与！归与！吾党之小子狂简，斐然成章，不知所以裁之。”</p><p id="para-22">子曰：“伯夷、叔齐不念旧恶，怨是用希。”</p><p id="para-23">子曰：“孰谓微生高直？或乞醯焉，乞诸其邻而与之。”</p><p id="para-24">子曰：“巧言、令色、足恭，左丘明耻之，丘亦耻之。匿怨而友其人，左丘明耻之，丘亦耻之。”</p><p id="para-25">颜渊、季路侍，子曰：“盍各言尔志？”子路曰：“愿车马、衣轻裘与朋友共，敝之而无憾。”颜渊曰：“愿无伐善，无施劳。”子路曰：“愿闻子之志。”子曰：“老者安之，朋友信之，少者怀之。”</p><p id="para-26">子曰：“已矣乎！吾未见能见其过而内自讼者也。”</p><p id="para-27">子曰：“十室之邑，必有忠信如丘者焉，不如丘之好学也。”</p>
 <small>据 <a target="_blank" rel="noopener" href="https://github.com/chinese-poetry/chinese-poetry/tree/master/论语">Chinese Poetry《论语》</a>整理，部分文字经繁简转换。<a href="/poetry-license.txt">授权说明</a></small>
 <div class="row"><a href="../4/">‹　上一篇</a><a href="../6/">下一篇　›</a></div></article>
@@ -64,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

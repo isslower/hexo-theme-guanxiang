@@ -38,6 +38,7 @@
 十字架|负担与信念|分辨责任的边界|什么可以请人共同承担？|M26 6H38V21H54V33H38V58H26V33H10V21H26Z`.split('\n').map(row=>row.split('|'))
 
  const modes=['今日','起因 当下 下一步','外因 内因 核心 支持 行动','背景 关注 预期 过去 核心 走向 根基 资源 行动'].map(s=>s.split(' '))
+ modes.push(deck.map(([name],i)=>(i+1)+' · '+name+'宫'))
  const tabs=[...document.querySelectorAll('#lenModes button')],table=$('#lenTable'),read=$('#lenRead'),turn=$('#turnLen')
  const key='gx.len.v1',num=i=>String(i+1).padStart(2,'0')
  let mode=1,hand=[],past=[]
@@ -47,7 +48,7 @@
  function select(i){
   mode=i;hand=[];table.replaceChildren();read.replaceChildren();turn.hidden=true
   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  $('#lenHint').textContent=['按北京时间每日固定一张。','从左到右，观察事情如何发展。','从中心向外，分别对读内外两组镜像。','以中央为主题，横读时间，纵读关注点与资源。'][mode]
+  $('#lenHint').textContent=['按北京时间每日固定一张。','从左到右，观察事情如何发展。','从中心向外，分别对读内外两组镜像。','以中央为主题，横读时间，纵读关注点与资源。','九列四行，依牌序定宫。点开牌面比较落牌与本宫，横读相邻牌。'][mode]
   $('#dealLen').textContent=i?'洗牌与抽取':'查看今日牌'
  }
  function remember(){
@@ -71,9 +72,10 @@
    b.innerHTML=icon(ids[j])+'<small>'+labels[j]+'</small>';b.removeAttribute('aria-label');b.disabled=true
    if(++count!==hand.length)return
    turn.hidden=true
-   const cards=ids.map(i=>deck[i]),mid=cards[(count-1)/2]
-   const pairs=[[],[[0,1],[1,2]],[[1,3],[0,4]],[[3,5],[1,7],[0,8],[2,6]]][mode]
+   const cards=ids.map(i=>deck[i]),mid=cards[count===36?0:(count-1)/2]
+   const pairs=[[],[[0,1],[1,2]],[[1,3],[0,4]],[[3,5],[1,7],[0,8],[2,6]],[[0,8],[9,17],[18,26],[27,35]]][mode]
    read.innerHTML='<h2>'+mid[0]+' · '+mid[1]+'</h2><p>'+mid[3]+'</p>'+pairs.map(([a,b])=>'<p><b>'+cards[a][0]+' × '+cards[b][0]+'</b>　面对'+cards[a][1]+'，可以试着'+cards[b][2]+'。</p>').join('')+'<div class="natRows">'+cards.map(([name,k,act],j)=>'<p>'+labels[j]+' · '+name+'<br><small>'+k+'，'+act+'。</small></p>').join('')+'</div>'
+   if(count===36)read.querySelector('h2').textContent='大桌 · 首宫与四行首尾对读'
    if(!recall){
     const save=document.createElement('button');save.textContent='记下牌阵';read.append(save)
     save.onclick=()=>{past.unshift({day:today,m:mode,ids});past=past.slice(0,20);remember();save.disabled=true;save.textContent='已记下'}

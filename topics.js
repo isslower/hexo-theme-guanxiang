@@ -39,11 +39,12 @@
      for(const el of document.querySelectorAll('.swatches section')){
        const on=saved.includes(el.id),b=el.querySelector('.collect')
        b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on)
-       el.hidden=only&&!on
+       el.hidden=(only&&!on)||!el.textContent.toLowerCase().includes($('#findColor').value.trim().toLowerCase())
      }
      fav.textContent=only?'查看全部':'只看收藏'
      info.textContent=only&&!saved.length?'点击心形收藏喜欢的颜色。':'已收藏 '+saved.length+' 色'
    }
+   $('#findColor').oninput=refresh
    fav.onclick=()=>{only=!only;refresh()}
    document.querySelectorAll('.collect').forEach(b=>b.onclick=()=>{
      const id=b.closest('section').id

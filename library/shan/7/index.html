@@ -5,14 +5,14 @@
 
 
 <script>
-function gxAutoNight(){const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
 function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>山海经 · 海外西经 · 观象</title>
 <meta name="description" content="山海经 · 海外西经 · 卷内目录 · 山海经 7 / 18 西山经 北山经 东山经 中山经 海外南经 海外西经 海外北经 海外东经 海内南经 海内西经 海内北经 全部篇目 › ‹ 山海经目录 典籍书架 海外西经 海外西经 海外自西南陬"><link rel="canonical" href="https://gx.dosbat.com/library/shan/7/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="山海经 · 海外西经 · 观象"><meta property="og:description" content="山海经 · 海外西经 · 卷内目录 · 山海经 7 / 18 西山经 北山经 东山经 中山经 海外南经 海外西经 海外北经 海外东经 海内南经 海内西经 海内北经 全部篇目 › ‹ 山海经目录 典籍书架 海外西经 海外西经 海外自西南陬"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/library/shan/7/">
+<meta property="og:title" content="山海经 · 海外西经 · 观象"><meta property="og:description" content="山海经 · 海外西经 · 卷内目录 · 山海经 7 / 18 西山经 北山经 东山经 中山经 海外南经 海外西经 海外北经 海外东经 海内南经 海内西经 海内北经 全部篇目 › ‹ 山海经目录 典籍书架 海外西经 海外西经 海外自西南陬"><meta property="og:image" content="https://gx.dosbat.com/covers/4aaba58eed2d3057877c.webp"><meta property="og:url" content="https://gx.dosbat.com/library/shan/7/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><meta name="generator" content="Hexo 8.1.2"></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"山海经 · 海外西经","url":"https://gx.dosbat.com/library/shan/7/","image":"https://gx.dosbat.com/covers/4aaba58eed2d3057877c.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"山海经","item":"https://gx.dosbat.com/library/shan/"},{"@type":"ListItem","position":4,"name":"山海经 · 海外西经","item":"https://gx.dosbat.com/library/shan/7/"}]}]}</script></head>
 <body data-route="library/shan/7/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"></a>
@@ -43,7 +43,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
 </div></div></header>
 <div class="inkProgress" aria-hidden="true"></div>
-<main class="wrap" id="content">
+<main class="wrap" id="content"><nav aria-label="面包屑" class="gxCrumbs"><a href="/">首页</a>　›　<a href="/library/">典籍书架</a>　›　<a href="/library/shan/">山海经</a>　›　山海经 · 海外西经</nav>
 
 
 
@@ -51,6 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="volumes"><a href="../2/" >西山经</a><a href="../3/" >北山经</a><a href="../4/" >东山经</a><a href="../5/" >中山经</a><a href="../6/" >海外南经</a><a href="../7/" aria-current="page">海外西经</a><a href="../8/" >海外北经</a><a href="../9/" >海外东经</a><a href="../10/" >海内南经</a><a href="../11/" >海内西经</a><a href="../12/" >海内北经</a><a href="../">全部篇目 ›</a></div></details>
 <article class="reader"><div class="row"><a href="../">‹　山海经目录</a><a href="/library/">典籍书架</a></div>
 <h1>海外西经</h1>
+
 <p id="para-0">海外西经</p><p id="para-1">海外自西南陬至西北陬者。</p><p id="para-2">灭蒙鸟在结匈国北，为鸟青，赤尾。</p><p id="para-3">大运山高三百仞，在灭蒙鸟北。</p><p id="para-4">大乐之野，夏后启于此儛九代；乘两龙，云盖三层。左手操翳，右手操环，佩玉璜。在大运山北。一曰大遗之野。</p><p id="para-5">三身国在夏后启北，一首而三身。</p><p id="para-6">一臂国在其北，一臂、一目、一鼻孔。有黄马虎文，一目而一手。</p><p id="para-7">奇肱之国在其北，其人一臂三目，有阴有阳，乘文马。有鸟焉，两头，赤黄色，在其旁。</p><p id="para-8">刑天与帝争神，帝断其首，葬之常羊之山，乃以乳为目，以脐为口，操干戚以舞。</p><p id="para-9">女祭、女戚在其北，居两水闲，戚操鱼觛，祭操俎。</p><p id="para-10">䳐鸟、𪆻鸟，其色青黄，所经国亡。在女祭北。䳐鸟人面，居山上。一曰维鸟，青鸟、黄鸟所集。</p><p id="para-11">丈夫国在维鸟北，其为人衣冠带剑。</p><p id="para-12">女丑之尸，生而十日炙杀之。在丈夫北。以右手鄣其面。十日居上，女丑居山之上。</p><p id="para-13">巫咸国在女丑北，右手操青蛇，左手操赤蛇。在登葆山，群巫所从上下也。</p><p id="para-14">并封在巫咸东，其状如彘，前后皆有首，黑。</p><p id="para-15">女子国在巫咸北，两女子居，水周之。一曰居一门中。</p><p id="para-16">轩辕之国在之际，其不寿者八百岁。在女子国北。人面蛇身，尾交首上。</p><p id="para-17">穷山在其北，不敢西射，畏轩辕之丘。在轩辕国北。其丘方，四蛇相绕。</p><p id="para-18">诸夭之野，鸾鸟自歌，凤鸟自舞；凤皇卵，民食之；甘露，民饮之，所欲自从也。百兽相与群居。在四蛇北。其人两手操卵食之，两鸟居前导之。</p><p id="para-19">龙鱼陵居在其北，状如狸。一曰𫚥。即有神圣乘此以行九野。一曰鼈鱼在夭野北，其为鱼也如鲤。</p><p id="para-20">白民之国在龙鱼北，白身披发。有乘黄，其状如狐，其背上有角，乘之寿二千岁。</p><p id="para-21">肃慎之国在白民北，有树名曰雒棠，圣人代立，于此取衣。</p><p id="para-22">长股之国在雒棠北，被发。一曰长脚。</p><p id="para-23">西方蓐收，左耳有蛇，乘两龙。</p>
 <small>据<a target="_blank" rel="noopener" href="https://zh.wikisource.org/wiki/山海經">维基文库《山海经》</a>整理，简体转写，部分异体字、标点及底本异文待校。</small>
 <div class="row"><a href="../6/">‹　上一篇</a><a href="../8/">下一篇　›</a></div></article>
@@ -64,7 +65,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
-<footer class="wrap"><a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>

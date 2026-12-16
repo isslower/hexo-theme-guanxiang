@@ -73,6 +73,7 @@
    if(window.Astro){
     const o=new Astro.Observer(39.904,116.407,0),start=new Date(date+'T00:00:00+08:00')
     const times=[1,-1].map(d=>new Date(+Astro.SearchRiseSet('Sun',o,d,start,1).date+28800000).toISOString().slice(11,16))
+    if(date===today)try{localStorage.setItem('gx.sun',JSON.stringify([date,...times]));syncTheme()}catch{}
     $('#nowStrip').insertAdjacentHTML('beforeend','<a href="/huangli/?date='+date+'#ephemeris">北京 · 日出 '+times[0]+'　日落 '+times[1]+'</a>')
    }
    document.querySelectorAll('.quick a').forEach(a=>{if(['huangli','calendar'].includes(a.pathname.split('/')[1]))a.search='?date='+date})
@@ -145,14 +146,15 @@
    if(v>=start)return v
   }
  }
+ const upcoming=[]
  const birthdays=read('gx.bdays')||[]
  function listBirth(){
-  const list=$('#birthList');list.replaceChildren()
+  upcoming.length=0;const list=$('#birthList');list.replaceChildren()
   birthdays.forEach(([name,s,type],i)=>{
    const l=lunar(s),start=s>today?s:today,y=+start.slice(0,4)
    let next=type==='农历'?nextLunar(l.getMonth(),l.getDay(),start):solarAnn(s,y)
    if(next<start)next=solarAnn(s,y+1)
-   const row=document.createElement('p'),del=document.createElement('button')
+   upcoming.push([name,next,type]);const row=document.createElement('p'),del=document.createElement('button')
    row.textContent=name+' · '+type+' '+(type==='农历'?l.getMonthInChinese()+'月'+l.getDayInChinese():s.slice(5))+' · '+next+'（还有 '+((Date.parse(next)-Date.parse(today))/day)+' 天）'
    del.textContent='移除';del.onclick=()=>{birthdays.splice(i,1);write('gx.bdays',birthdays);listBirth()};row.append(del);list.append(row)
   })
@@ -186,6 +188,9 @@
   function line(v,h,size,col=ink){ctx.fillStyle=col;ctx.font=size+'px KaiTi,serif';ctx.fillText(v,540,h,930)}
   line('观 象　 ·　 '+l.getPrevJieQi(true).getName()+'　 /　 '+l.getWuHou(),635,36,accent)
   line(stamp,763,69);line(y,894,44);line(j,973,44,accent);line(poem,1114,51);line(author+'《'+title+'》',1204,34);line('gx.dosbat.com　·　历注仅供民俗参考',1350,26)
+  if(window.loadSeal)await window.loadSeal()
+  if(seq!==revision)return
+  window.GXstamp?.(ctx,location.origin+'/huangli/?date='+date,860,1235,142)
   $('#signSave').download='观象-'+date+'.png';$('#signSave').href=canvas.toDataURL('image/png')
  }
  new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!visible){visible=true;card()}},{rootMargin:'400px'}).observe(canvas)
@@ -194,7 +199,48 @@
   const value=key==='copyDay'?text:location.origin+'/huangli/?date='+date+'#signDay'
   try{await navigator.clipboard.writeText(value);$('#copied').textContent='已复制'}catch{$('#copied').textContent=value}
  }
- const refresh=()=>{mount();tick();from.value=date;plus();festivals();$('#signSave').removeAttribute('href');card()}
+ const annual=JSON.parse($('#annualData').textContent)
+ const flowers='梅 水仙 杏 山茶 桃 海棠 牡丹 紫藤 芍药 蔷薇 荷 栀子 睡莲 木槿 凤仙 玉簪 桂 木芙蓉 菊 芦花 茶梅 山菊 蜡梅 瑞香'.split(' ')
+ const words='坚贞 清雅 初心 从容 欢喜 珍惜 丰盈 相思 惜别 热情 清净 纯真 安宁 温柔 灵巧 素雅 团圆 坚韧 高洁 守望 沉静 晚晴 暗香 祝愿'.split(' ')
+ const meals='萝卜与粥 春笋与荠菜 青梅与绿豆 莲子与藕 梨与银耳 栗子与山药'.split(' ')
+ function life(){
+  const l=lunar(date),month=+date.slice(5,7),i=2*(month-1)+(+date.slice(-2)%2)
+  const [year,who,job,event]=annual[date.slice(5)]||[]
+  const k='甲乙丙丁戊己庚辛壬癸'.indexOf(l.getDayGan())>>1
+  const outfit=['竹青配月白','朱砂配米白','赭石配杏黄','银灰配素白','玄青配湖蓝'][k]
+  const lines=['日干属'+'木火土金水'[k]+' · '+outfit+'（民俗配色）','月令花笺 · '+flowers[i]+' · '+words[i]+'（本站寄意）',l.getWuHou()+' · 时令食材 '+meals[Math.floor((month%12)/2)],year+' 年生 · '+who+' · '+job,event]
+  $('#lifeToday').replaceChildren(...lines.filter(Boolean).map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
+  $('#briefPng').onclick=async()=>{
+   visible=true;await card()
+   const sheet=document.createElement('canvas');sheet.width=1080;sheet.height=2540
+   const c=sheet.getContext('2d');c.fillStyle='#f7f1df';c.fillRect(0,0,1080,2540);c.drawImage(canvas,0,0)
+   c.fillStyle='#22483c';c.font='36px serif';let y=1530
+   const sky=[...document.querySelectorAll('#ephem .gxCells>div')].slice(0,4).map(el=>el.textContent).join('　')
+   for(const s of [...lines,($('#city').selectedOptions[0]?.textContent||'')+' '+sky,'静心一刻 · '+['看一片叶的脉络，听一次风的来去。','慢饮一杯茶，让心回到杯中。','今日坐片刻，听见远处的声音。'][i%3]]){
+    for(const piece of String(s||'').match(/.{1,24}/gu)||[]){c.fillText(piece,82,y,916);y+=55}y+=32
+   }
+   const a=document.createElement('a');a.download='观象早报-'+date+'.png';a.href=sheet.toDataURL();a.click()
+  }
+ }
+ $('#convertMany').onclick=()=>{
+  $('#converted').innerText=$('#batchDate').value.trim().split(/\r?\n/).map(row=>{
+   try{
+    const a=row.trim().split(/\s+/).map(Number)
+    if(a.length!==3||!a.every(Number.isInteger)||a[0]<1901||a[0]>2099||!a[1]||Math.abs(a[1])>12||a[2]<1||a[2]>31)throw Error()
+    if($('#convertMode').selectedIndex)return row+' → '+Lunar.fromYmd(...a).getSolar().toYmd()
+    const d=Solar.fromYmd(...a);if(!valid(d.toYmd()))throw Error()
+    return row+' → '+d.getLunar().toString()
+   }catch{return row+' · 日期无效'}
+  }).join('\n')
+ }
+ $('#exportDays').onclick=()=>{
+  if(!upcoming.length)return alert('请先记下一条生日或纪念日。')
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+  const rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Guanxiang//Days//ZH']
+  upcoming.forEach(([name,next,type],i)=>rows.push('BEGIN:VEVENT','UID:gx-'+next+'-'+i+'@dosbat.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+next.replaceAll('-',''),'SUMMARY:'+name.replace(/[\\;,]/g,'\\$&').replace(/[\r\n]/g,' ')+' '+(type.includes('纪念')?'纪念日':'生日'),'END:VEVENT'))
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[...rows,'END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}));a.download='观象纪念日.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+ const refresh=()=>{mount();tick();from.value=date;plus();festivals();life();$('#signSave').removeAttribute('href');card()}
  refresh();window.addEventListener('gx-day',refresh);setInterval(tick,1000)
  if(['#dates','#signDay','#ephemeris','#detail'].includes(location.hash))requestAnimationFrame(()=>$(location.hash)?.scrollIntoView())
 })()
