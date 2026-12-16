@@ -17,7 +17,7 @@ nav a{font-size:18px;letter-spacing:3px;position:relative;font-weight:bold}
 .on:after{content:'';position:absolute;bottom:-12px;left:10%;right:16%;height:2px;background:var(--red)}
 svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .tools{gap:25px}
-.hero{background:linear-gradient(90deg,#fcf8ede0,transparent 62%),url(lake.webp) center/cover;border-radius:10px;padding:32px 5%;min-height:386px;box-shadow:inset 0 0 0 1px #6a563119}
+.hero{background:linear-gradient(90deg,#fcf8ede0,transparent 62%),url(/lake.webp) center/cover;border-radius:10px;padding:32px 5%;min-height:386px;box-shadow:inset 0 0 0 1px #6a563119}
 .daybar{gap:18px;font-size:18px;font-weight:bold;letter-spacing:1px}
 .daybar button:not(#today){border:1px solid #817a656b;border-radius:50%;width:27px;height:27px;font:22px/22px Georgia}
 .daybar label{position:relative;cursor:pointer}
@@ -51,8 +51,8 @@ h3{font-size:30px;letter-spacing:3px}
 .symbol{display:inline-flex;width:66px;aspect-ratio:1.07;flex-direction:column;justify-content:space-between;color:#243e35}
 .symbol i{height:10%;background:currentColor}
 .symbol .broken{background:linear-gradient(90deg,currentColor 43%,transparent 43% 57%,currentColor 57%)}
-.season{background:linear-gradient(90deg,#fffdf6 5%,#fffdf69c 35%,transparent 70%),url(lake.webp) right center/cover}
-.season.winter{background-image:linear-gradient(90deg,#fffdf6 5%,#fffdf69c 35%,transparent 70%),url(snow.webp)}
+.season{background:linear-gradient(90deg,#fffdf6 5%,#fffdf69c 35%,transparent 70%),url(/lake.webp) right center/cover}
+.season.winter{background-image:linear-gradient(90deg,#fffdf6 5%,#fffdf69c 35%,transparent 70%),url(/snow.webp)}
 .season .row a{background:#fffdf6de;border-radius:4px;padding:2px 6px}
 #term{margin-top:21px}
 #term p{margin:3px 0 8px}
@@ -88,7 +88,7 @@ nav a{font-size:16px}
 .brand img{width:113px}
 header{margin-bottom:16px}
 .wrap{width:93%}
-.hero{padding:24px 5% 106px;background:linear-gradient(#faf3e3 0%,#faf3e3 44%,#faf3e3ad 65%,transparent 85%),url(lake.webp) 83% bottom/auto 53% no-repeat,#faf3e3;min-height:0}
+.hero{padding:24px 5% 106px;background:linear-gradient(#faf3e3 0%,#faf3e3 44%,#faf3e3ad 65%,transparent 85%),url(/lake.webp) 83% bottom/auto 53% no-repeat,#faf3e3;min-height:0}
 .date strong{font-size:74px}
 .date b{font-size:20px}
 .luck,.stems{font-size:14px;gap:8px;letter-spacing:0}
@@ -105,4 +105,3 @@ h3{font-size:26px}
 article{font-size:17px}
 h1{font-size:24px}
 }
-

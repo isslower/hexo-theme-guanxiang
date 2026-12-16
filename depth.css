@@ -1,0 +1,51 @@
+.depthLinks{border-top:0;margin-top:-22px}
+.books{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin:26px auto}
+.books a{background:linear-gradient(90deg,#0002 3%,transparent 4% 6%,#d8bc8855 7%,transparent 8%),#24483f;min-height:215px;border-radius:4px;display:flex;align-items:center;flex-direction:column;padding:15px 5px;gap:12px;box-shadow:inset 0 -5px #40332522}
+.books a:nth-child(3n+2){background-color:#243650}
+.books a:nth-child(3n+3){background-color:#67392d}
+.books b{writing-mode:vertical-rl;color:#423023;background:#f5e8c9;letter-spacing:3px;padding:11px 6px;outline:1px solid #9e805e;outline-offset:-4px;font-size:17px}
+.books small{color:#f1e8d4;margin-top:auto}
+.books a:hover{transform:translateY(-3px)}
+.contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:14px;margin:28px 0}
+.contents a{border-bottom:1px solid var(--rule);padding:8px 0;font-size:17px}
+.reader p{white-space:pre-line;text-align:justify;overflow-wrap:anywhere}
+.interpret,.yaoread{border-left:3px solid #bca578;padding:6px 18px;background:#b49b6310;margin:20px auto}
+.yaoread{border-color:var(--pine)}
+.yaoread p,.interpret p{margin:6px 0}
+.gloss{color:var(--pine);font-size:17px}
+.rws{width:142px;max-width:100%;vertical-align:middle;aspect-ratio:300/527;object-fit:contain;border-radius:6px;background:#f8f0db;box-shadow:0 5px 12px #0002}
+.center .rws{width:235px}
+.rev .rws{transform:rotate(180deg)}
+.gallery:not(.gold) svg,.gallery.gold img{display:none}
+.switchArt{color:var(--pine);border-bottom:1px solid currentColor}
+#take.cta{color:white}
+.elements svg{display:block;width:min(350px,100%);margin:auto}
+.dayMaster{fill:var(--red);font-weight:bold;font-size:22px}
+.calbar,.lunarInputs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px auto}
+.lunarInputs{justify-content:flex-start}
+#perpetual input,#perpetual select,#solarIn,.lunarInputs select{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:4px;background:transparent;padding:5px}
+#perpetual option,.lunarInputs option{color:CanvasText;background:Canvas}
+.calbar button{padding:4px 14px;color:var(--pine);border:1px solid var(--rule);border-radius:5px}
+.calbar button:disabled{opacity:.4}
+#monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:5px}
+#monthGrid a{padding:12px 0;border:1px solid var(--rule);border-radius:7px;font:22px Georgia}
+#monthGrid small{display:block;margin:6px auto;font:14px var(--song)}
+#monthGrid a.fits,#monthGrid a:hover{background:#285243;color:white}
+#monthGrid a.fits small,#monthGrid a:hover small{color:white}
+#monthGrid .faint{opacity:.68}
+#monthGrid a.now{border:2px solid var(--red)}
+#matches{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0;color:var(--pine)}
+#gotoDate[hidden]{display:none}
+#gotoDate+small{display:block;margin-top:10px}
+@media(max-width:800px){
+.books{grid-template-columns:repeat(4,1fr);gap:6px}
+.books a{min-height:184px}
+.books b{font-size:15px;letter-spacing:2px}
+#monthGrid{gap:2px}
+#monthGrid small{font-size:12px}
+#monthGrid a{font-size:17px}
+.lunarInputs{font-size:15px;gap:5px}
+.calbar{gap:6px}
+.yaoread{padding:6px 10px}
+.reader{font-size:17px}
+}

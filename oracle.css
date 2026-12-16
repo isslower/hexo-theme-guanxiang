@@ -1,0 +1,105 @@
+nav{gap:clamp(14px,2.8vw,46px);margin:0}
+.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.portals>a{position:relative;overflow:hidden;border-radius:10px;padding:24px 6%;isolation:isolate}
+.portals h3{font-size:25px}
+.portals p{font-size:14px;margin:2px 0 16px}
+.portals b{font-size:15px;letter-spacing:1px}
+.bronze,.bronze:hover,.qigua{background:radial-gradient(ellipse at 85% 100%,#38655b,#153830);color:#ffefd0}
+.midnight,.midnight:hover,.tarot{background:radial-gradient(ellipse at 74% 25%,#514366,#1d243e 75%);color:#fff2d8}
+.verse,.verse:hover,.poem{background:linear-gradient(95deg,#f2dbc3 10%,#edd2b1a6),url(/snow.webp) right/cover;color:#713620}
+.fan{position:absolute;right:0;top:0;width:45%;height:100%;z-index:-1;transition:transform .35s}
+.portals a:hover .fan{transform:translateY(-5px)}
+.arcana{width:142px;max-width:100%;border-radius:7px;box-shadow:0 6px 15px #10122a35}
+.fan>*{position:absolute;top:26%;left:28%;transform:rotate(9deg);width:49%;box-shadow:0 6px 14px #16142340}
+.fan>*:first-child{transform:rotate(-17deg);left:8%;top:32%}
+.fan>*:nth-child(2){transform:rotate(25deg);left:53%;top:30%}
+.coin{display:inline-grid;place-items:center;width:84px;aspect-ratio:1;border-radius:50%;color:#56310c;font:normal bold 24px var(--song);background:radial-gradient(circle at 36% 26%,#f9de95,#bd8538 70%,#80501b);outline:2px dashed #865722;outline-offset:-10px;border:4px double #744410;box-shadow:1px 4px #70451e,0 8px 13px #0004}
+.coin:empty:before{content:'';width:24%;aspect-ratio:1;background:#23463b;border:4px ridge #d5a758}
+.fan .coin{width:53%;top:48%;left:24%}
+.fan .coin:first-child{left:4%;top:17%}
+.fan .coin:nth-child(2){left:46%;top:24%}
+.verse i{writing-mode:vertical-rl;letter-spacing:4px;width:26%;text-align:center;font:normal bold 18px/1.5 KaiTi,var(--song);background:#f9ebcd;padding:15px 6px 60px;border-radius:6px;outline:1px solid #ad6745;outline-offset:-5px;left:34%;top:12%}
+.verse i:before{content:'';display:inline-block;width:7px;height:7px;background:#a33422;border-radius:50%;margin-bottom:10px}
+#oracle{text-align:center;padding:32px 4%;border-radius:12px}
+#oracle h1{margin:0 0 8px;letter-spacing:6px}
+#oracle button{color:inherit;padding:7px 18px;border-radius:5px}
+#oracle .action{background:#f1d499;color:#322b20;font-weight:bold;padding:10px 28px}
+.poem .action{background:#863926!important;color:white!important}
+.modes{margin-top:21px}
+.modes button{border:1px solid transparent}
+.modes [aria-pressed=true]{border-color:#e6c283;background:#fff1}
+.gallery,#spread,.coins,.compare{display:flex;justify-content:center;gap:clamp(10px,3vw,40px);margin:26px auto}
+#spread>*{width:min(28%,155px)}
+#spread a:hover{color:#fff}
+#spread strong,.gallery strong{display:block;margin:10px 0 2px}
+.rev svg{transform:rotate(180deg)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:28px 18px;text-align:center}
+.gallery svg{transition:transform .2s}
+.gallery a:hover svg{transform:translateY(-5px)}
+#answer{max-width:840px;margin:auto}
+#answer section{padding:24px 5%;background:#fffef9;border:1px solid var(--rule);margin-top:16px;border-radius:10px}
+#answer p{font-size:18px;line-height:1.9;margin:10px auto;color:var(--ink)}
+#answer a{color:var(--pine)}
+.notice{color:var(--muted);font-size:14px;margin:18px auto 28px;text-align:center}
+#lines{margin:auto;width:175px;text-align:left}
+#lines .symbol{width:68px;height:6px;margin-right:14px;vertical-align:middle;color:#f6d595}
+#lines i{height:100%}
+#status{margin:16px auto}
+.compare a{flex:1;text-align:center}
+.compare .symbol{display:flex;margin:16px auto}
+#slip{font-size:18px;margin:24px auto;line-height:2}
+#slip p{margin-top:12px;letter-spacing:2px}
+.paper{writing-mode:vertical-rl;background:#fff6da;letter-spacing:4px;padding:22px 14px;outline:1px solid #b36345;outline-offset:-6px;box-shadow:0 6px 16px #59220833;margin:auto}
+@media(max-width:1060px){
+.portals p{max-width:125px;min-height:46px}
+.fan{top:10%}
+nav{gap:1.8vw}
+}
+@media(max-width:900px){
+.portals{grid-template-columns:1fr;gap:12px}
+.portals>a{padding:16px 6%}
+.portals p{max-width:none;min-height:0;margin:0 0 8px}
+.fan{width:145px;right:3%;top:0}
+nav a{font-size:16px;letter-spacing:1px}
+}
+@media(max-width:720px){
+.bar{height:auto;flex-wrap:wrap;padding:12px 0 18px;gap:14px}
+nav{order:3;width:100%;justify-content:space-between;gap:0}
+nav a{font-size:clamp(14px,3.85vw,16px);letter-spacing:0}
+.on:after{bottom:-7px}
+.gallery{grid-template-columns:repeat(3,1fr);gap:17px 12px}
+.fan{width:39%;max-width:158px;right:1%}
+.portals h3{font-size:22px}
+#spread{font-size:13px}
+.coins .coin{width:70px}
+#oracle button{padding:6px 10px}
+.compare{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.fan,.gallery svg{transition:none}}
+.verse i{height:198px;white-space:nowrap;text-align:start;padding:14px 0;line-height:1;display:flex;align-items:center;font-size:16px}.verse i:before{flex:none}.tarot>p{max-width:28em;margin:auto;text-wrap:balance}
+.paths,.filters,.digits,.relations{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:10px;margin:22px auto}
+.paths{border-block:1px solid var(--rule);padding:12px 0;color:var(--pine)}
+.paths a:hover{color:var(--red)}
+#spread{flex-wrap:wrap}
+#pool{font:inherit;color:#fff2d8;border:1px solid #dbbc7d;border-radius:5px;background:#322e50;padding:6px;margin-top:16px}
+.filters{justify-content:flex-start}
+.filters button{padding:6px 15px;border-radius:5px}
+.filters [aria-pressed=true]{background:var(--pine);color:white}
+.digits{max-width:420px}
+.digits input{display:block;width:5em;background:#fffdf4;font:inherit;color:var(--ink);padding:9px;text-align:center;border:none;border-radius:6px;margin:8px auto}
+.relations a{text-align:center;font-size:16px}
+.relations .symbol{display:flex;margin:10px auto;width:50px}
+.lesson .symbol{width:46px;height:26px}
+.lesson i{height:20%}
+.lesson section{scroll-margin:20px}
+summary{color:var(--pine);cursor:pointer;font-size:16px}
+#leaf{position:relative;display:grid;align-content:center;gap:24px;min-height:300px;max-width:520px;padding:40px 9%;margin:28px auto;background:#fff6df;color:#503b28;outline:1px solid #c6a66f;outline-offset:-10px;border-radius:6px;box-shadow:0 6px #d8b780,0 10px #f7e4bf,0 15px 30px #0004}
+#leaf h3{font-size:clamp(21px,3vw,27px);line-height:1.8;letter-spacing:1px;text-wrap:balance}
+@media(max-width:680px){
+.paths{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:15px}
+#oracle .modes button,.filters button{font-size:14px;padding:7px 6px}
+.digits input{width:4.4em}
+.relations{gap:5px}
+.relations a{font-size:14px}
+}
+.direction{display:block;color:#f2d69a;font-size:14px;white-space:nowrap} #spread a{overflow-wrap:anywhere}

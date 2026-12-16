@@ -1,0 +1,98 @@
+(()=>{
+ const read=id=>JSON.parse($(id).textContent)
+ const random=n=>{
+   const a=new Uint32Array(1)
+   do{crypto.getRandomValues(a)}while(a[0]>=2**32-2**32%n)
+   return a[0]%n
+ }
+ const answer=$('#answer')
+ if($('#draw')){
+   const deck=read('#deck')
+   const special={love:['心动的缘由','相处的需要','需要说清的边界','下一次沟通'],career:['当前角色','已有优势','待补技能','可用资源','眼前阻力','本周行动']}
+   let count='1'
+   const gallery=$('.gallery')
+   $('#artMode').onclick=()=>{
+     const gold=gallery.classList.toggle('gold')
+     $('#artMode').textContent=gold?'切换经典插画':'切换金线版'
+     document.querySelectorAll('#spread a').forEach(a=>a.firstElementChild.replaceWith(gallery.querySelector('a[href="'+a.getAttribute('href')+'"] '+(gold?'svg':'img')).cloneNode(true)))
+   }
+   const positions=()=>special[count]||(+count===5?['我的期待','我的顾虑','相处模式','沟通盲点','下一步']:+count===1?['此刻的提示']:['现状','阻力','行动建议'])
+   function reset(n){
+     count=n
+     document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)))
+     $('#spread').innerHTML=positions().map(label=>'<div>'+$('#back').innerHTML+'<strong>'+label+'</strong></div>').join('')
+     answer.innerHTML=''
+     $('#draw').textContent='翻开'+'零一二三四五六'[positions().length]+'张牌'
+   }
+   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>reset(b.dataset.n))
+   $('#pool').onchange=()=>reset(count)
+   document.querySelectorAll('[data-suit]').forEach(b=>b.onclick=()=>{
+     document.querySelectorAll('[data-suit]').forEach(x=>x.setAttribute('aria-pressed',String(b===x)))
+     deck.forEach(t=>$('.gallery').children[t.id].hidden=b.dataset.suit!=='全部' && (t.suit||'大阿卡纳')!==b.dataset.suit)
+   })
+   reset('1')
+   $('#draw').onclick=()=>{
+     const pool=deck.slice(0,Number($("#pool").value))
+     answer.innerHTML=''
+     $('#spread').innerHTML=positions().map(label=>{
+       const [t]=pool.splice(random(pool.length),1),rev=random(2)
+       const name=t.name+' · '+(rev?'逆位':'正位')
+       const url='/tarot/'+t.id+'/'
+       answer.innerHTML+='<section><h2>'+label+' · '+name+'</h2><p>'+(rev?t.down:t.up)+'</p><p>'+t.ask+'</p><a href="'+url+'">完整牌义　›</a></section>'
+       return '<a href="'+url+'" class="'+(rev?'rev':'')+'">'+$('.gallery').children[t.id].querySelector(gallery.classList.contains('gold')?'svg':'img').outerHTML+'<strong>'+label+'</strong>'+t.name+'<span class="direction">'+(rev?'逆位':'正位')+'</span></a>'
+     }).join('')
+     $('#draw').textContent='重新抽牌'
+   }
+ }
+ if($('#toss')){
+   const book=read('#book'), rows=[]
+   const changing=n=>n===6||n===9
+   const label=n=>['老阴','少阳','少阴','老阳'][n-6]
+   function toss(){
+     if(rows.length===6)return
+     let sum=0
+     document.querySelectorAll('.coins i').forEach(c=>{
+       const n=2+random(2)
+       sum+=n
+       c.textContent=n===2?'字':'背'
+     })
+     rows.push(sum)
+     $('#lines').insertAdjacentHTML('afterbegin','<div>'+symbol(String(sum%2))+' '+sum+' · '+label(sum)+(changing(sum)?' 动':'')+'</div>')
+     $('#status').textContent='第 '+rows.length+' 爻　'+label(sum)
+     $('#toss').textContent='投第 '+(rows.length+1)+' 次'
+     if(rows.length<6)return
+     const find=change=>book.find(g=>g.bits===rows.map(n=>(n%2)^(change&&changing(n))).reverse().join(''))
+     const a=find(false),b=find(true)
+     const show=(title,g)=>'<a href="/yijing/'+g.id+'/">'+title+' · '+g.title+symbol(g.bits)+'<p>'+g.body[0]+'</p>研读全卦　›</a>'
+     const moving=rows.map((n,i)=>changing(n)?'<p>'+a.body[i+1]+'</p>':'').join('')
+     answer.innerHTML='<section><div class="compare">'+show('本卦',a)+(moving?show('之卦',b):'')+'</div><h2>动爻</h2>'+(moving||'<p>六爻皆静，本卦与之卦相同。可从本卦卦辞开始阅读。</p>')+'</section>'
+     $('#status').textContent=a.title+(moving?'　之　'+b.title:'　静卦')
+     $('#toss').textContent='重新起卦'
+     $('#all').hidden=true
+   }
+   $('#toss').onclick=()=>{
+     if(rows.length!==6)return toss()
+     rows.length=0
+     $('#all').hidden=false
+     $('#lines').innerHTML=answer.innerHTML=''
+     $('#status').textContent='字面计二，背面计三。老阴、老阳为动爻。'
+     $('#toss').textContent='投第 1 次'
+     document.querySelectorAll('.coins i').forEach(c=>c.textContent='')
+   }
+   $('#all').onclick=()=>{while(rows.length<6)toss()}
+ }
+ if($('#poem')){
+   const poems=read('#poetry')
+   let last=-1
+   $('#poem').onclick=()=>{
+     let i=random(poems.length)
+     while(i===last)i=random(poems.length)
+     last=i
+     const p=poems[i]
+     $('#slip').innerHTML='<h3>'+p.key+' · '+p.title+'</h3>唐 · '+p.author+'<p>'+p.body.replaceAll('。','。<br>')+'</p>'
+     answer.innerHTML='<section><h2>读签</h2><p>'+p.note+'</p><a href="/poem/'+i+'/">阅读全文　›</a></section>'
+     $('#poem').textContent='再抽一签'
+   }
+ }
+})()
+

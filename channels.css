@@ -1,0 +1,84 @@
+#theme{font:27px Georgia}
+.banner,.quiet{border-radius:12px;background:linear-gradient(90deg,#fcf6e8ee,transparent),url(/lake.webp) center/cover;padding:44px 6%;color:#22382e}
+.banner h1,.quiet h1{font-size:34px;letter-spacing:6px;margin:0 0 10px}
+.shelves,.lotlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 36px}
+.shelves>*{display:flex;align-items:center;gap:22px;padding:22px;border-bottom:1px solid var(--rule)}
+.shelves b{font-size:30px;color:var(--red)}
+.shelves h2:before{display:none}
+.shelves a:hover{background:#b68e5614}
+.lotlist{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+.lotlist a{border-bottom:1px solid var(--rule);padding:10px 0}
+.lot .center{letter-spacing:6px;font-size:24px}
+.quiet{text-align:center;background:linear-gradient(#faf6e4de,#faf5e5a8),url(/lake.webp) right center/cover}
+.quiet .filters{justify-content:center}
+.quiet button{color:#314335}
+.quiet [aria-pressed=true]{color:white;background:#345b50}
+.quiet small{display:block;color:#4b5146;margin-bottom:8px}
+#strike{position:relative;width:min(290px,90%);touch-action:manipulation}
+#strike:active{transform:scale(.96)}
+#strike svg{width:100%;stroke:none}
+#strike span{position:absolute;top:24%;right:10%;color:#75351d;animation:rise .8s forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-85px);opacity:0}}
+#counter{font-size:24px;font-weight:bold}
+#copy textarea{width:100%;min-height:132px;padding:14px;font:inherit;background:transparent;color:inherit;border:1px solid var(--rule)}
+#copy .row{margin:10px 0}
+#sky{border-radius:12px;padding:36px 6%;display:flex;align-items:center;gap:7%}
+#sky svg{width:22%;max-width:144px;flex:none}
+#sky small,#sky a{color:#f5db9e}
+#sky a{display:block;margin-top:10px}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px}
+#calendar button{padding:10px 0;border:1px solid var(--rule);border-radius:7px}
+#calendar button:hover,#calendar [aria-pressed=true]{background:#314358;color:#ffebba}
+#calendar button small,#calendar button span{display:block;color:inherit}
+#calendar button span{height:14px;color:#bb8826;font-size:11px}
+#calendar em,.dates{color:var(--red)}
+#calendar svg{margin-right:8px}
+#month,#calc input,#method{max-width:100%;padding:9px;border:1px solid #918778;border-radius:6px;font:inherit;background:#fffbed;color:#253830}
+#calc p,#nums{margin:22px auto}
+#nums input{width:26%;margin:5px}
+#answer table{border-collapse:collapse;width:100%;text-align:center;margin:18px auto;table-layout:fixed}
+#answer th,#answer td{border:1px solid var(--rule);padding:8px 0}
+.meter{padding:7px}
+.meter meter{width:70%;margin:0 8px}
+#pot{height:210px;width:116px;margin:24px auto;position:relative}
+#pot i{position:absolute;left:51px;top:0;background:#d6984a;border:1px solid #814f28;border-radius:8px;width:14px;height:175px;transform-origin:50% 95%}
+#pot b{position:absolute;bottom:0;left:0;width:100%;height:133px;border-radius:8px 8px 24px 24px;border-block:7px double #e6bc74;display:grid;place-items:center;writing-mode:vertical-rl;background:linear-gradient(90deg,#701a14,#af4430,#68180d);font-size:22px;color:#ffe6ad;letter-spacing:4px;box-shadow:0 7px 9px #42170530}
+.rock{animation:shake .16s ease-in-out 4}
+@keyframes shake{25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+#cups span{display:inline-block;padding:12px;background:#b6422a;color:white;margin:6px;border-radius:80% 0 0 80%}
+#cups .cup1{background:radial-gradient(#cf6242,#74200e)}
+#cups span+span{border-radius:0 80% 80% 0}
+#message{margin:12px 0}
+#cast{margin:6px}
+#rune{font-size:66px;color:#f3d591;margin:22px auto}
+#rune h2{display:block}
+#rune h2:before{display:none}
+#rune p{font-size:17px}
+.runes h2{font-size:19px}
+.runes b svg,#rune svg{width:42px;height:68px}
+.night{--ink:#ede7d5;--pine:#9edabf;--red:#ed937a;--rule:#3a4956;--muted:#b9c2c9;color-scheme:dark}
+.night body{background:#121b25}
+.night :is(article,.study,.grid a,dialog,#answer section){background:#192734}
+.night :is(.hero,.season,.banner,.quiet){background-color:#162331;background-blend-mode:multiply;color:#fff5da}
+.night .quiet{background-color:#273e45}
+.night .season .row a{background:#182636}
+.night .quiet :is(button,small),.night .daybar button{color:#ffedc7}
+.night #strike span{color:#ffdf98}
+.night .symbol{color:#ecd3a2}
+.night .medal .symbol{color:#283e38}
+.night .filters [aria-pressed=true],.night .luck b,.night .cta{background:#366354}
+.night .avoid b{background:#a33d2e}
+.night :is(#instant,#method,#month,#nums input,.daybar input){color-scheme:light}
+@media(max-width:680px){
+.shelves{grid-template-columns:1fr;gap:0}
+.shelves>*{padding:18px 8px}
+.lotlist{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;gap:6px}
+.lotlist small{display:block}
+#calendar svg{display:block;margin:auto}
+#calendar{gap:2px}
+#answer table{font-size:13px}
+#sky{padding:22px 4%}
+#month{font-size:14px;width:47%}
+#calendar button small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.rock,#strike span{animation:none}}

@@ -1,0 +1,44 @@
+.painting{position:relative;overflow:hidden;display:grid;place-items:center;border-radius:8px;isolation:isolate;aspect-ratio:1.8}
+.painting:before{content:'';position:absolute;z-index:-1;width:101%;aspect-ratio:1;background:url(/seasons.webp) 0 0/200% 200%;pointer-events:none}
+.scene1:before{background-position:100% 0}
+.scene2:before{background-position:0 100%}
+.scene3:before{background-position:100% 100%}
+.scrolls,.zgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.scrolls section,.zgrid a{background:#a6803108;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.scrolls .painting{border-radius:0}
+.scrolls .painting strong,.painting>div{padding:6px 14px;color:#382417;background:#fff8e4ea;font:32px KaiTi,var(--song);border:1px solid #ad875f;outline:1px solid #ad875f;outline-offset:-5px}
+.scrolls section>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 0;padding:15px 0;text-align:center}
+.scrolls section>div a:hover,.trow>a:last-child{color:var(--red)}
+.trow{display:flex;align-items:center;gap:6%;border-bottom:1px solid var(--rule)}
+.trow .post{flex:1;border:0}
+.nature .painting{aspect-ratio:2.55;margin-top:20px}
+.painting>div{text-align:center;line-height:1;padding:14px 20px}
+.painting h1{font:36px KaiTi,var(--song);margin:12px 0 0}
+.painting small{color:#62412c}
+#arrival{text-align:center;font-size:15px}
+.couplet{text-align:center;font-size:22px;letter-spacing:2px;margin:32px auto;text-wrap:balance}
+.couplet small{display:block}
+.phen{display:flex;gap:18px;align-items:baseline;border-bottom:1px solid var(--rule);padding:18px 0}
+.phen b{flex:none;color:var(--red);font-size:16px}
+.phen p{margin:0}
+.birth{text-align:center;padding:28px 10px}
+#birthday,#termYear{padding:8px;border:1px solid var(--rule);border-radius:6px;font:inherit;color:inherit;background:transparent}
+#termYear option{color:CanvasText;background:Canvas}
+#zresult{margin:16px 0}
+#zresult a{color:var(--pine)}
+.zgrid a{display:grid;text-align:center;gap:8px;padding:20px 0}
+.zgrid b{font:38px KaiTi,var(--song);color:var(--red)}
+.zgrid a.now,.zgrid a:hover{border-color:var(--pine);background:#417e6e12}
+.zgrid a.now strong:after{content:' · 此刻';font-size:13px;color:var(--pine)}
+#cycles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));font-size:15px;gap:8px}
+@media(max-width:760px){
+.scrolls,.zgrid{grid-template-columns:1fr 1fr;gap:10px}
+.scrolls section>div{font-size:14px}
+.scrolls .painting{aspect-ratio:1.24}
+.nature .painting{aspect-ratio:1.7}
+.trow{font-size:14px;gap:3%}
+.trow .post span{font-size:12px}
+#cycles{grid-template-columns:1fr 1fr;font-size:13px}
+.couplet{font-size:18px;letter-spacing:0}
+}
+

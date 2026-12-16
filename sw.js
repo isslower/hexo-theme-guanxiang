@@ -1,0 +1,36 @@
+const version='guanxiang-mxpv8m2a'
+const core=['/','/offline.html','/about/','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
+...['style','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
+...['app','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
+self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(core))))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const name of await caches.keys())if(name.startsWith('guanxiang-')&&name!==version)await caches.delete(name)
+ await self.clients.claim()
+})()))
+self.addEventListener('fetch',event=>{
+ const req=event.request,u=new URL(req.url)
+ if(req.method!=='GET'||u.origin!==location.origin||u.pathname==='/sw.js'||req.headers.has('range'))return
+ event.respondWith((async()=>{
+   const cache=await caches.open(version)
+   const key=u.pathname.replace(/index\.html$/,'')
+   try{
+     const response=await fetch(req)
+     if(!response.ok&&response.status>=500)throw Error('server')
+     if(response.ok&&!response.redirected)try{await cache.put(key,response.clone())}catch{}
+     return response
+   }catch{
+     return (await cache.match(key))||(req.mode==='navigate'?await cache.match('/offline.html'):Response.error())
+   }
+ })())
+})
+
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='remember')return
+ event.waitUntil((async()=>{
+   const cache=await caches.open(version)
+   for(const path of new Set(event.data.urls)){
+     if(!/^\/(?!\/)/.test(path)||new URL(path,location.origin).origin!==location.origin||path==='/sw.js')continue
+     if(!await cache.match(path))try{await cache.add(path)}catch{}
+   }
+ })())
+})

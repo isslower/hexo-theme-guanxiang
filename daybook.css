@@ -1,0 +1,60 @@
+#detail{scroll-margin:18px;line-height:1.8}
+.leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.folio{padding:24px 28px;background:#fffef9;border:1px solid var(--rule);border-radius:10px;min-width:0}
+.night .folio{background:#192734}
+.folio h2{margin-bottom:16px}
+.folio a{color:var(--pine)}
+.motto{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:23px 0;padding:16px 2%;border-block:1px solid var(--rule);text-align:center}
+.motto small{font:13px Georgia,var(--song);letter-spacing:1px}
+.motto span{color:var(--red);letter-spacing:2px}
+.motto strong{font-size:18px;font-weight:normal;letter-spacing:2px;text-wrap:balance}
+.folio dl{display:grid;grid-template-columns:max-content 1fr;gap:9px 24px;margin:0}
+.folio dt{color:var(--muted)}
+.folio dd{margin:0}
+.advice{display:flex;gap:12px;margin:12px auto 18px}
+.advice b{background:#325f50;color:white;border-radius:4px;width:28px;flex:none;height:28px;text-align:center}
+.advice.avoid b{background:#a33e30}
+.full{grid-column:1/-1}
+.hourclock{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hourclock strong{font-size:20px;word-spacing:12px;color:var(--pine)}
+.folio :is(input,select){font:inherit;color:inherit;background:transparent;padding:5px 10px;border:1px solid var(--rule);border-radius:6px}
+.folio option{background:Canvas;color:CanvasText}
+.full .hours{grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:18px auto}
+.hours button{display:grid;justify-items:center;gap:2px;width:100%;border:1px solid var(--rule);padding:9px 0;border-radius:6px}
+.hours button[aria-pressed=true],.hours button:hover{border-color:var(--pine);background:#4c8c7a13}
+.hours small{font:14px/1.35 Georgia}
+.good{color:var(--pine)}
+.bad{color:var(--red)}
+#hourInfo{margin:10px auto}
+.directions{display:grid;align-items:center;grid-template-columns:48% 1fr;gap:5%}
+.directions dl{gap:8px 14px}
+.directions dd:last-child{grid-column:1/-1}
+.wheel{width:100%;stroke:#ad8b55;stroke-width:.7}
+.wheel .yao{stroke:var(--pine);stroke-width:4}
+.wheel text{stroke:none;fill:var(--ink);font:12px var(--song);text-anchor:middle;dominant-baseline:central}
+.wheel .black{stroke:none;fill:#233c35}
+.wheel .white{stroke:none;fill:#eee3c8}
+.folio>small{display:block;margin-top:12px}
+.folio details{margin-top:12px}
+.agegrid,#tideData{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.agegrid a{font-size:15px;word-spacing:4px}
+#tideData:has(div){grid-template-columns:repeat(auto-fit,minmax(77px,1fr))}
+#tideData div{background:#668c9111;text-align:center;padding:12px 0;border-radius:6px}
+#tideData b{display:block;font:24px/1.7 Georgia;color:var(--pine)}
+#tideData:not(:has(div)){display:block}
+@media(max-width:1000px){
+.leaves{grid-template-columns:1fr}
+.directions{grid-template-columns:min(45%,260px) 1fr}
+.full .hours{grid-template-columns:repeat(7,1fr)}
+.motto{flex-direction:column;gap:4px}
+}
+@media(max-width:560px){
+.folio{padding:18px 14px;font-size:15px}
+.folio dl{gap:8px 12px}
+.directions{grid-template-columns:1fr;gap:14px}
+.wheel{max-width:265px;margin:auto}
+.full .hours{grid-template-columns:repeat(5,1fr)}
+.agegrid{grid-template-columns:1fr}
+.folio .hours small{font-size:13px}
+#tideData:has(div){grid-template-columns:repeat(2,1fr)}
+}
