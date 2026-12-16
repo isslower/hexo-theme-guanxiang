@@ -7,10 +7,18 @@
      for(const el of box.children){
        el.hidden=!!(($('#gx0').value&&el.dataset.region!==$('#gx0').value)||($('#gx1')?.value&&el.dataset.type!==$('#gx1').value)||!el.textContent.includes(q))
      }
+     if(query){
+       const hits=[...box.children].filter(node=>!node.hidden)
+       let shown=0
+       const more=$('#dreamMore')
+       const page=()=>{shown+=18;hits.forEach((node,i)=>node.hidden=i>=shown);more.hidden=shown>=hits.length;more.textContent='继续浏览 · 余 '+Math.max(0,hits.length-shown)+' 条'}
+       more.onclick=page;page()
+     }
      $('#noItems').hidden=!!box.querySelector('section:not([hidden])')
    }
    document.querySelectorAll('.gxControls input,.gxControls select').forEach(el=>el.oninput=filter)
  }
+ if($('#dreams'))$('#dreamQuery').oninput()
  if($('#starDate')){
    const field=$('#starDate')
    field.value=date

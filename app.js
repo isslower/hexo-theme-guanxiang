@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s)
-const catalog = JSON.parse($('#catalog').textContent)
+const catalog = window.gxCatalog
 const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'})
 const min='1901-01-01', max='2099-12-31'
 function valid(s){
@@ -88,6 +88,6 @@ function list(node,items,empty){
     node.append(a)
   }
 }
-const dialog=$('#siteSearch'),field=$('dialog input')
+const dialog=$('#siteSearch'),field=$('#siteSearch input')
 field.oninput=()=>list($('#results'),catalog.filter(([title,,body])=>(title+body).includes(field.value.trim())),'未找到匹配内容')
-$('#search').onclick=()=>{field.value='';field.oninput();dialog.showModal();field.focus()}
+$('#search').onclick=()=>{field.value='';dialog.showModal();field.oninput();field.focus()}

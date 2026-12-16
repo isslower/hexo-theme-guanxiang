@@ -10,6 +10,8 @@
  let tab=0,lines=[1,1,1,1,1,1],flip=false,phase=0,num=0,stem=0
  $('#birth').value=today
  $('#studios').innerHTML=names.map((v,i)=>'<a href="#s'+i+'">'+v+'</a>').join('')
+ window.Charts={}
+ const loading={}
  function render(){
   tab=Number(location.hash.match(/^#s([0-8])$/)?.[1]||0)
   document.querySelectorAll('#studios a').forEach((a,i)=>a.setAttribute('aria-current',i===tab?'page':'false'))
@@ -31,6 +33,18 @@
     const stem=(i<3?'乙庚戊丁丙己辛甲':'癸庚戊丁丙己辛壬')[t],z='未巳卯丑亥酉 子寅辰午申戌 寅辰午申戌子 巳卯丑亥酉未 辰午申戌子寅 卯丑亥酉未巳 丑亥酉未巳卯 子寅辰午申戌'.split(' ')[t][i],el=wx[zhi.indexOf(z)]
     return '<p>'+choose('line'+i,['六 老阴','七 少阳','八 少阴','九 老阳'],lines[i])+' '+(bits>>i&1?'━━━':'━　━')+' '+stem+z+el+' '+rel[(els.indexOf(el)-els.indexOf(base)+5)%5]+' '+['青龙','朱雀','勾陈','螣蛇','白虎','玄武'][(god+i)%6]+' '+(i===shi?'世':i===(shi+3)%6?'应':'')+'</p>'
    }).reverse().join('')
+  }
+  if((tab===1&&!Charts.astro)||(tab===2&&!Charts.QimenChart)){
+   const k=tab
+   $('#board').textContent='正在载入'+names[k]+'…'
+   if(!loading[k]){
+    const el=document.createElement('script');loading[k]=el
+    el.src=k===1?'/ziwei-engine.js':'/qimen-engine.js'
+    el.onload=()=>{if(tab===k)render()}
+    el.onerror=()=>{delete loading[k];if(tab===k){$('#board').innerHTML='<button>加载未完成，点击重试</button>';$('#board button').onclick=render}}
+    document.head.append(el)
+   }
+   return
   }
   if(tab===1){
    const a=Charts.astro.bySolar($('#birth').value,hour,sex,true,'zh-CN')

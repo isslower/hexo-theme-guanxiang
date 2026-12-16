@@ -1,54 +1,81 @@
 (()=>{
- const compact=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
- let loaded,pending
- const shortIndex=catalog.map(r=>r.slice(0,3))
- const results=$('#results'),status=$('#searchInfo')
+ const compact=s=>s.toLowerCase().replace(/[一-鿿]/g,c=>window.gxSimplify[c]||c).replace(/[^\p{L}\p{N}]/gu,'')
+ const extra=[
+ ['搬家 · 入宅择日','/calendar/?yi=入宅','移徙 搬迁 搬家 乔迁 banjia'],
+ ['结婚 · 嫁娶择日','/calendar/?yi=嫁娶','婚礼 结婚 订婚 jiehun'],
+ ['开业 · 开市择日','/calendar/?yi=开市','开店 kaiye'],
+ ['八字排盘','/bazi/','算命 生辰 bazi'],['静心阁','/retreat/','睡不着 失眠 冥想'],
+ ['观音灵签','/lots/','抽签 求签'],['月老灵签','/yuelao/','抽签 求签'],['关帝灵签','/guandi/','抽签 求签'],
+ ...'六爻排盘 紫微斗数 时家奇门遁甲 河图洛书 八卦罗盘 六十甲子 八字进阶 五行生克 称骨歌'.split(' ').map((v,i)=>[v,'/studio/#s'+i,['liuyao','ziwei 算命','qimen 年家奇门 遁甲','hetu','luopan','jiazi','bazi','wuxing','chenggu 算命'][i]]),
+ ...['人间百问','文化百科','观象博物馆','东方美学馆','神话宇宙'].map((v,i)=>[v,'/'+['questions','culture','museum','aesthetics','myths'][i]+'/',v])
+ ]
+ const entries=[...extra,...catalog.map(([t,p,b],i)=>[t,p,b,window.gxSounds[i]])]
+ const results=$('#results'),status=$('#searchInfo'),scope=$('#scope'),past=$('#searchPast')
+ const key='gx.searches'
+ let history=[]
+ try{history=JSON.parse(localStorage.getItem(key))||[]}catch{}
+ function remember(v){
+  history=v?[v,...history.filter(h=>h!==v)].slice(0,6):[]
+  try{localStorage.setItem(key,JSON.stringify(history))}catch{}
+ }
+ $('#forget').onclick=()=>{remember('');search()}
+ results.addEventListener('click',e=>{if(e.target.closest('a')){if(field.value.trim())remember(field.value.trim().slice(0,70));dialog.close()}})
+ const cache={},pending={},fail=new Set()
+ function load(part){
+  if(cache[part]||pending[part])return
+  pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(data=>{cache[part]=data.map(([t,p,b])=>[t,p,b,'',compact(b)]);fail.delete(part);search()}).catch(()=>{fail.add(part);status.textContent='部分正文未加载，可继续搜索目录。'}).finally(()=>delete pending[part])
+ }
  function search(){
-   const q=compact(field.value)
-   if(!q){list(results,catalog,'');status.textContent='输入关键词可查正文，支持忽略标点。';return}
-   const matches=new Map()
-   for(const [title,path,body,normalized] of [...shortIndex,...(loaded||[])]){
-     const hit=compact(title).includes(q)
-     const pos=hit?0:(normalized||compact(body||'')).indexOf(q)
-     if(pos<0)continue
-     const score=compact(title)===q?0:hit?1:2
-     if(matches.has(path)&&matches.get(path).score<=score)continue
-     matches.set(path,{title,path,body,score,pos})
+  const raw=field.value.trim(),q=compact(raw),s=scope.value
+  past.replaceChildren();results.replaceChildren()
+  if(!q&&!s){
+    for(const word of history){const b=document.createElement('button');b.textContent=word;b.onclick=()=>{field.value=word;field.oninput()};past.append(b)}
+    list(results,extra.slice(0,14),'');status.textContent='支持标题拼音、关键词与正文';return
+  }
+  const matches=new Map()
+  for(const [title,path,body='',py='',normalized] of [...entries,...Object.values(cache).flat()]){
+   if(s&&!path.startsWith('/'+s+'/'))continue
+   const name=compact(title),hit=name.includes(q),pos=hit?0:(normalized||compact(body)).indexOf(q)
+   const sound=q.length>1&&/^[a-z]+$/.test(q)&&py.includes(q)
+   if(!hit&&!sound&&pos<0)continue
+   let score=name===q?0:hit||sound?1:2
+   if(path.includes('#s')||path.includes('?yi='))score-=1
+   if(matches.has(path)&&matches.get(path).score<=score)continue
+   matches.set(path,{title,path,body,pos,score})
+  }
+  const items=[...matches.values()].sort((a,b)=>a.score-b.score)
+  status.textContent=items.length+' 条结果'+(fail.size?' · 部分索引未加载':'')
+  function mark(el,v){
+   let i=raw?v.indexOf(raw):-1
+   if(i<0){el.textContent=v;return}
+   const m=document.createElement('mark');m.textContent=raw;el.append(v.slice(0,i),m,v.slice(i+raw.length))
+  }
+  let shown=0
+  function more(){
+   for(const {title,path,body,pos,score} of items.slice(shown,shown+30)){
+    const a=document.createElement('a');a.className='post';a.href=path;mark(a,title)
+    if(body){
+     const sub=document.createElement('small')
+     let start=0
+     if(score===2&&pos>14){let count=0;for(const m of body.matchAll(/[\p{L}\p{N}]/gu))if(++count===pos-13){start=m.index;break}}
+     mark(sub,(start?'…':'')+body.slice(start,start+70)+(body.length>start+70?'…':''));a.append(sub)
+    }
+    results.append(a)
    }
-   const items=[...matches.values()].sort((a,b)=>a.score-b.score)
-   status.textContent=items.length+' 条结果'+(loaded?'':' · 正在加载全文索引')
-   results.replaceChildren()
-   let shown=0
-   function more(){
-     for(const {title,path,body,pos,score} of items.slice(shown,shown+35)){
-       const a=document.createElement('a')
-       a.className='post';a.href=path;a.textContent=title
-       if(body){
-         const blurb=document.createElement('small')
-         let start=0
-         if(score===2&&pos>14){
-           let count=0
-           for(const m of body.matchAll(/[\p{L}\p{N}]/gu))if(++count===pos-13){start=m.index;break}
-         }
-         blurb.textContent=(start?'…':'')+body.slice(start,start+70)+(body.length>start+70?'…':'')
-         a.append(blurb)
-       }
-       results.append(a)
-     }
-     shown+=35
-     if(items.length>shown){
-       const btn=document.createElement('button')
-       btn.textContent='显示更多　›';btn.onclick=()=>{btn.remove();more()};results.append(btn)
-     }
-   }
-   more()
+   shown+=30
+   if(items.length>shown){let b=document.createElement('button');b.textContent='显示更多 ›';b.onclick=()=>{b.remove();more()};results.append(b)}
+  }
+  more()
  }
- field.oninput=()=>{
-   search()
-   if(!loaded&&!pending&&field.value.trim()){
-     pending=fetch('/fulltext.json').then(r=>r.json()).then(data=>{loaded=data.map(r=>[...r,compact(r[2])]);search()}).catch(()=>{pending=null;status.textContent='全文索引暂不可用，当前仅搜索目录。'})
-   }
+ let timer
+ scope.onchange=field.oninput=()=>{
+  search();clearTimeout(timer)
+  if(field.value.trim()||scope.value)timer=setTimeout(()=>{
+   const parts=scope.value? [scope.value==='library'?'library':['tarot','yijing'].includes(scope.value)?'tools':'main']:['main','tools','library']
+   parts.forEach(load)
+  },140)
  }
+ dialog.addEventListener('close',()=>{scope.value=''})
  const article=$('main article')
  if(!article||!/^\/(library\/\w+\/\d+|yijing\/\d+|tarot\/\d+|shuyuan\/.+|poem\/\d+|guandi\/\d+|yuelao\/\d+|lots\/\d+|about|bagua|(?:mind|things|mountains|festivals|sages|spirits|academy)\/\d+)\/$/.test(location.pathname))return
  const bar=document.createElement('div')

@@ -20,6 +20,7 @@
  }
  if(!$('#perpetual'))return
  const input=$('#calMonth'),filter=$('#activity'),solar=$('#solarIn'),year=$('#ly'),month=$('#lm'),day=$('#ld')
+
  const fromDate=s=>Solar.fromYmd(...s.split('-').map(Number))
  function draw(){
    if(!valid(input.value+'-01'))return
