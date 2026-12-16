@@ -56,3 +56,6 @@ img.rws.eastern{aspect-ratio: .65;object-fit:cover;object-position:center;height
 .inkTitle .cutSeal{display:inline-flex;align-items:center;gap:3px;padding:5px 3px;border-radius:3px;outline:1px solid #a53526;outline-offset:2px}
 .cutSeal svg{margin:0}
 @media(max-width:1180px){.navMark{display:none}}
+.inkTitle .brushTitle{display:inline-block;width:clamp(24px,3vw,40px);height:auto;vertical-align:middle}
+.inkTitle:has(.brushTitle){white-space:nowrap;max-height:none;padding:10px 6px}
+@media(max-width:760px){.inkTitle .brushTitle{width:22px}.inkTitle .cutSeal{font-size:11px}.inkTitle .cutSeal svg{display:none}}

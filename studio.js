@@ -41,7 +41,12 @@
    const time=$('#birth').value+' '+$('#birthTime').value+':00'
    const q=Charts.QimenChart.byDatetime(time)
    const a=Charts.nianJiaGenerate(y)
-   out='<h3>时家 · '+q.timeInfo.solarTerm+' '+q.yuan+' '+q.ju.type+q.ju.number+'局</h3><p>'+[q.timeInfo.chineseYear,q.timeInfo.chineseMonth,q.timeInfo.chineseDay,q.timeInfo.chineseTime].join('　')+' · 值符'+q.zhiFu.star+' · 值使'+q.zhiShi.gate+'</p>'+cells(luo.map(i=>{const p=q.palaces.find(v=>v.position===i);return i+' '+p.trigram+'<br>'+[p.star,p.gate,p.deity].join(' ')+'<br>'+p.heavenlyStem+' / '+p.earthlyStem}))+'<small>不同起局法可能得出不同局数。例如 2026 年 12 月 16 日午时，3meta 得阴遁四局，@yhjs/dunjia 默认盘为阴遁七局。以 2026 年每月 16 日 6 时和 18 时共 24 例对照，两库节气同名 23 例，阴阳遁与局数相同 4 例。本站展示 3meta 结果，未将两种算法视为等价。</small><h3>年家 · '+y+' 年</h3>'+cells(luo.map(i=>{const p=a.palaces.find(p=>p.palaceNumber===i);return i+' '+p.palaceName+'<br>'+[p.star,p.door,p.god].filter(Boolean).join(' ')+'<br>'+(p.skyStem||'')+' / '+(p.earthStem||'')}))
+   const factors=[q.timeInfo.chineseYear,q.timeInfo.chineseMonth,q.timeInfo.chineseTime].map(s=>zhi.indexOf(s.at(-1))+1)
+   factors.splice(2,0,l.getDay())
+   const rem=factors.reduce((s,v)=>s+v,0)%9||9
+   const term=l.getPrevJieQi().getName()
+   const check='<details><summary>展开定局对照</summary><p>本盘取 '+q.timeInfo.chineseDay+' 日，属'+q.yuan+'，查'+q.timeInfo.solarTerm+'节气表为'+q.ju.number+'局。</p><p>另按本盘年月时支及历库农历日试算，子为一，亥为十二。'+factors.join(' + ')+'，除九取余，余零记九，得 '+rem+' 局。仅演示取数差异，不换用另一套宫盘。</p>'+(term===q.timeInfo.solarTerm?'':'<p>交节提示　此刻历库按时刻取 '+term+'，本盘取 '+q.timeInfo.solarTerm+'，请留意交节边界。</p>')+'</details>'
+   out='<h3>时家 · '+q.timeInfo.solarTerm+' '+q.yuan+' '+q.ju.type+q.ju.number+'局</h3><p>'+[q.timeInfo.chineseYear,q.timeInfo.chineseMonth,q.timeInfo.chineseDay,q.timeInfo.chineseTime].join('　')+' · 值符'+q.zhiFu.star+' · 值使'+q.zhiShi.gate+'</p>'+cells(luo.map(i=>{const p=q.palaces.find(v=>v.position===i);return i+' '+p.trigram+'<br>'+[p.star,p.gate,p.deity].join(' ')+'<br>'+p.heavenlyStem+' / '+p.earthlyStem}))+'<small>3meta 按日干支分上、中、下元，再查阴阳遁节气表。@yhjs/dunjia 默认时家局将年支序、月支序、农历日数、时支序相加除以九，整除取九。两套算法的取数依据不同。例如 2026 年 12 月 16 日午时，3meta 得阴遁四局，@yhjs/dunjia 默认盘为阴遁七局。以 2026 年每月 16 日 6 时和 18 时共 24 例对照，两库节气同名 23 例，阴阳遁与局数相同 4 例。本站展示 3meta 结果，未将两种算法视为等价。</small>'+check+'<h3>年家 · '+y+' 年</h3>'+cells(luo.map(i=>{const p=a.palaces.find(p=>p.palaceNumber===i);return i+' '+p.palaceName+'<br>'+[p.star,p.door,p.god].filter(Boolean).join(' ')+'<br>'+(p.skyStem||'')+' / '+(p.earthStem||'')}))
   }
   if(tab===3||tab===4){
    out='<button id="flipChart">'+(tab===3?(flip?'洛书':'河图'):(flip?'先天':'后天'))+' · 点击切换</button>'
@@ -56,6 +61,7 @@
    const total=parts.reduce((a,b)=>a+b)
    out='<p>'+l.toString()+'　'+l.getTimeZhi()+'时</p>年月日时各 '+parts.join(' + ')+' 钱<h2>'+Math.floor(total/10)+' 两 '+total%10+' 钱</h2><blockquote>'+(JSON.parse($('#songs').textContent)[total]||'此底本未见该档，暂不配诗。')+'</blockquote><small>据《大杂字不求人》影印本第 17–21 页简体整理，个别异字待校。旧俗中的贫富与亲缘说法并非事实。<a href="https://upload.wikimedia.org/wikipedia/commons/6/6e/NTUL-9900007270_%E5%A4%A7%E9%9B%9C%E5%AD%97%E4%B8%8D%E6%B1%82%E4%BA%BA.pdf#page=17">影印本 ↗</a></small><details><summary>本地歌诀五十档</summary>'+Object.entries(JSON.parse($('#songs').textContent)).map(([k,v])=>'<p>'+Math.floor(k/10)+'两'+k%10+'钱　'+v+'</p>').join('')+'</details>'
   }
+  if(tab===8)out+='<details><summary>版本与校勘说明</summary><p>以《大杂字不求人》竖排旧刊为底本，按从右至左的题签排列。转写采用简体，补入现代标点，个别异体字待复核。第十七页从二两二钱起，第二十一页止于七两一钱。本表没有二两一钱与七两二钱的题签，不挪用相邻档次。</p><p>四项重量按本站通行表换算，歌诀按旧刊查档。两份材料各有来源，不能当作旧刊算法的整本复刻。</p></details>'
   $('#board').innerHTML='<h2>'+names[tab]+'</h2><p>'+intro+'</p>'+out
   $('#board').querySelectorAll('select').forEach(el=>el.onchange=()=>{if(el.id==='stem')stem=+el.value;else lines[+el.id.slice(4)]=+el.value;render()})
   if($('#flipChart'))$('#flipChart').onclick=()=>{flip=!flip;render()}
