@@ -1,7 +1,7 @@
-const version='guanxiang-mxpv8m2a'
+const version='guanxiang-mxpwo4a8'
 const core=['/','/offline.html','/about/','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
-...['style','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
-...['app','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
+...['style','topics','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
+...['app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(core))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith('guanxiang-')&&name!==version)await caches.delete(name)

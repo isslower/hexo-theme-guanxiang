@@ -13,14 +13,16 @@
  }
  if($('#starDate')){
    const field=$('#starDate')
-   field.value=today
+   field.value=date
    field.oninput=()=>{
+     $('#myStar').hidden=!valid(field.value)
      document.querySelectorAll('.litStar').forEach(e=>e.classList.remove('litStar'))
      $('#starLine').textContent=''
      if(!valid(field.value)){$('#starResult').textContent='请输入 1901 至 2099 年的日期';return}
      const solar=Solar.fromYmd(...field.value.split('-').map(Number)),l=solar.getLunar(),x=l.getXiu(),s=solar.getXingZuo()
      $('#starResult').textContent=x+'宿　·　'+s+'座'
      $('#starLine').textContent=l.getGong()+'方'+l.getShou()+'　'+x+l.getZheng()+l.getAnimal()+'　/　'+l.getDayInGanZhi()+'日　星期'+solar.getWeekInChinese()
+     $('#myStar').href='#sky-'+x;$('#myStar').textContent='查看'+x+'宿星图　›'
      for(const name of [s,x])$('#x'+name).classList.add('litStar')
    }
    field.oninput()

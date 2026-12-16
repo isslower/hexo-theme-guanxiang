@@ -52,6 +52,7 @@ function render(){
     date=value
     history.replaceState(null,'',location.pathname+(date===today?'':'?date='+date))
     render()
+    window.dispatchEvent(new Event('gx-day'))
   }
   $('.daybar input').onchange=e=>change(e.target.value)
   $('.daybar label').onclick=e=>{if(e.target.tagName!=='INPUT' && $('.daybar input').showPicker){e.preventDefault();$('.daybar input').showPicker()}}

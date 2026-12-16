@@ -31,6 +31,7 @@
      deck.forEach(t=>$('.gallery').children[t.id].hidden=b.dataset.suit!=='全部' && (t.suit||'大阿卡纳')!==b.dataset.suit)
    })
    reset('1')
+   $('#draw').disabled=false
    $('#draw').onclick=()=>{
      const pool=deck.slice(0,Number($("#pool").value))
      answer.innerHTML=''
