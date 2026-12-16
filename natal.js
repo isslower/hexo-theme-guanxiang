@@ -1,0 +1,65 @@
+(()=>{
+ const A=window.Astro,form=$('#natForm'),place=$('#natPlace'),output=$('#natOutput'),status=$('#natStatus')
+ const cities=[['北京',39.904,116.407,8],['上海',31.23,121.47,8],['广州',23.13,113.26,8],['深圳',22.54,114.06,8],['杭州',30.27,120.16,8],['南京',32.06,118.8,8],['成都',30.57,104.07,8],['重庆',29.56,106.55,8],['武汉',30.59,114.31,8],['西安',34.26,108.94,8],['香港',22.32,114.17,8],['台北',25.03,121.56,8],['东京',35.68,139.69,9],['新加坡',1.35,103.82,8],['伦敦',51.51,-.13,0],['纽约',40.71,-74.01,-5],['悉尼',-33.87,151.21,10]]
+ const inputs=['#natLat','#natLon','#natZone'].map(s=>$(s))
+ cities.forEach(([name],i)=>place.add(new Option(name,i)));place.add(new Option('自定义',''))
+ place.onchange=()=>{if(place.value!=='')inputs.forEach((el,i)=>el.value=cities[+place.value][i+1])}
+ inputs.slice(0,2).forEach(el=>el.oninput=()=>place.value='')
+ place.onchange();$('#natDate').value=today
+ const signs='白羊 金牛 双子 巨蟹 狮子 处女 天秤 天蝎 射手 摩羯 水瓶 双鱼'.split(' ')
+ const traits='开拓 坚持 交流 照料 表达 梳理 协调 探究 探索 规划 创新 共情'.split(' ')
+ const bodies='Sun Moon Mercury Venus Mars Jupiter Saturn Uranus Neptune Pluto'.split(' ')
+ const names='日 月 水 金 火 木 土 天 海 冥 升 顶'.split(' '),full='太阳 月亮 水星 金星 火星 木星 土星 天王星 海王星 冥王星 上升 天顶'.split(' ')
+ const themes='自我表达 情绪需要 思考方式 审美与关系 行动力 扩展视野 责任与边界 独立与变化 想象力 深层转变 第一印象 公共角色'.split(' ')
+ const norm=a=>(a%360+360)%360,sign=a=>Math.floor(a/30),rad=Math.PI/180
+ const fmt=a=>signs[sign(a)]+'座 '+Math.floor(a%30)+'°'+String(Math.floor(a*60)%60).padStart(2,'0')+'′'
+ function angles(time,obs){
+  const rot=A.CombineRotation(A.Rotation_HOR_EQD(time,obs),A.Rotation_EQD_ECT(time))
+  // Horizon basis is north, west, zenith. Intersect each plane with z = 0.
+  const up=rot.rot[2],east=rot.rot[1].map(v=>-v)
+  function node(n,side){
+   const [x,y]=[-n[1],n[0]],dot=x*side[0]+y*side[1]
+   if(Math.abs(dot)<1e-10)throw Error('交点重合，请调整时间。')
+   return norm(Math.atan2(y,x)/rad+(dot<0?180:0))
+  }
+  return [node(up,east),node(east,up)]
+ }
+ const aspects=[[0,8,'合','聚焦'],[60,4,'六合','互助'],[90,6,'刑','磨合'],[120,6,'拱','顺畅'],[180,8,'冲','平衡']]
+ function wheel(deg,pairs){
+  const xy=(angle,r)=>[230-r*Math.cos((angle-deg[10])*rad),230+r*Math.sin((angle-deg[10])*rad)]
+  const line=(p,q,c,w=1)=>'<path d="M'+p+'L'+q+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+  const label=(p,v,c='#ede1be',size=13)=>'<text x="'+p[0]+'" y="'+p[1]+'" fill="'+c+'" font-size="'+size+'" text-anchor="middle" dy=".35em">'+v+'</text>'
+  let s='<svg class="natalWheel" viewBox="0 0 460 460" role="img" aria-label="回归黄道星盘，详细度数见下表">'
+  for(const r of [102,124,184,216,222])s+='<circle cx="230" cy="230" r="'+r+'" fill="none" stroke="#ad9763"/>'
+  for(let j=0;j<360;j+=5)s+=line(xy(j,j%30?179:102),xy(j,j%30?184:216),'#a89368',.7)
+  for(let i=0;i<12;i++)s+=label(xy(i*30+15,200),signs[i])+label(xy((i+sign(deg[10]))*30+15,113),i+1,'#adcfc4',11)
+  for(const [i,j,k] of pairs)s+=line(xy(deg[i],101),xy(deg[j],101),['#e7c782','#8dd3ce','#e98c77','#8dd3ce','#e98c77'][k],.8)
+  const used=[]
+  deg.forEach((v,i)=>{
+   let a=v
+   for(let j=1;used.some(b=>Math.abs(norm(a-b+180)-180)<9);j++)a=v+Math.ceil(j/2)*(j%2?9:-9)
+   used.push(a)
+   const c=i>=10?'#ffad8c':i<2?'#ffdd82':'#f4edd9'
+   s+=line(xy(v,101),xy(a,141),c)+label(xy(a,154),names[i],c,16)
+  })
+  return s+'</svg>'
+ }
+ function draw(){
+  try{
+   const [lat,lon,z]=inputs.map(e=>+e.value)
+   const time=new Date(Date.parse($('#natDate').value+'T'+$('#natTime').value+'Z')-z*3600000)
+   const deg=bodies.map(b=>norm(A.Ecliptic(A.GeoVector(b,time,true)).elon)).concat(angles(time,new A.Observer(lat,lon,0)))
+   const pairs=[]
+   for(let i=0;i<10;i++)for(let j=0;j<i;j++){
+    const d=Math.abs(norm(deg[i]-deg[j]+180)-180)
+    const k=aspects.findIndex(([angle,orb])=>Math.abs(d-angle)<=orb)
+    if(k>=0)pairs.push([i,j,k,Math.abs(d-aspects[k][0])])
+   }
+   pairs.sort((a,b)=>a[3]-b[3])
+   status.textContent='世界时 '+time.toISOString().slice(0,16).replace('T',' ')+' · 回归黄道 · 整宫制'
+   output.innerHTML='<div class="natGrid">'+wheel(deg,pairs)+'<div><h2>日月与上升</h2>'+[0,1,10].map(i=>'<p>'+full[i]+' · '+fmt(deg[i])+'<br><small>'+themes[i]+'　/　'+traits[sign(deg[i])]+'</small></p>').join('')+'<small>盘面左侧为上升方向。引线内端标注实际位置，红线为刑冲，青线为拱与六合，金线为合相。</small></div></div><h2>落座与宫位</h2><div class="natRows">'+deg.map((v,i)=>'<p data-lon="'+v+'"><b>'+full[i]+'</b>　'+fmt(v)+' · '+((sign(v)-sign(deg[10])+12)%12+1)+' 宫<br><small>'+themes[i]+' · '+traits[sign(v)]+'</small></p>').join('')+'</div><h2>行星相位</h2><div class="natRows">'+(pairs.map(([i,j,k,o])=>'<p>'+full[j]+' · '+full[i]+'　'+aspects[k][2]+' '+aspects[k][0]+'°<br><small>'+aspects[k][3]+' · 偏差 '+o.toFixed(2)+'°</small></p>').join('')||'无容许度内的主要相位')+'</div>'
+  }catch(e){output.replaceChildren();status.textContent=A?e.message:'星历未加载，请刷新页面重试。'}
+ }
+ form.oninput=()=>{output.replaceChildren();status.textContent='输入已更新，请重新绘制星盘。'}
+ form.onsubmit=e=>{e.preventDefault();draw()};draw()
+})()

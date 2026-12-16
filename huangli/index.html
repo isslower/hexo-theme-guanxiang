@@ -64,6 +64,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 
 
+
 <article class="ephemeris"><div class="row"><h2>日月行历</h2><select id="city" aria-label="观测城市"></select></div><div hidden id="coords">北纬 <input required type="number" id="lat" min="-90" max="90" step="any" value="30"> 东经 <input required type="number" id="lon" min="-180" max="180" step="any" value="120"><p>南纬、西经用负数，日期与时刻仍用北京时间。</p></div><b id="clockNow"></b><div id="ephem"></div>
 <div class="gxControls"><span id="lunaPreview"></span><input aria-label="月相角度" type="range" min="0" max="360" step=".01" id="lunaRange"><button id="lunaPlay">播放月相</button></div>
 <p><a href="/year/">全年节气与满月 ›</a>　<a href="/calendar/">嫁娶、入宅、开市与出行择日 ›</a></p>

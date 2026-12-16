@@ -6,6 +6,7 @@
  ['开业 · 开市择日','/calendar/?yi=开市','开店 kaiye'],
  ['八字排盘','/bazi/','算命 生辰 bazi'],['静心阁','/retreat/','睡不着 失眠 冥想'],
  ['观音灵签','/lots/','抽签 求签'],['月老灵签','/yuelao/','抽签 求签'],['关帝灵签','/guandi/','抽签 求签'],
+ ['西方本命星盘','/natal/','星座 上升 月亮星座 太阳 行星 宫位 natal xingpan'],['雷诺曼卡','/lenormand/','雷诺曼牌 雷诺曼 lenormand leinuoman'],['八字流月','/studio/#s6','起运 流年 大运'],['三方四正','/studio/#s1','对宫'],
  ...'六爻排盘 紫微斗数 时家奇门遁甲 河图洛书 八卦罗盘 六十甲子 八字进阶 五行生克 称骨歌'.split(' ').map((v,i)=>[v,'/studio/#s'+i,['liuyao','ziwei 算命','qimen 年家奇门 遁甲','hetu','luopan','jiazi','bazi','wuxing','chenggu 算命'][i]]),
  ...['人间百问','文化百科','观象博物馆','东方美学馆','神话宇宙'].map((v,i)=>[v,'/'+['questions','culture','museum','aesthetics','myths'][i]+'/',v])
  ]

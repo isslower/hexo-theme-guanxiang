@@ -18,8 +18,8 @@
   if(!valid($('#birth').value)||!$('#birthTime').value){$('#board').textContent='请选择 1901 至 2099 年内的日期和时刻';return}
   const [y,m,d]=$('#birth').value.split('-').map(Number),[h,min]=$('#birthTime').value.split(':').map(Number),sex=$('#sex').value
   const l=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),ec=l.getEightChar(),hour=Math.floor((h+1)/2)
-  let out=''
-  const intro=['京房八宫纳甲 · 自初爻向上录入，老阴老阳为动爻。六神按当日日干起。','紫微斗数 · 按农历生日和时辰安命，闰月按 iztro 默认分月法。空宫保留，不借对宫。','年家按公历年份，时家按所填北京时间，采用 3meta 默认定局法。南上北下，宫内依次列九星、八门、八神及天地盘干。','宋以来常见图式 · 河图一六水、二七火、三八木、四九金、五十土。洛书纵横斜各十五。','传统堪舆图式 · 南上北下，切换卦序时二十四山方位保持不变。','传统纪时 · 天干十位、地支十二位同步前进，六十步复归甲子。','子平四柱 · 节令分月，晚子日柱不换，起运采用历库第一种折算法。展开大运查看流年。','五行比类 · 点选五行，沿环相生，隔位相克。','旧俗称骨 · 通行四表，以农历年计，闰月按同名月，早晚子同重。不同传本歌诀有异。'][tab]
+  let out='',initial=0,showPal,flow
+  const intro=['京房八宫纳甲 · 自初爻向上录入，老阴老阳为动爻。六神按当日日干起。模拟起卦每爻取三枚钱，每枚按二或三计，自下而上合成六至九。','紫微斗数 · 按农历生日和时辰安命，闰月按 iztro 默认分月法。空宫保留，不借对宫。','年家按公历年份，时家按所填北京时间，采用 3meta 默认定局法。南上北下，宫内依次列九星、八门、八神及天地盘干。','宋以来常见图式 · 河图一六水、二七火、三八木、四九金、五十土。洛书纵横斜各十五。','传统堪舆图式 · 南上北下，切换卦序时二十四山方位保持不变。','传统纪时 · 天干十位、地支十二位同步前进，六十步复归甲子。','子平四柱 · 节令分月，晚子日柱不换，起运采用历库第一种折算法。展开大运查看流年。','五行比类 · 点选五行，沿环相生，隔位相克。','旧俗称骨 · 通行四表，以农历年计，闰月按同名月，早晚子同重。不同传本歌诀有异。'][tab]
   if(tab===0){
    const bits=lines.reduce((s,v,i)=>s|((v===1||v===3?1:0)<<i),0)
    const pos=[0,1,3,7,15,31,23,16].findIndex(mask=>((bits^mask)&7)===((bits^mask)>>3))
@@ -28,6 +28,8 @@
    const lookup=b=>catalog.find(x=>x[3]===b.toString(2).padStart(6,'0'))
    const result=lookup(bits),change=lookup(bits^lines.reduce((a,v,i)=>a|((v===0||v===3?1:0)<<i),0))
    out='<p>'+tri[palace]+'宫属'+base+'　<a href="'+result[1]+'">'+result[0]+'</a> → <a href="'+change[1]+'">'+change[0]+'</a></p>'
+   const moving=lines.flatMap((v,i)=>v===0||v===3?[('初二三四五上'[i])+'爻 · '+(v?'阳变阴':'阴变阳')]:[])
+   out+='<p>月建 '+ec.getMonthZhi()+' · 日辰 '+ec.getDay()+' · 旬空 '+ec.getDayXunKong()+'</p><p>'+(moving.join('　')||'静卦 · 六爻皆不变')+'</p><button id="castSix">模拟三钱起卦</button>'
    out+=arr(6,i=>{
     const t=(bits>>(i<3?0:3))&7
     const stem=(i<3?'乙庚戊丁丙己辛甲':'癸庚戊丁丙己辛壬')[t],z='未巳卯丑亥酉 子寅辰午申戌 寅辰午申戌子 巳卯丑亥酉未 辰午申戌子寅 卯丑亥酉未巳 丑亥酉未巳卯 子寅辰午申戌'.split(' ')[t][i],el=wx[zhi.indexOf(z)]
@@ -48,7 +50,14 @@
   }
   if(tab===1){
    const a=Charts.astro.bySolar($('#birth').value,hour,sex,true,'zh-CN')
+   const major=p=>p.majorStars.filter(x=>x.type==='major').map(x=>x.name+(x.mutagen?'化'+x.mutagen:'')).join('、')||'无主星'
    out=cells(a.palaces.map(p=>p.heavenlyStem+p.earthlyBranch+' · '+p.name+(p.isBodyPalace?' 身':'')+'<br>'+ (p.majorStars.filter(x=>x.type==='major').map(x=>x.name).join(' ')||'无主星')))
+   out+='<h3>三方四正 · 选宫对读</h3><p>从本宫出发，左右各数四宫取三合，隔六宫取对宫。星名后标生年四化。</p><div class="volumes">'+a.palaces.map((p,i)=>'<button data-pal="'+i+'">'+p.name+'</button>').join('')+'</div><div id="companions"></div>'
+   showPal=i=>{
+    document.querySelectorAll('[data-pal]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pal===i))
+    $('#companions').innerHTML=cells([0,4,8,6].map((n,j)=>{const p=a.palaces[(i+n)%12];return ['本宫','三合','三合','对宫'][j]+' · '+p.name+' '+p.earthlyBranch+'<br>'+major(p)+'<br><small>辅曜 '+(p.minorStars.map(x=>x.name).join('、')||'无')+'</small>'}),2)
+   }
+   initial=a.palaces.findIndex(p=>p.name==='命宫')
   }
   const luo=[4,9,2,3,5,7,8,1,6]
   if(tab===2){
@@ -69,6 +78,14 @@
   }
   if(tab===5)out=choose('stem',cycle,stem)+cells(arr(60,j=>{let i=(j+stem)%60;return gz(i)+' · '+LunarUtil.NAYIN[gz(i)]+'<br>'+els[Math.floor(i%10/2)]+wx[i%12]}))
   if(tab===6)out=cells(['Year','Month','Day','Time'].map(k=>ec['get'+k]()+' '+ec['get'+k+'ShiShenGan']()+'<br>藏 '+ec['get'+k+'HideGan']().map((v,i)=>v+ec['get'+k+'ShiShenZhi']()[i]).join(' ')),2)+ec.getYun(sex==='男'?1:0).getDaYun().slice(1).map(a=>'<details><summary>'+a.getStartYear()+' 年起 · '+a.getGanZhi()+'</summary>'+a.getLiuNian().map(x=>x.getYear()+x.getGanZhi()).join('　')+'</details>').join('')
+  if(tab===6){
+   const yun=ec.getYun(sex==='男'?1:0)
+   out+='<h3>流月推演</h3><p>'+yun.getStartSolar().toYmd()+' 起运 · '+(yun.isForward()?'顺排':'逆排')+' · 日主 '+ec.getDayGan()+'</p><p>按节令列出十二月，首月始于立春。起运前的年份不列入大运。</p>'
+   const years=yun.getDaYun().slice(1).flatMap(a=>a.getLiuNian().map(n=>[a,n]))
+   const idx=Math.max(0,years.findIndex(([,n])=>n.getYear()===+today.slice(0,4)))
+   out+=choose('flowYear',years.map(([a,n])=>n.getYear()+' '+n.getGanZhi()+' · '+a.getGanZhi()+'运'),idx)+'<div id="flowMonths"></div>'
+   flow=()=>{$('#flowMonths').innerHTML=cells(years[+$('#flowYear').value][1].getLiuYue().map((v,i)=>'立春 惊蛰 清明 立夏 芒种 小暑 立秋 白露 寒露 立冬 大雪 小寒'.split(' ')[i]+'起<br>'+v.getGanZhi()))}
+  }
   if(tab===7)out='<div class="compass five">'+[...els].map((v,i)=>'<button data-wu="'+i+'" style="--turn:'+72*i+'deg">'+v+'</button>').join('')+'<strong>'+els[phase]+'生'+els[(phase+1)%5]+'<br>'+els[phase]+'克'+els[(phase+2)%5]+'</strong></div>'
   if(tab===8){
    const parts=[[12,9,6,7,12,5,9,8,7,8,15,9,16,8,8,19,12,6,8,7,5,15,6,16,15,7,9,12,10,7,15,6,5,14,14,9,7,7,9,12,8,7,13,5,14,5,9,17,5,7,8,8,9,8,6,19,6,8,16,10][cycle.indexOf(l.getYearInGanZhi())],[6,7,18,9,5,16,9,15,18,8,9,5][Math.abs(l.getMonth())-1],[5,10,8,15,16,15,8,16,8,16,9,17,8,17,10,8,9,18,5,15,10,9,8,9,15,18,7,8,16,6][l.getDay()-1],[16,6,7,10,9,16,10,8,8,9,6,6][hour%12]]
@@ -78,6 +95,9 @@
   if(tab===8)out+='<details><summary>版本与校勘说明</summary><p>以《大杂字不求人》竖排旧刊为底本，按从右至左的题签排列。转写采用简体，补入现代标点，个别异体字待复核。第十七页从二两二钱起，第二十一页止于七两一钱。本表没有二两一钱与七两二钱的题签，不挪用相邻档次。</p><p>四项重量按本站通行表换算，歌诀按旧刊查档。两份材料各有来源，不能当作旧刊算法的整本复刻。</p></details>'
   $('#board').innerHTML='<h2>'+names[tab]+'</h2><p>'+intro+'</p>'+out
   $('#board').querySelectorAll('select').forEach(el=>el.onchange=()=>{if(el.id==='stem')stem=+el.value;else lines[+el.id.slice(4)]=+el.value;render()})
+  if(flow){$('#flowYear').onchange=flow;flow()}
+  if(showPal){document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>showPal(+b.dataset.pal));showPal(Math.max(0,initial))}
+  if($('#castSix'))$('#castSix').onclick=()=>{lines=Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>(v&1)+(v>>1&1)+(v>>2&1));render()}
   if($('#flipChart'))$('#flipChart').onclick=()=>{flip=!flip;render()}
   document.querySelectorAll('[data-wu]').forEach(el=>el.onclick=()=>{phase=+el.dataset.wu;render()})
  }

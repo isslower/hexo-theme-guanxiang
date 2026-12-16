@@ -1,0 +1,37 @@
+.celeste{max-width:960px;margin:0 auto;line-height:1.85}
+.celeste h1,.celeste h2{letter-spacing:.1em}
+.celeste details,.natRows p{border-top:1px solid var(--rule);padding:12px 0;margin:0}
+.celeste button,.celeste summary{cursor:pointer}
+.celeste button:not(.cta){color:var(--pine);padding:8px 12px;border:1px solid var(--rule);border-radius:5px}
+.celeste button[hidden]{display:none}
+.celeste button[aria-pressed=true],.celeste #lenPast button:hover{background:#914236;color:#fff}
+.celForm,.natRows,.natGrid,#lenLibrary,#lenTable{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0}
+.celForm :is(input,select){box-sizing:border-box;display:block;min-width:0;width:100%;height:46px;padding:5px 8px}
+.celForm .cta{width:100%}
+.natGrid{grid-template-columns:1.6fr 1fr;align-items:center;gap:5%}
+.natalWheel{width:100%;max-width:535px;background:radial-gradient(#254641,#102b2c);border-radius:50%;box-shadow:0 10px 32px #142e2820}
+#lenModes{display:flex;gap:8px;flex-wrap:wrap}
+#lenLibrary{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+#lenLibrary details,#lenTable button{padding:0;border:none}
+#lenLibrary summary{list-style:none}
+#lenLibrary summary::-webkit-details-marker{display:none}
+#lenTable{max-width:565px;margin:24px auto}
+#lenTable.spread1{max-width:180px;grid-template-columns:1fr}
+#lenTable.spread5{max-width:850px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#lenTable button:disabled{opacity:1;cursor:default}
+.lenFace,.lenBack{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:5/7;width:100%;box-sizing:border-box;border-radius:7px;background:linear-gradient(140deg,#fff9e7,#eee1c2);color:#205248;outline:1px solid #ac8656;outline-offset:-6px;box-shadow:0 3px 9px #341f1114}
+.lenFace svg{width:55%;margin:6% auto}
+.lenFace b{letter-spacing:.12em}
+.lenFace small{color:#953e30;line-height:1}
+.lenBack{background:repeating-radial-gradient(circle at center,#b79c6322 0 1px,transparent 1px 7px),#143933;color:#f4e3b7;font-size:1.4em}
+#lenPast button{display:block;margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){#lenTable .lenFace{animation:revealLen .35s ease-out}@keyframes revealLen{from{transform:perspective(500px) rotateY(80deg)}}}
+@media(max-width:760px){
+.celForm,.natRows{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+.natGrid{grid-template-columns:1fr;gap:15px}
+#lenLibrary,#lenTable.spread5{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lenLibrary,#lenTable{gap:8px;font-size:14px}
+#lenModes button{font-size:14px;padding:7px}
+.lenFace svg{width:48%}
+.lenFace b{font-size:14px}
+}
