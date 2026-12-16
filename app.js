@@ -22,11 +22,18 @@ function applyTheme(dark){
  $('#theme').textContent=dark?'☀':'☾'
  $('#theme').ariaLabel=dark?'切换宣纸模式':'切换玄夜模式'
 }
-try{applyTheme(localStorage.getItem('gx.theme')==='night')}catch{}
+function syncTheme(){
+ $('#autoMode').hidden=!gxMode()
+ applyTheme(gxMode()?gxMode()==='night':gxAutoNight())
+}
+syncTheme()
+setInterval(syncTheme,60000)
+window.addEventListener('storage',syncTheme)
+$('#autoMode').onclick=()=>{try{localStorage.removeItem('gx.theme')}catch{} syncTheme()}
 $('#theme').onclick=()=>{
  const dark=!document.documentElement.classList.contains('night')
  applyTheme(dark)
- try{localStorage.setItem('gx.theme',dark?'night':'paper')}catch{}
+ try{localStorage.setItem('gx.theme',dark?'night':'paper');$('#autoMode').hidden=false}catch{}
 }
 function render(){
   const [y,m,d]=date.split('-').map(Number)
@@ -36,8 +43,10 @@ function render(){
   const month=l.getMonthInChinese()+'月'+l.getDayInChinese()
   const yi=l.getDayYi(), ji=l.getDayJi()
   const link='/huangli/?date='+date
+  const termIndex=(LunarUtil.JIE_QI.indexOf(prev.getName())+21)%24
+  $('#daily').dataset.season=Math.floor(termIndex/6)
   $('#daily').innerHTML=`
-    <div class="daybar"><button aria-label="前一天" data-step="-1" ${date===min?'disabled':''}>‹</button>
+    <a class="seasonTag" href="/jieqi/${termIndex+1}/">${prev.getName()}<i>观象</i></a><div class="daybar"><button aria-label="前一天" data-step="-1" ${date===min?'disabled':''}>‹</button>
     <label>${y} 年 ${m} 月 <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
     <input type="date" aria-label="选择日期" min="${min}" max="${max}" value="${date}"></label>
     <button aria-label="后一天" data-step="1" ${date===max?'disabled':''}>›</button>
@@ -79,6 +88,6 @@ function list(node,items,empty){
     node.append(a)
   }
 }
-const dialog=$('dialog'),field=$('dialog input')
+const dialog=$('#siteSearch'),field=$('dialog input')
 field.oninput=()=>list($('#results'),catalog.filter(([title,,body])=>(title+body).includes(field.value.trim())),'未找到匹配内容')
 $('#search').onclick=()=>{field.value='';field.oninput();dialog.showModal();field.focus()}

@@ -1,0 +1,85 @@
+/* 观象 · 四时画卷 */
+:root{--sheet:#faf9f4;--song:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif}
+.night{--sheet:#121b25}
+body{background-image:radial-gradient(#906b3510 .6px,transparent .9px);background-size:5px 5px}
+article p,.reader p{line-break:strict;text-align:justify;hanging-punctuation:allow-end;letter-spacing:.035em;text-justify:inter-ideograph;overflow-wrap:anywhere}
+article h1,article h2,.folioIntro h1{letter-spacing:.09em;text-wrap:balance}
+article h2{font-weight:600}
+article ruby rt{font-size:.55em}
+#autoMode{font:14px var(--song);white-space:nowrap;color:var(--pine);border-bottom:1px solid var(--rule)}
+#autoMode[hidden]{display:none}
+#daily{position:relative;isolation:isolate;overflow:hidden;background:#f8f5eb;color:#202e29;--sx:0%;--sy:0%}
+#daily[data-season="1"],#daily[data-season="3"]{--sx:100%}
+#daily[data-season="2"],#daily[data-season="3"]{--sy:100%}
+#daily:before{content:"";position:absolute;z-index:-2;right:0;top:50%;transform:translateY(-50%);width:72%;aspect-ratio:1;background:url(/seasons.webp) var(--sx) var(--sy)/200% 200%;mask-image:linear-gradient(90deg,transparent,#000 46%)}
+#daily:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 45% 94% at 8% 78%,#f8f5eb 38%,transparent)}
+.night #daily{background:#142334;color:#fff5da}
+.night #daily:before{filter:brightness(.52) saturate(.65) hue-rotate(14deg)}
+.night #daily:after{background:linear-gradient(90deg,#142334 26%,#142334b0 45%,transparent 82%)}
+.seasonTag{position:absolute;right:5%;top:10%;writing-mode:vertical-rl;letter-spacing:.21em;background:#fff9ebdf;padding:16px 10px 11px;border:1px solid #a78143;outline:1px solid #a7814388;outline-offset:-5px;font:30px KaiTi,var(--song);color:#243c31}
+.seasonTag i{display:inline-block;margin-top:6px;font:13px var(--song);background:#a13725;color:white;padding:4px 2px;border-radius:3px;letter-spacing:.1em}
+.plateHeader{display:block;position:relative;overflow:hidden;margin:0 auto 22px;border-radius:8px;max-width:100%;background:var(--rule)}
+.plateHeader img{display:block;width:100%;height:clamp(165px,25vw,320px);object-fit:cover;object-position:50% 57%}
+.detailArt{max-width:780px}
+.detailArt img{height:auto;aspect-ratio:1000/540}
+.plateHeader span{position:absolute;bottom:12%;right:5%;font-size:15px;background:#132b26e6;color:#fff5df;padding:5px 14px;letter-spacing:.1em}
+.termPage .painting:before,.focusRead :is(.dock,.plateHeader){display:none}
+.termPage .painting{justify-items:start;padding:5%;border-bottom:4px solid var(--tone)}
+.termPage .painting>div{color:var(--tone)}
+.termPage .couplet{border-inline-start:3px solid var(--tone)}
+.termPage .phen{align-items:center}
+.phen a{flex:0 0 28%}
+.phen img,.inPlate,.plates img{width:100%;height:auto;display:block;aspect-ratio:1000/540;object-fit:cover;border-radius:5px}
+.folioIntro{padding:30px 0;text-align:center}
+.folioIntro h1{font:clamp(32px,5vw,52px) KaiTi,var(--song);margin:12px 0}
+.folioIntro:after,.lost:after{content:"";display:block;margin:20px auto 0;width:160px;height:26px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cpath fill='none' stroke='%23ad8952' d='M1 18h44c17 0 10-14 2-9s-1 13 9 13h76c23 0 17-21 4-13s2 11 23 8M64 16c-2-17 24-22 29-5 14-9 24 6 6 6H75q-10-8 4-8'/%3E%3C/svg%3E")}
+.volumes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:0 0 32px}
+.volumes [aria-current],.dock [aria-current]{color:var(--red);font-weight:bold}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px}
+.booksArt{grid-template-columns:1fr 1fr}
+.plates figure{margin:0;scroll-margin-top:96px}
+.plates figure:target{outline:1px solid var(--red);outline-offset:5px}
+.plates figcaption{display:flex;align-items:center;justify-content:space-between;padding-top:10px;font-size:18px}
+.plates figcaption a{font-size:14px;color:var(--pine)}
+.zoomPlate{cursor:zoom-in}
+#lightbox{width:min(96vw,1250px);padding:12px 16px 18px}
+#lightbox img{display:block;width:100%;max-height:70vh;object-fit:contain;margin:0 auto 14px}
+#lightbox form{float:none;text-align:right}
+#lightbox::backdrop{background:#081814cf}
+.lost{text-align:center;padding:90px 12px;background:linear-gradient(#f9f6e9de,#f9f6e988),url(/lake.webp) center/cover;color:#203a30}
+.lost h1{font:44px KaiTi,var(--song)}
+.lost small{color:#793e30}
+.dock{display:none}
+@media(max-width:760px){
+ .tools{gap:13px}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:78px}
+ .dock{position:fixed;bottom:0;left:0;right:0;display:flex;z-index:45;background:var(--sheet);border-top:1px solid var(--rule);padding:7px 0 calc(5px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #1327160b}
+ .dock a{flex:1;display:grid;justify-items:center;font-size:13px;gap:3px}
+ .dock svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+ #daily{padding-bottom:122px}
+ #daily:before{width:100%;top:auto;bottom:-16%;transform:none;mask-image:linear-gradient(transparent 8%,#000 65%)}
+ #daily:after{background:linear-gradient(#f8f5eb 39%,transparent 84%)}
+ .night #daily:after{background:linear-gradient(#142334 39%,transparent 90%)}
+ .seasonTag{top:auto;bottom:5%;font-size:20px;padding:10px 7px}
+ .plates{grid-template-columns:1fr 1fr;gap:20px 13px}
+ .plates figcaption{font-size:15px;flex-wrap:wrap}
+ .termPage .phen{gap:9px;display:grid;grid-template-columns:1fr 2fr}
+ .phen a{grid-row:span 2}
+ .termPage .phen p{font-size:15px}
+ .plateHeader img{height:auto;aspect-ratio:1000/540}
+ .plateHeader span{font-size:13px;bottom:6%}
+}
+@media(max-width:520px){.booksArt{grid-template-columns:1fr}.plates figcaption a{width:100%}}
+@media(prefers-reduced-motion:no-preference){
+ main.wrap{animation:paperOpen .22s ease-out}
+ @keyframes paperOpen{from{opacity:.68}to{opacity:1}}
+ .inkProgress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,transparent,var(--pine),var(--red));z-index:90;animation:inkStroke 2.3s ease-out both;pointer-events:none}
+ .inkReady .inkProgress{animation:none}
+ @keyframes inkStroke{0%{width:0}85%{width:88%;opacity:1}100%{width:99%;opacity:0}}
+ @keyframes inkBloom{from{opacity:.42;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+ .seasonTag,.plateHeader span,#lightbox[open] img{animation:inkBloom .48s ease-out}
+ .plates img{transition:filter .35s,transform .35s}
+ .plates a:hover img{filter:saturate(1.23);transform:translateY(-3px)}
+}
+
