@@ -11,8 +11,15 @@
    const special={love:['心动的缘由','相处的需要','需要说清的边界','下一次沟通'],career:['当前角色','已有优势','待补技能','可用资源','眼前阻力','本周行动']}
    let count='1'
    const gallery=$('.gallery')
-   $('#artMode').onclick=()=>{
-     const gold=gallery.classList.toggle('gold')
+   const faces=$('#faceMode')
+   $('#artMode').onclick=()=>{faces.value=faces.value==='gold'?'classic':'gold';faces.onchange()}
+   faces.onchange=()=>{
+     const gold=faces.value==='gold',orient=faces.value==='orient'
+     gallery.classList.toggle('gold',gold)
+     gallery.querySelectorAll('img').forEach((im,i)=>{
+       im.src=orient?'/medium/orient/'+(i+1)+'.webp':'/cards/'+i+'.webp'
+       im.classList.toggle('eastern',orient)
+     })
      $('#artMode').textContent=gold?'切换经典插画':'切换金线版'
      document.querySelectorAll('#spread a').forEach(a=>a.firstElementChild.replaceWith(gallery.querySelector('a[href="'+a.getAttribute('href')+'"] '+(gold?'svg':'img')).cloneNode(true)))
    }

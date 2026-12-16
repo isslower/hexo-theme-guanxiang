@@ -46,3 +46,13 @@ html:not(.still) :is(.reader,.five strong,details[open]>p){animation:unroll .46s
 .plates figcaption a{width:auto;padding:6px 2px}
 .plates figcaption span{flex:1 0 100%}
 @media(prefers-reduced-motion:no-preference){html:not(.still) #daily:before{animation:mountains 24s ease-in-out alternate infinite}@keyframes mountains{to{scale:1.045;transform-origin:90% 65%}}}
+.galleryNote{border-top:1px solid var(--rule);margin-top:8px;padding-block:9px;font-size:15px}
+.galleryNote summary{color:var(--pine);cursor:pointer}
+.galleryNote p{line-height:1.95}
+img.rws.eastern{aspect-ratio: .65;object-fit:cover;object-position:center;height:auto}
+#faceMode,#coords input{max-width:125px;font:inherit;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);padding:5px}
+#coords input{width:85px}
+.navMark,.cutSeal svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vertical-align:-3px;margin-right:4px}
+.inkTitle .cutSeal{display:inline-flex;align-items:center;gap:3px;padding:5px 3px;border-radius:3px;outline:1px solid #a53526;outline-offset:2px}
+.cutSeal svg{margin:0}
+@media(max-width:1180px){.navMark{display:none}}

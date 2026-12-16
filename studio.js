@@ -17,7 +17,7 @@
   const [y,m,d]=$('#birth').value.split('-').map(Number),[h,min]=$('#birthTime').value.split(':').map(Number),sex=$('#sex').value
   const l=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),ec=l.getEightChar(),hour=Math.floor((h+1)/2)
   let out=''
-  const intro=['京房八宫纳甲 · 自初爻向上录入，老阴老阳为动爻。六神按当日日干起。','紫微斗数 · 按农历生日和时辰安命，闰月按 iztro 默认分月法。空宫保留，不借对宫。','年家奇门 · 按输入公历年份起局，同年同盘。南上北下，宫内依次列九星、八门、八神及天地盘干。','宋以来常见图式 · 河图一六水、二七火、三八木、四九金、五十土。洛书纵横斜各十五。','传统堪舆图式 · 南上北下，切换卦序时二十四山方位保持不变。','传统纪时 · 天干十位、地支十二位同步前进，六十步复归甲子。','子平四柱 · 节令分月，晚子日柱不换，起运采用历库第一种折算法。展开大运查看流年。','五行比类 · 点选五行，沿环相生，隔位相克。','旧俗称骨 · 通行四表，以农历年计，闰月按同名月，早晚子同重。不同传本歌诀有异。'][tab]
+  const intro=['京房八宫纳甲 · 自初爻向上录入，老阴老阳为动爻。六神按当日日干起。','紫微斗数 · 按农历生日和时辰安命，闰月按 iztro 默认分月法。空宫保留，不借对宫。','年家按公历年份，时家按所填北京时间，采用 3meta 默认定局法。南上北下，宫内依次列九星、八门、八神及天地盘干。','宋以来常见图式 · 河图一六水、二七火、三八木、四九金、五十土。洛书纵横斜各十五。','传统堪舆图式 · 南上北下，切换卦序时二十四山方位保持不变。','传统纪时 · 天干十位、地支十二位同步前进，六十步复归甲子。','子平四柱 · 节令分月，晚子日柱不换，起运采用历库第一种折算法。展开大运查看流年。','五行比类 · 点选五行，沿环相生，隔位相克。','旧俗称骨 · 通行四表，以农历年计，闰月按同名月，早晚子同重。不同传本歌诀有异。'][tab]
   if(tab===0){
    const bits=lines.reduce((s,v,i)=>s|((v===1||v===3?1:0)<<i),0)
    const pos=[0,1,3,7,15,31,23,16].findIndex(mask=>((bits^mask)&7)===((bits^mask)>>3))
@@ -38,8 +38,10 @@
   }
   const luo=[4,9,2,3,5,7,8,1,6]
   if(tab===2){
+   const time=$('#birth').value+' '+$('#birthTime').value+':00'
+   const q=Charts.QimenChart.byDatetime(time)
    const a=Charts.nianJiaGenerate(y)
-   out=cells(luo.map(i=>{const p=a.palaces.find(p=>p.palaceNumber===i);return i+' '+p.palaceName+'<br>'+[p.star,p.door,p.god].filter(Boolean).join(' ')+'<br>'+(p.skyStem||'')+' / '+(p.earthStem||'')}))
+   out='<h3>时家 · '+q.timeInfo.solarTerm+' '+q.yuan+' '+q.ju.type+q.ju.number+'局</h3><p>'+[q.timeInfo.chineseYear,q.timeInfo.chineseMonth,q.timeInfo.chineseDay,q.timeInfo.chineseTime].join('　')+' · 值符'+q.zhiFu.star+' · 值使'+q.zhiShi.gate+'</p>'+cells(luo.map(i=>{const p=q.palaces.find(v=>v.position===i);return i+' '+p.trigram+'<br>'+[p.star,p.gate,p.deity].join(' ')+'<br>'+p.heavenlyStem+' / '+p.earthlyStem}))+'<small>不同起局法可能得出不同局数。例如 2026 年 12 月 16 日午时，3meta 得阴遁四局，@yhjs/dunjia 默认盘为阴遁七局。以 2026 年每月 16 日 6 时和 18 时共 24 例对照，两库节气同名 23 例，阴阳遁与局数相同 4 例。本站展示 3meta 结果，未将两种算法视为等价。</small><h3>年家 · '+y+' 年</h3>'+cells(luo.map(i=>{const p=a.palaces.find(p=>p.palaceNumber===i);return i+' '+p.palaceName+'<br>'+[p.star,p.door,p.god].filter(Boolean).join(' ')+'<br>'+(p.skyStem||'')+' / '+(p.earthStem||'')}))
   }
   if(tab===3||tab===4){
    out='<button id="flipChart">'+(tab===3?(flip?'洛书':'河图'):(flip?'先天':'后天'))+' · 点击切换</button>'
@@ -52,7 +54,7 @@
   if(tab===8){
    const parts=[[12,9,6,7,12,5,9,8,7,8,15,9,16,8,8,19,12,6,8,7,5,15,6,16,15,7,9,12,10,7,15,6,5,14,14,9,7,7,9,12,8,7,13,5,14,5,9,17,5,7,8,8,9,8,6,19,6,8,16,10][cycle.indexOf(l.getYearInGanZhi())],[6,7,18,9,5,16,9,15,18,8,9,5][Math.abs(l.getMonth())-1],[5,10,8,15,16,15,8,16,8,16,9,17,8,17,10,8,9,18,5,15,10,9,8,9,15,18,7,8,16,6][l.getDay()-1],[16,6,7,10,9,16,10,8,8,9,6,6][hour%12]]
    const total=parts.reduce((a,b)=>a+b)
-   out='<p>'+l.toString()+'　'+l.getTimeZhi()+'时</p>年月日时各 '+parts.join(' + ')+' 钱<h2>'+Math.floor(total/10)+' 两 '+total%10+' 钱</h2><a target="_blank" rel="noopener noreferrer" href="https://www.sucaige.cn/tools/bone-weight/">按重量查阅外站歌诀 ↗</a>'
+   out='<p>'+l.toString()+'　'+l.getTimeZhi()+'时</p>年月日时各 '+parts.join(' + ')+' 钱<h2>'+Math.floor(total/10)+' 两 '+total%10+' 钱</h2><blockquote>'+(JSON.parse($('#songs').textContent)[total]||'此底本未见该档，暂不配诗。')+'</blockquote><small>据《大杂字不求人》影印本第 17–21 页简体整理，个别异字待校。旧俗中的贫富与亲缘说法并非事实。<a href="https://upload.wikimedia.org/wikipedia/commons/6/6e/NTUL-9900007270_%E5%A4%A7%E9%9B%9C%E5%AD%97%E4%B8%8D%E6%B1%82%E4%BA%BA.pdf#page=17">影印本 ↗</a></small><details><summary>本地歌诀五十档</summary>'+Object.entries(JSON.parse($('#songs').textContent)).map(([k,v])=>'<p>'+Math.floor(k/10)+'两'+k%10+'钱　'+v+'</p>').join('')+'</details>'
   }
   $('#board').innerHTML='<h2>'+names[tab]+'</h2><p>'+intro+'</p>'+out
   $('#board').querySelectorAll('select').forEach(el=>el.onchange=()=>{if(el.id==='stem')stem=+el.value;else lines[+el.id.slice(4)]=+el.value;render()})
