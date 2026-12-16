@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff9ee" rx="20"/><title>观象</title><g fill="#215449">
+  <path d="M3 58A47.68 47.68 0 1 1 97 58L91 52A41 41 0 1 0 9 52Z"/>
+  <path d="M3 58C18 51 27 36 36 24C44 36 54 51 71 61C58 60 44 53 35 43L22 58L41 50L54 61H4Z"/>
+  <path d="M55 44L62 48L74 36Q82 49 97 58L96 61H80Q65 57 55 44Z"/>
+  <path d="M6 67H44V75H10Z M56 67H94L90 75H56Z M16 81H84Q50 114 16 81Z"/>
+  <circle cx="60" cy="27" r="10.5" fill="#bd422c"/>
+</g>
+</svg>
