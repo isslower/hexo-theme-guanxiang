@@ -1,0 +1,6 @@
+<div class="row heading" id="posts"><h2><%= page.title||'文章' %></h2>
+<% if(page.posts && page.posts.length){ %><input type="search" aria-label="筛选本页标题" placeholder="筛选本页标题"><% } %></div>
+<% if(page.posts && page.posts.length){ %>
+<% for(const item of page.posts.toArray()){ %><a class="post" href="<%= url_for(item.path) %>"><%= item.title %><small><%= date(item.date,'YYYY.MM.DD') %></small></a><% } %>
+<div class="pager"><%- paginator({prev_text:'上一页',next_text:'下一页'}) %></div>
+<% }else{ %><div class="empty">暂无公开文章</div><% } %>

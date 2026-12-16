@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= [page.title,config.title].filter(Boolean).join(' · ') %></title>
+<meta name="description" content="<%= page.description || config.description || config.title %>">
+<link rel="canonical" href="<%= full_url_for(page.path) %>">
+<link rel="icon" href="<%= url_for('/favicon.svg') %>">
+<link rel="apple-touch-icon" href="<%= url_for('/apple-touch-icon.png') %>">
+<%- css('style.css','theme.css') %>
+<%- js('theme.js') %>
+</head>
+<body>
+<header><div class="bar wrap">
+<a href="<%= url_for('/') %>" class="brand"><% if(theme.logo){ %><img src="<%= url_for('/logo.svg') %>" alt="观象"><img src="<%= url_for('/logo-night.svg') %>" alt="观象"><% }else{ %><%= config.title %><% } %></a>
+<nav><a href="<%= url_for('/') %>">首页</a><a href="<%= url_for('/') %>#posts">文章</a>
+<% for(const [label,path] of Object.entries(theme.menu||{})){ %><a href="<%= url_for(path) %>"><%= label %></a><% } %>
+<% if(theme.repository){ %><a href="<%= theme.repository %>">主题源码 ↗</a><% } %></nav>
+<button id="mode" aria-label="切换宣纸与玄夜">玄夜　☾</button>
+</div></header>
+<main class="wrap"><%- body %></main>
+<footer class="wrap">© <%= config.author||config.title %>　 · 　Hexo Theme Guanxiang</footer>
+</body></html>

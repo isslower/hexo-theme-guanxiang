@@ -1,0 +1,14 @@
+{
+  "name": "hexo-theme-guanxiang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "观象 · 东方山水阅读主题",
+  "scripts": {
+    "preview": "node preview.cjs"
+  },
+  "devDependencies": {
+    "hexo": "8.1.2",
+    "hexo-generator-index": "4.0.0",
+    "hexo-renderer-ejs": "2.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+# Optional navigation links. Use site-relative paths or https URLs.
+menu: {}
+logo: true
+show_calendar: true
+landscape: lake
+repository: https://github.com/isslower/hexo-theme-guanxiang

@@ -1,0 +1,10 @@
+<section class="hero <%= theme.landscape==='snow'?'winter':'' %>">
+<small><%= config.subtitle || 'GUANXIANG' %></small>
+<h1><%= config.title %></h1>
+<p><%= config.description %></p>
+<% if(theme.show_calendar){ %>
+<div class="daybar"><button data-day="-1" aria-label="前一天">‹</button><input type="date" aria-label="选择日期"><button data-day="1" aria-label="后一天">›</button><button id="today">今天</button></div>
+<div class="lunar" aria-live="polite"></div>
+<% } %>
+</section>
+<%- partial('list') %>
