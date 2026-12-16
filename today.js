@@ -36,6 +36,8 @@
    $('#paperDay').textContent=date.replaceAll('-',' · ')+'　'+l.getMonthInChinese()+'月'+l.getDayInChinese()
    tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ed===group))
    const grid=$('#dailyGrid')
+   const author=data.sages[n%data.sages.length]
+   $('#dayScroll').innerHTML='<a href="/gallery/zen/#plate-'+(1+n%30)+'"><img class="inPlate" src="/thumb/zen/'+(1+n%30)+'.webp" alt="今日山水" loading="lazy"></a><div><small>一日一读</small><p><a href="/sages/'+(1+n%data.sages.length)+'/">古人 · '+author[0]+'</a></p><a href="/library/dao/'+(1+n%81)+'/">道德经 · 第 '+(1+n%81)+' 章 ›</a></div>'
    grid.replaceChildren()
    cards.slice(group*4,group*4+4).forEach(([label,title,desc,link],i)=>{
      const el=document.createElement('a')

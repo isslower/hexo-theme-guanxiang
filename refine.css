@@ -1,0 +1,48 @@
+.gxCells,.week,.months,#dayScroll{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:8px;margin:18px 0}
+.gxCells>*{padding:12px 4px;text-align:center;border:1px solid var(--rule);border-radius:4px;overflow-wrap:anywhere}
+.gxCells b,.studio h2,.ephemeris b{color:var(--pine)}
+.week{--cols:7;gap:2px;text-align:center;font:14px/2.3 var(--song)}
+.week a:hover,.fullMoon{background:#dcbc78;color:#142a29;border-radius:18px}
+.realHour{outline:2px solid var(--red);outline-offset:-2px}
+#dayScroll{max-width:620px;align-items:center;gap:20px}
+#dayScroll p{margin:5px 0}
+.studio select,.studio input,#city,#yearPick{padding:8px;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);max-width:100%;font:inherit}
+.studio details,.ephemeris details{padding:13px;border-top:1px solid var(--rule)}
+#board{margin:1em 0}
+.compass{position:relative;width:min(340px,100%);aspect-ratio:1;border:double 5px #ad915f;border-radius:50%;margin:27px auto;display:grid;place-items:center;background:radial-gradient(circle,transparent 36%,#b4976425 37% 67%,transparent 68%)}
+.compass span,.compass button{position:absolute;top:0;left:40%;height:50%;width:20%;text-align:center;transform-origin:bottom;transform:rotate(var(--turn));padding-top:8px;font-size:15px}
+.compass button{height:17%;transform-origin:50% 294%;color:var(--pine);font-size:23px}
+.inkTitle{position:absolute;left:6%;top:12%;writing-mode:vertical-rl;font:clamp(18px,2vw,29px) KaiTi,var(--song);color:#243a31;background:#fff7e5e6;padding:12px 8px;max-height:80%;overflow:hidden}
+.inkTitle i{font:12px var(--song);color:white;background:#a53526;padding:4px 2px;margin-top:6px}
+.reader{border-inline-start:double 6px #bba981;padding-inline-start:1em}
+.drift{position:absolute;inset:0 0 0 48%;pointer-events:none;overflow:hidden;z-index:-1}
+.drift:before,.drift:after{content:"";position:absolute;inset:0}
+.drift:before{background:radial-gradient(ellipse 42% 8% at 40% 58%,#fff9ec77,transparent),radial-gradient(ellipse 45% 6% at 52% 64%,#fffffe59,transparent)}
+.night .drift:after{background:radial-gradient(#ffeec6 1px,transparent 1.4px) 0 0/81px 53px,radial-gradient(#fff9 1px,transparent 1.5px) 40px 18px/113px 89px;mask-image:linear-gradient(black,transparent 62%)}
+.drift svg{position:absolute;top:22%;left:35%}
+.drift i{position:absolute;background:#ecb7bb;border-radius:80% 0;width:9px;height:6px}
+[data-season="2"] .drift i{background:#bc602f}
+[data-season="3"] .drift i{border-radius:50%;background:white;width:4px;height:4px}
+[data-season="1"] .drift i{top:93%;background:#769b78;width:25px;height:11px;border-radius:55%;box-shadow:0 -7px 0 -2px #efb9bc}
+@media(max-width:720px){.months{--cols:1}.gxCells{font-size:14px}.drift{inset:65% 0 0}.inkTitle{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.still) .drift svg{animation:flight 32s linear infinite}
+html:not(.still) .drift:before{animation:floatMist 15s ease-in-out alternate infinite}
+html:not(.still) .drift:after{animation:starry 88s linear infinite}
+html:not(.still) .drift i{animation:floatLeaf 18s linear infinite}
+html:not(.still) [data-season="1"] .drift i{animation-name:floatMist}
+html:not(.still) :is(.reader,.five strong,details[open]>p){animation:unroll .46s ease-out}
+@keyframes unroll{from{clip-path:inset(0 0 84% 0)}to{clip-path:inset(0)}}
+@keyframes starry{to{background-position:324px 53px,492px 107px}}
+@keyframes flight{from{transform:translate(-330%,70%) scale(.5)}to{transform:translate(550%,-70%)}}
+@keyframes floatMist{from{transform:translate(-15%,5%)}to{transform:translate(24%,-8%)}}
+@keyframes floatLeaf{from{top:-3%;transform:rotate(0)}to{top:104%;transform:rotate(350deg) translateX(38px)}}
+}
+.still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
+.still .drift{display:none}
+.books>a{position:relative;overflow:hidden;padding-inline-start:34px!important;border-inline-start:5px double #897043;box-shadow:inset 0 -4px 0 #ac976435}
+.books>a:before{content:"";position:absolute;inset:0 auto 0 8px;width:9px;border-inline-end:1px solid #ad8952;background:repeating-linear-gradient(0deg,transparent 0 13px,#ad8952 13px 15px,transparent 15px 26px)}
+.plates figcaption{flex-wrap:wrap;gap:6px}
+.plates figcaption a{width:auto;padding:6px 2px}
+.plates figcaption span{flex:1 0 100%}
+@media(prefers-reduced-motion:no-preference){html:not(.still) #daily:before{animation:mountains 24s ease-in-out alternate infinite}@keyframes mountains{to{scale:1.045;transform-origin:90% 65%}}}

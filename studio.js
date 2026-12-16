@@ -1,0 +1,65 @@
+(()=>{
+ const names='六爻排盘 紫微斗数 奇门遁甲 河图洛书 八卦罗盘 六十甲子 八字进阶 五行生克 称骨歌'.split(' ')
+ const gz=i=>'甲乙丙丁戊己庚辛壬癸'[i%10]+'子丑寅卯辰巳午未申酉戌亥'[i%12]
+ const cycle=Array.from({length:60},(_,i)=>gz(i))
+ const els='木火土金水',rel=['兄弟','子孙','妻财','官鬼','父母'],zhi='子丑寅卯辰巳午未申酉戌亥',wx='水土木木土火火土金金土水'
+ const tri=['坤','震','坎','兑','艮','离','巽','乾']
+ const cells=(a,n=3)=>'<div class="gxCells" style="--cols:'+n+'">'+a.map(v=>'<div>'+v+'</div>').join('')+'</div>'
+ const choose=(id,arr,i)=>'<select aria-label="'+id+'" id="'+id+'">'+arr.map((a,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+a+'</option>').join('')+'</select>'
+ const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ let tab=0,lines=[1,1,1,1,1,1],flip=false,phase=0,num=0,stem=0
+ $('#birth').value=today
+ $('#studios').innerHTML=names.map((v,i)=>'<a href="#s'+i+'">'+v+'</a>').join('')
+ function render(){
+  tab=Number(location.hash.match(/^#s([0-8])$/)?.[1]||0)
+  document.querySelectorAll('#studios a').forEach((a,i)=>a.setAttribute('aria-current',i===tab?'page':'false'))
+  if(!valid($('#birth').value)||!$('#birthTime').value){$('#board').textContent='请选择 1901 至 2099 年内的日期和时刻';return}
+  const [y,m,d]=$('#birth').value.split('-').map(Number),[h,min]=$('#birthTime').value.split(':').map(Number),sex=$('#sex').value
+  const l=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),ec=l.getEightChar(),hour=Math.floor((h+1)/2)
+  let out=''
+  const intro=['京房八宫纳甲 · 自初爻向上录入，老阴老阳为动爻。六神按当日日干起。','紫微斗数 · 按农历生日和时辰安命，闰月按 iztro 默认分月法。空宫保留，不借对宫。','年家奇门 · 按输入公历年份起局，同年同盘。南上北下，宫内依次列九星、八门、八神及天地盘干。','宋以来常见图式 · 河图一六水、二七火、三八木、四九金、五十土。洛书纵横斜各十五。','传统堪舆图式 · 南上北下，切换卦序时二十四山方位保持不变。','传统纪时 · 天干十位、地支十二位同步前进，六十步复归甲子。','子平四柱 · 节令分月，晚子日柱不换，起运采用历库第一种折算法。展开大运查看流年。','五行比类 · 点选五行，沿环相生，隔位相克。','旧俗称骨 · 通行四表，以农历年计，闰月按同名月，早晚子同重。不同传本歌诀有异。'][tab]
+  if(tab===0){
+   const bits=lines.reduce((s,v,i)=>s|((v===1||v===3?1:0)<<i),0)
+   const pos=[0,1,3,7,15,31,23,16].findIndex(mask=>((bits^mask)&7)===((bits^mask)>>3))
+   const palace=(bits^[0,1,3,7,15,31,23,16][pos])&7,shi=[5,0,1,2,3,4,3,2][pos]
+   const base='土木水金土火木金'[palace],god=[0,0,1,1,2,3,4,4,5,5][l.getDayGanIndex()]
+   const lookup=b=>catalog.find(x=>x[3]===b.toString(2).padStart(6,'0'))
+   const result=lookup(bits),change=lookup(bits^lines.reduce((a,v,i)=>a|((v===0||v===3?1:0)<<i),0))
+   out='<p>'+tri[palace]+'宫属'+base+'　<a href="'+result[1]+'">'+result[0]+'</a> → <a href="'+change[1]+'">'+change[0]+'</a></p>'
+   out+=arr(6,i=>{
+    const t=(bits>>(i<3?0:3))&7
+    const stem=(i<3?'乙庚戊丁丙己辛甲':'癸庚戊丁丙己辛壬')[t],z='未巳卯丑亥酉 子寅辰午申戌 寅辰午申戌子 巳卯丑亥酉未 辰午申戌子寅 卯丑亥酉未巳 丑亥酉未巳卯 子寅辰午申戌'.split(' ')[t][i],el=wx[zhi.indexOf(z)]
+    return '<p>'+choose('line'+i,['六 老阴','七 少阳','八 少阴','九 老阳'],lines[i])+' '+(bits>>i&1?'━━━':'━　━')+' '+stem+z+el+' '+rel[(els.indexOf(el)-els.indexOf(base)+5)%5]+' '+['青龙','朱雀','勾陈','螣蛇','白虎','玄武'][(god+i)%6]+' '+(i===shi?'世':i===(shi+3)%6?'应':'')+'</p>'
+   }).reverse().join('')
+  }
+  if(tab===1){
+   const a=Charts.astro.bySolar($('#birth').value,hour,sex,true,'zh-CN')
+   out=cells(a.palaces.map(p=>p.heavenlyStem+p.earthlyBranch+' · '+p.name+(p.isBodyPalace?' 身':'')+'<br>'+ (p.majorStars.filter(x=>x.type==='major').map(x=>x.name).join(' ')||'无主星')))
+  }
+  const luo=[4,9,2,3,5,7,8,1,6]
+  if(tab===2){
+   const a=Charts.nianJiaGenerate(y)
+   out=cells(luo.map(i=>{const p=a.palaces.find(p=>p.palaceNumber===i);return i+' '+p.palaceName+'<br>'+[p.star,p.door,p.god].filter(Boolean).join(' ')+'<br>'+(p.skyStem||'')+' / '+(p.earthStem||'')}))
+  }
+  if(tab===3||tab===4){
+   out='<button id="flipChart">'+(tab===3?(flip?'洛书':'河图'):(flip?'先天':'后天'))+' · 点击切换</button>'
+   if(tab===3)out+=cells((flip?luo:[0,2,0,3,5,4,0,1,0]).map(v=>v?'<b>'+(flip?v:v+' · '+(v+5))+'</b><br>'+(flip?'水土木木土金金土火':'水火木金土')[v-1]:''))
+   else out+='<div class="compass">'+['丙午丁','未坤申','庚酉辛','戌乾亥','壬子癸','丑艮寅','甲卯乙','辰巽巳'].map((v,i)=>'<span style="--turn:'+i*45+'deg">'+v+'<br>'+(flip?'乾巽坎艮坤震离兑':'离坤兑乾坎艮震巽')[i]+'</span>').join('')+'</div>'
+  }
+  if(tab===5)out=choose('stem',cycle,stem)+cells(arr(60,j=>{let i=(j+stem)%60;return gz(i)+' · '+LunarUtil.NAYIN[gz(i)]+'<br>'+els[Math.floor(i%10/2)]+wx[i%12]}))
+  if(tab===6)out=cells(['Year','Month','Day','Time'].map(k=>ec['get'+k]()+' '+ec['get'+k+'ShiShenGan']()+'<br>藏 '+ec['get'+k+'HideGan']().map((v,i)=>v+ec['get'+k+'ShiShenZhi']()[i]).join(' ')),2)+ec.getYun(sex==='男'?1:0).getDaYun().slice(1).map(a=>'<details><summary>'+a.getStartYear()+' 年起 · '+a.getGanZhi()+'</summary>'+a.getLiuNian().map(x=>x.getYear()+x.getGanZhi()).join('　')+'</details>').join('')
+  if(tab===7)out='<div class="compass five">'+[...els].map((v,i)=>'<button data-wu="'+i+'" style="--turn:'+72*i+'deg">'+v+'</button>').join('')+'<strong>'+els[phase]+'生'+els[(phase+1)%5]+'<br>'+els[phase]+'克'+els[(phase+2)%5]+'</strong></div>'
+  if(tab===8){
+   const parts=[[12,9,6,7,12,5,9,8,7,8,15,9,16,8,8,19,12,6,8,7,5,15,6,16,15,7,9,12,10,7,15,6,5,14,14,9,7,7,9,12,8,7,13,5,14,5,9,17,5,7,8,8,9,8,6,19,6,8,16,10][cycle.indexOf(l.getYearInGanZhi())],[6,7,18,9,5,16,9,15,18,8,9,5][Math.abs(l.getMonth())-1],[5,10,8,15,16,15,8,16,8,16,9,17,8,17,10,8,9,18,5,15,10,9,8,9,15,18,7,8,16,6][l.getDay()-1],[16,6,7,10,9,16,10,8,8,9,6,6][hour%12]]
+   const total=parts.reduce((a,b)=>a+b)
+   out='<p>'+l.toString()+'　'+l.getTimeZhi()+'时</p>年月日时各 '+parts.join(' + ')+' 钱<h2>'+Math.floor(total/10)+' 两 '+total%10+' 钱</h2><a target="_blank" rel="noopener noreferrer" href="https://www.sucaige.cn/tools/bone-weight/">按重量查阅外站歌诀 ↗</a>'
+  }
+  $('#board').innerHTML='<h2>'+names[tab]+'</h2><p>'+intro+'</p>'+out
+  $('#board').querySelectorAll('select').forEach(el=>el.onchange=()=>{if(el.id==='stem')stem=+el.value;else lines[+el.id.slice(4)]=+el.value;render()})
+  if($('#flipChart'))$('#flipChart').onclick=()=>{flip=!flip;render()}
+  document.querySelectorAll('[data-wu]').forEach(el=>el.onclick=()=>{phase=+el.dataset.wu;render()})
+ }
+ window.addEventListener('hashchange',render)
+ for(const s of ['#birth','#birthTime','#sex'])$(s).onchange=render
+ render()
+})()

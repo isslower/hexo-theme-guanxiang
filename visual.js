@@ -6,7 +6,7 @@
   function open(i){
    index=(i+links.length)%links.length
    const image=links[index].querySelector('img')
-   Object.assign(box.querySelector('img'),{alt:image.alt,src:image.src})
+   Object.assign(box.querySelector('img'),{alt:image.alt,src:links[index].href})
    box.querySelector('b').textContent=image.alt+'　'+(index+1)+' / '+links.length
    if(!box.open)box.showModal()
   }
