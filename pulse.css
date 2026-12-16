@@ -105,3 +105,30 @@ body[data-route="huangli/index.html"] #dates,body[data-route="huangli/index.html
  #results .post small{max-width:none}
 }
 
+.hallFind,.savedRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.hallFind input{flex:1;min-width:0;max-width:100%;padding:9px}
+.hallFind button,.savedRow button,.jumpBook summary,.connections summary,#readTools a{color:var(--pine);cursor:pointer}
+.savedRow{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.savedRow div{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.savedRow p{margin:6px 0}
+.savedRow a,.connections small,#saveArticle[aria-pressed=true],.jumpBook [aria-current=page]{color:var(--red)}
+.jumpBook,.connections,#myShelf{margin:24px auto;padding:18px 0;border-block:1px solid var(--rule)}
+#myNotes,#continueBooks,.connections .volumes{max-height:48vh;overflow:auto}
+#myShelf{scroll-margin-top:95px}
+.reader.narrowBook:not(.vertical){max-width:33em;margin-inline:auto}
+.reader .paraIndex{font:14px Georgia,serif;padding:4px;margin-inline-end:7px;min-width:30px;min-height:30px;border:1px solid var(--rule);border-radius:4px;color:var(--pine);vertical-align:middle}
+.reader .annotated .paraIndex,.reader .paraIndex:hover{color:white;background:#974634}
+#noteDialog{background:#fffaf0;color:#293b35;width:min(85vw,490px);box-sizing:border-box;border:1px solid var(--rule);border-radius:8px;padding:24px;max-height:82vh}
+#noteDialog textarea{width:100%;box-sizing:border-box;padding:12px;font:inherit}
+#noteDialog::backdrop{background:#071b1c99}
+.night #noteDialog{background:#172531;color:#efe6d4}
+#noteDialog .cta{color:#fff}
+#noteDialog button[hidden]{display:none}
+#readTools{flex-wrap:wrap}
+.focusRead .reader p:target{scroll-margin-top:160px}
+.paraIndex::before{content:attr(data-index)}
+::highlight(noted){background-color:#cca13355;text-decoration:underline}
+#excerpt.hasSelection{position:fixed;bottom:105px;right:20px;padding:9px 16px;background:#974634;color:white;z-index:12;border-radius:4px}
+#myShelf input[type=file],#myShelf label{max-width:100%}
+#noteDialog p{max-height:22vh;overflow:auto}
+.connections .volumes>div{padding:8px 0}

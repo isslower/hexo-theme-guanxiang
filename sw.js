@@ -1,4 +1,4 @@
-const version='guanxiang-mxq9xajh'
+const version='guanxiang-mxqaecfn'
 const core=['/','/offline.html','/about/','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
 ...['pulse','refine','visual','style','topics','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
 ...['catalog','pulse','astro','orbit','refine','visual','app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]

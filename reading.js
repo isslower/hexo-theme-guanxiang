@@ -78,7 +78,7 @@
  }
  dialog.addEventListener('close',()=>{scope.value=''})
  const article=$('main article')
- if(!article||!/^\/(library\/\w+\/\d+|yijing\/\d+|tarot\/\d+|shuyuan\/.+|poem\/\d+|guandi\/\d+|yuelao\/\d+|lots\/\d+|about|bagua|(?:mind|things|mountains|festivals|sages|spirits|academy)\/\d+)\/$/.test(location.pathname))return
+ if(!article||!/^\/((?:questions|museum|culture|myths|aesthetics)\/\d+|library\/\w+\/\d+|yijing\/\d+|tarot\/\d+|shuyuan\/.+|poem\/\d+|guandi\/\d+|yuelao\/\d+|lots\/\d+|about|bagua|(?:mind|things|mountains|festivals|sages|spirits|academy)\/\d+)\/$/.test(location.pathname))return
  const bar=document.createElement('div')
  bar.id='readTools'
  bar.innerHTML='<button id="focusRead">沉浸阅读</button><select aria-label="字号" id="fontSize"><option value="16">小字</option><option value="19">标准</option><option value="22">大字</option><option value="26">特大</option></select><select id="leading" aria-label="行距"><option value="1.6">紧凑</option><option value="2">常规</option><option value="2.5">宽松</option></select><button id="writing">竖排</button><button id="scriptMode">繁体</button><small role="status"></small>'

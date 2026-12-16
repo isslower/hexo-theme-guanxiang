@@ -5,9 +5,23 @@
  const progress=document.createElement('div');progress.id='readLine';document.body.append(progress)
  const scroll=()=>{btn.hidden=scrollY<innerHeight;progress.style.width=Math.min(100,scrollY/Math.max(1,root.scrollHeight-innerHeight)*100)+'%'}
  window.addEventListener('scroll',scroll,{passive:true});scroll()
- if($('#facets'))for(const el of all('#facets button'))el.onclick=()=>{
-  all('#facets button').forEach(b=>b.setAttribute('aria-pressed',String(el===b)))
-  all('[data-topic]').forEach(a=>a.hidden=el.textContent!=='全部'&&a.dataset.topic!==el.textContent)
+ if($('#facets')){
+  const items=all('.hallList [data-topic]'),buttons=all('#facets button')
+  let active=0,shown=[]
+  function filter(){
+   const term=$('#hallQuery').value.trim().toLowerCase()
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+   shown=items.filter(a=>{
+    a.hidden=!!((active&&a.dataset.topic!==buttons[active].textContent)||!(a.textContent+a.dataset.keywords).toLowerCase().includes(term))
+    return !a.hidden
+   })
+   $('#hallCount').textContent=shown.length?'共 '+shown.length+' 篇':'未找到，试试其他词或选择全部'
+   $('#hallPick').disabled=!shown.length
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{active=i;filter()})
+  $('#hallQuery').oninput=filter
+  $('#hallPick').onclick=()=>shown[Math.floor(Math.random()*shown.length)]?.click()
+  filter()
  }
  if($('#atlas')&&$('#oracle')){
   const links=$('main>.paths');if(links)$('#oracle').after(links)
