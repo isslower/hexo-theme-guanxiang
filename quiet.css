@@ -1,0 +1,15 @@
+#moodDiary,#bedtime{max-width:44rem;margin:3rem auto;padding:clamp(12px,3vw,32px);border-block:1px solid var(--rule)}
+#mGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:1em 0}
+#mGrid button{border:1px solid var(--rule);border-radius:7px;line-height:1.45;padding:6px 0;font-size:16px;color:var(--pine);background:var(--sheet);min-width:0}
+#mGrid button:disabled{opacity:.42}
+#mGrid button[aria-pressed=true]{background:#24594e;color:#fff}
+#mGrid small{display:block;color:inherit;font-size:12px}
+#mForm textarea{display:block;width:100%;background:transparent;color:inherit;padding:.6em;margin:1em 0;font:inherit;border:1px solid var(--rule)}
+#wishes p{overflow-wrap:anywhere}
+#verse{line-height:2.1;margin:1.6em auto}
+#verse p{font-size:clamp(18px,3vw,26px)}
+#landClock[open]{margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;display:grid;place-items:center;text-align:center;background:#143538 center/cover;color:#fff;border:0}
+#landClock time{font:clamp(42px,12vw,160px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+#landClock button{position:absolute;right:5%;top:6%;color:#fff;border:1px solid #ffffff80;background:#10242a60;padding:.6em 1em}
+#landClock :is(small,p){color:#fff}
+#breathGuide:empty{display:none}

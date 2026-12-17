@@ -7,7 +7,22 @@
      if(ctx)buses[i].gain.setTargetAtTime((s.value/100)**1.5*.5,ctx.currentTime,.06)
    })
  }
- sliders.forEach(s=>s.oninput=mix)
+ function adjust(values){
+  sliders.forEach((el,i)=>el.value=values[i]);mix()
+  try{localStorage.setItem('gx.mix',JSON.stringify(sliders.map(el=>+el.value)))}catch{}
+ }
+ sliders.forEach(s=>s.oninput=()=>adjust(sliders.map(x=>x.value)))
+ const scenes=[[34,0,0,30,0,0],[0,40,0,0,23,0],[0,0,12,0,0,35],[0,0,0,0,0,0]]
+ document.querySelectorAll('#mixes button').forEach((el,i)=>el.onclick=()=>adjust(scenes[i]))
+ try{const old=JSON.parse(localStorage.getItem('gx.mix'));if(Array.isArray(old)&&old.length===6)adjust(old)}catch{}
+ let phase='',rounds=0
+ function prepare(mode){
+   phase=mode;minutes.value=mode==='专注'?25:5;stop(true)
+   start.textContent='开始'+mode
+   $('#round').textContent='本页已完成 '+rounds+' 轮专注'
+ }
+ $('#focus25').onclick=()=>prepare('专注')
+ $('#break5').onclick=()=>prepare('小憩')
  function note(track,hz,duration,volume,delay=0){
    const osc=ctx.createOscillator(),env=ctx.createGain(),t=ctx.currentTime+delay
    osc.frequency.value=hz
@@ -47,7 +62,7 @@
  }
  function stop(reset,done=false){
    $('#still').classList.remove('burn')
-   if(done)recordSit()
+   if(done&&phase!=='小憩')recordSit()
    clearInterval(timer)
    if(playing)remaining=Math.max(0,end-Date.now())
    playing=false
@@ -57,7 +72,7 @@
      remaining=done?0:+minutes.value*60000
    }else ctx?.suspend()
    start.textContent=reset||done?'开始静坐':'继续'
-   $('#soundStatus').textContent=done?'静坐结束，慢慢睁开眼睛。':reset?'可混合四种声音，也可以全静音。':'已暂停'
+   $('#soundStatus').textContent=done?'静坐结束，慢慢睁开眼睛。':reset?'可混合六种声音，也可以全静音。':'已暂停'
    display()
  }
  start.onclick=async()=>{
@@ -67,7 +82,7 @@
    try{
      if(!ctx)setup()
      await ctx.resume()
-     $('#soundStatus').textContent='静坐中　·　自然呼吸'
+     $('#soundStatus').textContent='' + (phase||'静坐')+'中　·　自然呼吸'
    }catch{$('#soundStatus').textContent='当前设备无法播放声音，计时仍可使用。'}
    start.disabled=false
    minutes.disabled=true;playing=true;start.textContent='暂停'
@@ -75,13 +90,21 @@
    let next=0
    function tick(){
      remaining=Math.max(0,end-Date.now())
-     if(!remaining){stop(false,true);return}
+     if(!remaining){
+       stop(false,true)
+       if(phase){
+         if(phase==='专注')rounds++
+         prepare(phase==='专注'?'小憩':'专注')
+         $('#soundStatus').textContent='本段已结束，准备好后开始'+phase+'。'
+       }
+       return
+     }
      if(ctx&&Date.now()>=next){phrase();next=Date.now()+2800}
      display()
    }
    timer=setInterval(tick,250);tick()
  }
- $('#resetTime').onclick=minutes.onchange=()=>stop(true)
+ $('#resetTime').onclick=minutes.onchange=()=>{phase='';stop(true)}
  window.addEventListener('pagehide',()=>stop(true))
  mix();stop(true)
  const month=$('#stillMonth');month.value=today.slice(0,7)
@@ -118,13 +141,21 @@
  $('#scent').onclick=()=>{if(!playing)start.click();$('#still').classList.add('burn');$('#stillInfo').textContent='香已点燃 · 时间见上方计时器'}
  $('#breathe').onclick=e=>{const on=$('#lotus').classList.toggle('open');e.target.textContent=on?'停止开合':'莲花呼吸'}
  const pad=$('#inkPad'),pen=pad.getContext('2d'),letters='观自在菩萨行深般若波罗蜜多时照见五蕴皆空度一切苦厄'
- let pos=0
- function clear(){
+ let pos=0,undo=[]
+ function progress(){
+   $('#inkNo').textContent=(pos+1)+' / '+letters.length
+   try{localStorage.setItem('gx.inkPos',pos)}catch{}
+ }
+ try{pos=Math.max(0,Math.min(letters.length-1,parseInt(localStorage.getItem('gx.inkPos'))||0))}catch{}
+ $('#prevInk').onclick=()=>{pos=(pos+letters.length-1)%letters.length;clear()}
+ $('#undoInk').onclick=()=>{if(undo.length)pen.putImageData(undo.pop(),0,0)}
+ $('#saveInk').onclick=()=>{const a=document.createElement('a');a.download='观象-'+letters[pos]+'.png';a.href=pad.toDataURL();a.click()}
+ function clear(){undo=[];progress()
   pen.fillStyle='#fcf3da';pen.fillRect(0,0,520,520);pen.textAlign='center';pen.textBaseline='middle';pen.font='410px KaiTi,serif';pen.fillStyle='#dcb7a5';pen.fillText(letters[pos],260,275)
   pen.strokeStyle='#25483c';pen.lineWidth=13;pen.lineCap='round'
  }
  clear();$('#cleanInk').onclick=clear;$('#nextInk').onclick=()=>{pos=(pos+1)%letters.length;clear()}
- pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pen.beginPath();pen.moveTo(e.offsetX*520/pad.clientWidth,e.offsetY*520/pad.clientHeight)}
- pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId)){pen.lineTo(e.offsetX*520/pad.clientWidth,e.offsetY*520/pad.clientHeight);pen.stroke()}}
+ pad.onpointerdown=e=>{if(!e.isPrimary)return;undo.push(pen.getImageData(0,0,520,520));if(undo.length>12)undo.shift();pad.setPointerCapture(e.pointerId);pen.beginPath();pen.moveTo(e.offsetX*520/pad.clientWidth,e.offsetY*520/pad.clientHeight)}
+ pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId)){pen.lineWidth=5+18*(e.pressure||.5);pen.lineTo(e.offsetX*520/pad.clientWidth,e.offsetY*520/pad.clientHeight);pen.stroke();pen.beginPath();pen.moveTo(e.offsetX*520/pad.clientWidth,e.offsetY*520/pad.clientHeight)}}
 
 })()

@@ -10,9 +10,9 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>西方本命星盘 · 观象</title>
-<meta name="description" content="西方本命星盘 · 观象 / 西方星象 本命星盘 填写出生地的当地钟表时间。城市预设采用标准时，遇夏令时或历史时区变动，请自行调整当时的 UTC 偏移。资料仅在本页计算。 当地日期 当地时间 出生城市 纬度 · 南负北正 经度 ·"><link rel="canonical" href="https://gx.dosbat.com/natal/">
+<meta name="description" content="西方本命星盘 · 观象 / 西方星象 本命星盘 双人相位 星座对照 生命灵数 填写出生地的当地钟表时间。城市预设采用标准时，遇夏令时或历史时区变动，请自行调整当时的 UTC 偏移。资料仅在本页计算。 当地日期 当地时间 出生城市"><link rel="canonical" href="https://gx.dosbat.com/natal/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="西方本命星盘 · 观象"><meta property="og:description" content="西方本命星盘 · 观象 / 西方星象 本命星盘 填写出生地的当地钟表时间。城市预设采用标准时，遇夏令时或历史时区变动，请自行调整当时的 UTC 偏移。资料仅在本页计算。 当地日期 当地时间 出生城市 纬度 · 南负北正 经度 ·"><meta property="og:image" content="https://gx.dosbat.com/covers/3442fc67ef849cca0246.webp"><meta property="og:url" content="https://gx.dosbat.com/natal/">
+<meta property="og:title" content="西方本命星盘 · 观象"><meta property="og:description" content="西方本命星盘 · 观象 / 西方星象 本命星盘 双人相位 星座对照 生命灵数 填写出生地的当地钟表时间。城市预设采用标准时，遇夏令时或历史时区变动，请自行调整当时的 UTC 偏移。资料仅在本页计算。 当地日期 当地时间 出生城市"><meta property="og:image" content="https://gx.dosbat.com/covers/3442fc67ef849cca0246.webp"><meta property="og:url" content="https://gx.dosbat.com/natal/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -50,7 +50,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 <link rel="stylesheet" href="/celeste.css">
 <article class="celeste">
-<small>观象　 /　 西方星象</small><h1>本命星盘</h1>
+<small>观象　 /　 西方星象</small><h1>本命星盘</h1><nav class="paths"><a href="#compareOptions">双人相位</a><a href="#signPair">星座对照</a><a href="#lifeNumber">生命灵数</a></nav>
 <p>填写出生地的当地钟表时间。城市预设采用标准时，遇夏令时或历史时区变动，请自行调整当时的 UTC 偏移。资料仅在本页计算。</p>
 <form id="natForm" class="celForm">
 <label>当地日期<input id="natDate" type="date" min="1901-01-01" max="2099-12-31" required></label>
@@ -64,7 +64,8 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <details id="compareOptions"><summary>行运与双人比较 · 生日月相</summary><p>以当前本命盘为基准。比较盘使用另一人的当地日期与 UTC 偏移，仅比较十大星体的地心黄经，不比较宫位。</p><div class="celForm"><label>另一日期<input id="partnerDate" type="date" min="1901-01-01" max="2099-12-31"></label><label>时间<input type="time" id="partnerTime" value="12:00"></label><label>UTC 偏移<input id="partnerZone" type="number" min="-12" max="14" step="any" value="8"></label><button id="transits">此刻行运</button><button id="compareTwo">双人比较</button></div><div id="pairResult"></div></details><p id="phaseBirth"></p><div id="natOutput"></div>
 <details><summary>星盘如何计算</summary><p>采用 Astronomy Engine 计算地心视黄经，以当日春分点起算回归黄道。上升点取东方地平与黄道的交点，天顶取子午圈与黄道的上中天交点。整宫制以整个上升星座作第一宫，天顶未必在第十宫。极圈附近的交点可能急剧变化。</p>
 <p>行星间取最短黄经夹角，合、冲容许 8°，刑、拱 6°，六合 4°。角度是天文计算，象征含义仅作文化与娱乐参考。</p></details>
-<p><a href="/stars/">星宿馆</a>　<a href="/lenormand/">雷诺曼卡</a>　<a href="/studio/">象数研习馆</a></p></article>
+<p><a href="/stars/">星宿馆</a>　<a href="/lenormand/">雷诺曼卡</a>　<a href="/studio/">象数研习馆</a></p><section id="signPair"><h2>十二星座对照</h2><label>甲　<select id="signOne"></select></label>　<label>乙　<select id="signTwo"></select></label><p id="signRead"></p><small>依黄道十二宫的间距作象征对读，不代表实际行星相位或关系评分。</small></section>
+<section id="lifeNumber"><h2>生命灵数</h2><label>公历生日　<input id="numberDay" type="date" min="1901-01-01"></label><div id="numberRead" aria-live="polite"></div><small>采用现代数字象征的一种算法，日期各位相加，遇 11、22、33 保留。生日数单取日，按同样规则化简。只供自我观察与娱乐，不保存输入。</small></section></article>
 <script defer src="/astro.js"></script><script defer src="/natal.js"></script>
 
 

@@ -54,8 +54,8 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <h1>塔罗占卜</h1>
 
 <p>想一想眼下最关心的事，选择牌组和牌阵。<br><select id="faceMode" aria-label="牌面"><option value="classic">经典插画</option><option value="orient">东方叙事</option><option value="gold">金线版</option></select> <select id="pool" aria-label="抽取牌组"><option value="78">完整牌组 · 78 张</option><option value="22">大阿卡纳 · 22 张</option></select></p>
-<div class="modes"><button data-n="1" aria-pressed="true">单张指引</button><button data-n="3" aria-pressed="false">三张牌阵</button><button data-n="5" aria-pressed="false">关系五张</button><button data-n="love" aria-pressed="false">爱情四张</button><button data-n="career" aria-pressed="false">事业六张</button></div>
-<details><summary>每日一牌与本机牌记</summary><p id="dailyTarot"></p><button id="saveTarot">记下本次牌阵</button>　<button id="clearTarot">清空记录</button><div id="tarotPast"></div></details>
+<div class="modes"><button data-n="1" aria-pressed="true">单张指引</button><button data-n="3" aria-pressed="false">三张牌阵</button><button data-n="5" aria-pressed="false">关系五张</button><button data-n="love" aria-pressed="false">爱情四张</button><button data-n="career" aria-pressed="false">事业六张</button><button data-n="celtic" aria-pressed="false">凯尔特十字</button></div>
+<details><summary>每日一牌与本机牌记</summary><label>回看每日一牌　<input type="date" id="pastDate" min="1901-01-01"></label><p id="dailyTarot"></p><button id="saveTarot">记下本次牌阵</button>　<button id="clearTarot">清空记录</button><div id="tarotPast"></div></details>
 <div id="spread" aria-live="polite"></div>
 <button class="action" id="draw" disabled>准备牌组…</button>
 <template id="back"><svg class="arcana" aria-hidden="true" viewBox="0 0 100 160" style="background:#202e4f">

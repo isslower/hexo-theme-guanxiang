@@ -56,7 +56,7 @@ if($('#strike')){
      const t=audio.currentTime
      for(const [freq,amp,decay] of mode==='wood'?[[620,.21,.24],[1040,.09,.11],[1740,.04,.04]]:[[1220,.09,.075],[1860,.05,.03]]){
        const o=audio.createOscillator(),v=audio.createGain()
-       o.frequency.value=freq
+       o.frequency.value=freq*Number($("#timbre").value)
        v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(amp,t+.003);v.gain.exponentialRampToValueAtTime(.0001,t+decay)
        o.connect(v).connect(audio.destination);o.start(t);o.stop(t+decay)
      }
@@ -98,7 +98,15 @@ if($('#shake')){
 }
 if($('#choose')){
  const cards=document.querySelectorAll('.runes section')
- $('#choose').onclick=()=>$('#rune').replaceChildren(cards[pick(cards.length)].cloneNode(true))
+ const size=$('#runeCount'),target=$('#rune')
+ size.onchange=()=>{target.replaceChildren();$('#choose').textContent='抽取'+({1:'一',3:'三',5:'五'})[size.value]+'枚'}
+ $('#choose').onclick=()=>{
+  const pool=Array.from(cards)
+  target.replaceChildren(...({1:['此刻'],3:['来路','当下','下一步'],5:['所问','阻力','资源','可尝试的行动','回看与调整']})[size.value].map(label=>{
+   const item=pool.splice(pick(pool.length),1)[0].cloneNode(true)
+   item.querySelector('h2').prepend(label+' · ');return item
+  }))
+ }
 }
 if($('#calc')){
  const form=$('#calc'),kind=form.dataset.kind,instant=$('#instant')

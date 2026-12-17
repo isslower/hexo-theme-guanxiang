@@ -51,17 +51,23 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 <section class="banner"><h1>静心阁</h1><p>听雨、听水，给自己留一段安静的时间。</p></section>
 
-<article class="center" id="retreat"><div id="clockface">10:00</div>
-<div class="gxControls"><label>静坐　<select id="minutes"><option  value="1">1 分钟</option><option  value="3">3 分钟</option><option  value="5">5 分钟</option><option selected value="10">10 分钟</option><option  value="15">15 分钟</option><option  value="20">20 分钟</option><option  value="30">30 分钟</option><option  value="45">45 分钟</option><option  value="60">60 分钟</option></select></label><button id="listen" class="cta">开始静坐</button><button id="resetTime">重置</button></div>
-<section id="still"><div class="paths"><button id="gong">晨钟</button><button id="drum">暮鼓</button><button id="scent">点一炷香</button><button id="breathe">莲花呼吸</button></div>
-<div class="river"><div id="lotus"><i style="--angle:-69deg"></i><i style="--angle:-46deg"></i><i style="--angle:-23deg"></i><i style="--angle:0deg"></i><i style="--angle:23deg"></i><i style="--angle:46deg"></i><i style="--angle:69deg"></i></div><div class="incense"></div><div id="lightBoat"></div></div><small id="stillInfo" role="status">点香跟随上方静坐计时。随自己的节奏呼吸。</small>
-<div class="hallFind"><input id="wish" maxlength="30" placeholder="写一句心愿，仅此刻可见" aria-label="心愿"><button id="floatLamp">放河灯</button></div>
-<details><summary>抄经描红 · 心经</summary><p>用手指或鼠标描写。<button id="cleanInk">重写</button>　<button id="nextInk">换字</button></p><canvas id="inkPad" width="520" height="520"></canvas></details>
+<article class="center" id="retreat"><link rel="stylesheet" href="/quiet.css"><nav class="paths"><button id="viewClock">山水时钟</button><a href="#mixes">调音</a><a href="#moodDiary">心境日历</a><a href="#bedtime">睡前一读</a></nav><div id="clockface">10:00</div>
+<div class="gxControls"><label>静坐　<select id="minutes"><option  value="1">1 分钟</option><option  value="3">3 分钟</option><option  value="5">5 分钟</option><option selected value="10">10 分钟</option><option  value="15">15 分钟</option><option  value="20">20 分钟</option><option  value="25">25 分钟</option><option  value="30">30 分钟</option><option  value="45">45 分钟</option><option  value="60">60 分钟</option></select></label><button id="listen" class="cta">开始静坐</button><button id="resetTime">重置</button></div>
+<div class="paths"><button id="focus25">专注 25 分钟</button><button id="break5">小憩 5 分钟</button><small id="round" role="status"></small></div><section id="still"><div class="paths"><button id="gong">晨钟</button><button id="drum">暮鼓</button><button id="scent">点一炷香</button><button id="breathe">莲花呼吸</button></div>
+<output id="breathGuide"></output><div class="river"><div id="lotus"><i style="--angle:-69deg"></i><i style="--angle:-46deg"></i><i style="--angle:-23deg"></i><i style="--angle:0deg"></i><i style="--angle:23deg"></i><i style="--angle:46deg"></i><i style="--angle:69deg"></i></div><div class="incense"></div><div id="lightBoat"></div></div><small id="stillInfo" role="status">点香跟随上方静坐计时。随自己的节奏呼吸。</small>
+<div class="hallFind"><input id="wish" maxlength="30" placeholder="写一句心愿，默认不保存" aria-label="心愿"><button id="floatLamp">放河灯</button></div>
+<label><input id="keepWish" type="checkbox"> 将这盏灯留在本机</label><details><summary>我的河灯</summary><div id="wishes"></div></details><details><summary>抄经描红 · 心经</summary><p>用手指或鼠标描写。<button id="cleanInk">重写</button>　<button id="nextInk">换字</button></p><div class="paths"><button id="prevInk">上一字</button><button id="undoInk">撤一笔</button><button id="saveInk">存为图片</button><output id="inkNo"></output></div><canvas id="inkPad" width="520" height="520"></canvas></details>
 <details><summary>修心七日与静心记录</summary><p id="sevenDay"></p><label>月份 <input type="month" id="stillMonth"></label><div id="stillDays"></div><small>完成整段计时后记入本机。</small></details></section>
-<p id="soundStatus" aria-live="polite">开始后可混合六种声音，也可以全静音。</p>
+<div class="paths" id="mixes"><button>雨中听琴</button><button>竹涧</button><button>松风铃语</button><button>静音</button></div><p id="soundStatus" aria-live="polite">开始后可混合六种声音，也可以全静音。</p>
 <label class="slider">疏雨<input type="range" min="0" max="100" value="35"><output></output></label><label class="slider">流水<input type="range" min="0" max="100" value="0"><output></output></label><label class="slider">风铃<input type="range" min="0" max="100" value="16"><output></output></label><label class="slider">古琴<input type="range" min="0" max="100" value="0"><output></output></label><label class="slider">竹林<input type="range" min="0" max="100" value="0"><output></output></label><label class="slider">松涛<input type="range" min="0" max="100" value="0"><output></output></label>
 <small>浏览器合成自然声与仿琴音。静坐时请保持页面开启，锁屏可能使音频暂停。</small></article>
-<script defer src="/sounds.js"></script>
+<section class="gxSection" id="moodDiary"><h2>心境日历</h2>
+<label>月份　<input type="month" id="mMonth"></label><p id="monthInfo"></p><div id="mGrid"></div>
+<form id="mForm"><label><strong id="mDay"></strong>　<select id="mFeel" aria-label="心境"><option>平静</option><option>欣喜</option><option>期待</option><option>疲惫</option><option>低落</option><option>烦乱</option></select></label>
+<textarea rows="2" id="mNote" placeholder="这一日，有什么值得记下？" aria-label="心境随笔" maxlength="300"></textarea><button class="gxBtn">记下此日</button>　<button type="button" id="mRemove">删除此日</button>　<output id="mStatus"></output></form><small>随笔和留存的河灯仅保存在此浏览器，同设备使用者可见。清除站点数据后会消失。</small></section>
+<section id="bedtime" class="gxSection center"><h2>睡前一读</h2><div id="verse"></div><button id="turnVerse" class="gxBtn">再读一首</button></section>
+<dialog id="landClock"><button id="closeClock">退出时钟</button><div><time></time><p></p><small></small></div></dialog>
+<script defer src="/sounds.js"></script><script defer src="/quiet.js"></script>
 
 <p class="notice" id="noItems" hidden>没有匹配的条目，请更换关键词或分类。</p>
 <div class="gxLinks"><a href="/shanhai/"><span>山</span>山海图鉴</a><a href="/stars/"><span>星</span>星宿馆</a><a href="/dreams/"><span>梦</span>梦境录</a><a href="/retreat/"><span>静</span>静心阁</a><a href="/leaf/"><span>笺</span>每日一笺</a></div>

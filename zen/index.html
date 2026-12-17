@@ -10,9 +10,9 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>静心 · 观象</title>
-<meta name="description" content="静心 · 观音百签 佛历斋日 每日抄经 心经全文 金刚经 每日公案 无门关 静心一刻 木鱼 念珠 计数仅存在本机。 声音开 清零 每日公案 · 无门关 阅读今日公案 › 每日抄经 · 心经 下一句 › 节选自 玄奘译《般"><link rel="canonical" href="https://gx.dosbat.com/zen/">
+<meta name="description" content="静心 · 观音百签 佛历斋日 每日抄经 心经全文 金刚经 每日公案 无门关 静心一刻 木鱼 念珠 音色 原木 沉厚 清亮 去静心阁 计数仅存在本机。 声音开 清零 每日公案 · 无门关 阅读今日公案 › 每日抄经 · 心"><link rel="canonical" href="https://gx.dosbat.com/zen/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="静心 · 观象"><meta property="og:description" content="静心 · 观音百签 佛历斋日 每日抄经 心经全文 金刚经 每日公案 无门关 静心一刻 木鱼 念珠 计数仅存在本机。 声音开 清零 每日公案 · 无门关 阅读今日公案 › 每日抄经 · 心经 下一句 › 节选自 玄奘译《般"><meta property="og:image" content="https://gx.dosbat.com/covers/90e68a522eee3153b0e2.webp"><meta property="og:url" content="https://gx.dosbat.com/zen/">
+<meta property="og:title" content="静心 · 观象"><meta property="og:description" content="静心 · 观音百签 佛历斋日 每日抄经 心经全文 金刚经 每日公案 无门关 静心一刻 木鱼 念珠 音色 原木 沉厚 清亮 去静心阁 计数仅存在本机。 声音开 清零 每日公案 · 无门关 阅读今日公案 › 每日抄经 · 心"><meta property="og:image" content="https://gx.dosbat.com/covers/90e68a522eee3153b0e2.webp"><meta property="og:url" content="https://gx.dosbat.com/zen/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -53,7 +53,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="paths"><a href="/lots/">观音百签</a><a href="/almanac/">佛历斋日</a><a href="#copy">每日抄经</a></div>
 <div class="paths"><a href="/library/heart/1/">心经全文</a><a href="/library/diamond/">金刚经</a><a href="#koan">每日公案</a><a href="/library/zen/">无门关</a></div>
 <section class="quiet"><h1>静心一刻</h1><div class="filters"><button id="wood" aria-pressed="true">木鱼</button><button id="beads" aria-pressed="false">念珠</button></div>
-<button id="strike" aria-label="敲木鱼"><svg viewBox="0 0 240 200" aria-hidden="true">
+<label>音色　<select id="timbre"><option value="1">原木</option><option value=".72">沉厚</option><option value="1.35">清亮</option></select></label>　<a href="/retreat/">去静心阁</a><br><button id="strike" aria-label="敲木鱼"><svg viewBox="0 0 240 200" aria-hidden="true">
 <defs><radialGradient id="grain" cx=".35" cy=".24" r=".8"><stop stop-color="#f5b568"/><stop offset=".52" stop-color="#a05126"/><stop offset="1" stop-color="#502215"/></radialGradient></defs>
 <ellipse cx="115" cy="171" rx="85" ry="15" fill="#40200f33"/>
 <g id="fish" stroke="#6c331d"><path fill="url(#grain)" fill-rule="evenodd" d="M67 62C23 -4 197 -4 160 62 C252 199 -17 220 67 62 M90 52Q110 10 141 52Z"/>

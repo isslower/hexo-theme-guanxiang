@@ -58,10 +58,10 @@
      const v=A.Ecliptic(A.GeoVector(body,t,true)).elon
      deg.slice(0,10).forEach((u,i)=>{
       const d=Math.abs(norm(v-u+180)-180)
-      for(const [angle,orb,aspect] of aspects)if(Math.abs(d-angle)<=orb)links.push([Math.abs(d-angle),'本命'+full[i]+' · '+label+full[j]+'　'+aspect])
+      for(const [angle,orb,aspect] of aspects)if(Math.abs(d-angle)<=orb)links.push([Math.abs(d-angle),'本命'+full[i]+' · '+label+full[j]+'　'+aspect,themes[i]+' × '+themes[j]+' · '+({0:'两个主题聚在一起，能否分别说出各自的需要？',60:'找一件可以分工的小事，试试彼此借力。',90:'节奏不同，先说清最难退让的一点。',120:'哪些默契值得延续，又有哪些习惯需要重新确认？',180:'换到另一端看一看，如何给两边都留出空间？'})[angle]])
      })
     })
-    $('#pairResult').innerHTML='<small>'+t.toISOString().slice(0,16)+' UTC · 按偏差排列</small>'+links.sort((a,b)=>a[0]-b[0]).map(([n,s])=>'<p>'+s+' · '+n.toFixed(2)+'°</p>').join('')
+    $('#pairResult').innerHTML='<small>'+t.toISOString().slice(0,16)+' UTC · 按偏差排列</small>'+links.sort((a,b)=>a[0]-b[0]).map(([n,s,hint])=>'<p>'+s+' · '+n.toFixed(2)+'°<br><small>'+hint+'</small></p>').join('')
    }
    $('#pairResult').replaceChildren()
    $('#transits').onclick=()=>compare(new Date(),'行运')
@@ -82,6 +82,27 @@
    output.innerHTML='<div class="natGrid">'+wheel(deg,pairs)+'<div><button type="button" class="gxBtn" id="enlargeChart">放大星盘</button><h2>日月与上升</h2>'+[0,1,10].map(i=>'<p>'+full[i]+' · '+fmt(deg[i])+'<br><small>'+themes[i]+'　/　'+traits[sign(deg[i])]+'</small></p>').join('')+'<small>盘面左侧为上升方向。引线内端标注实际位置，红线为刑冲，青线为拱与六合，金线为合相。</small></div></div><h2>落座与宫位</h2><div class="natRows">'+deg.map((v,i)=>'<p data-lon="'+v+'"><b>'+full[i]+'</b>　'+fmt(v)+' · '+((sign(v)-sign(deg[10])+12)%12+1)+' 宫<br><small>'+themes[i]+' · '+traits[sign(v)]+'</small></p>').join('')+'</div><h2>行星相位</h2><div class="natRows">'+(pairs.map(([i,j,k,o])=>'<p>'+full[j]+' · '+full[i]+'　'+aspects[k][2]+' '+aspects[k][0]+'°<br><small>'+aspects[k][3]+' · 偏差 '+o.toFixed(2)+'°</small></p>').join('')||'无容许度内的主要相位')+'</div>'
   }catch(e){output.replaceChildren();status.textContent=A?e.message:'星历未加载，请刷新页面重试。'}
  }
+ const one=$('#signOne'),two=$('#signTwo')
+ function match(){
+  const i=+one.value,j=+two.value,d=Math.abs(i-j)
+  const describe=k=>signs[k]+'座（'+'火土风水'[k%4]+'象 · '+['基本','固定','变动'][k%3]+'）偏重'+traits[k]
+  $('#signRead').textContent=describe(i)+'，'+describe(j)+'。'+['同座 · 相似的习惯也可能带来相同的盲点。','相邻 · 轮流讲讲自己做决定的顺序。','相隔两宫 · 试着从共同兴趣里分工。','相隔三宫 · 找到节奏冲突时各自能让出的一步。','同元素 · 哪些默契还需要说出口？','相隔五宫 · 用实例解释彼此陌生的习惯。','对宫 · 先交换角色，再讨论差异。'][Math.min(d,12-d)]
+ }
+ for(const el of [one,two]){signs.forEach((s,i)=>el.add(new Option(s+'座',i)));el.onchange=match}
+ two.value=6;match()
+ const date=$('#numberDay'),result=$('#numberRead')
+ date.max=today
+ const words={1:'开创 · 哪件事可以先迈一步？',2:'协作 · 谁的意见还没听到？',3:'表达 · 把想法写成三句话。',4:'秩序 · 试着整理一处小空间。',5:'变化 · 换条熟悉之外的路。',6:'照顾 · 今天也给自己留一点时间。',7:'探问 · 为判断找一条反例。',8:'资源 · 重新安排一小时的用途。',9:'完成 · 给一件旧事收尾。',11:'觉察 · 区分直觉与事实。',22:'构建 · 把愿景拆成可以执行的小事。',33:'分享 · 传给别人一项会用到的技巧。'}
+ function reduceDigits(raw){
+  let n=Number(raw),steps=[raw]
+  while(n>9&&![11,22,33].includes(n)){
+   const digits=String(n).split('')
+   n=digits.reduce((s,c)=>s+Number(c),0)
+   steps.push(digits.join(' + ')+' = '+n)
+  }
+  return '<b>'+n+'</b> · '+words[n]+'<br><small>'+steps.join(' → ')+'</small>'
+ }
+ date.oninput=()=>{result.innerHTML=date.value&&date.checkValidity()?'<p>生命灵数 '+reduceDigits(date.value.replaceAll('-',''))+'</p><p>生日数 '+reduceDigits(date.value.slice(-2))+'</p>':'请选择有效生日。'}
  form.oninput=()=>{$('#phaseBirth').textContent='';$('#pairResult').replaceChildren();$('#transits').disabled=$('#compareTwo').disabled=true;output.replaceChildren();status.textContent='输入已更新，请重新绘制星盘。'}
  form.onsubmit=e=>{e.preventDefault();draw()};draw()
 })()

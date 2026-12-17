@@ -44,6 +44,14 @@
  let mode=1,hand=[],past=[]
  try{past=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>Array.isArray(x.ids)&&modes[x.m]?.length===x.ids.length&&x.ids.every(i=>Number.isInteger(i)&&deck[i])&&/^\d{4}-\d\d-\d\d$/.test(x.day)).slice(0,20)}catch{past=[]}
  const icon=i=>'<span class="lenFace"><small>'+num(i)+'</small><svg viewBox="0 0 64 64" aria-hidden="true"><path stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="none" d="'+deck[i][4]+'"/></svg><b>'+deck[i][0]+'</b></span>'
+ const left=$('#lenA'),right=$('#lenB')
+ function pair(){
+  const x=deck[left.value],y=deck[right.value]
+  $('#lenPair').textContent=x===y?'请选择两张不同的牌。':x[0]+' × '+y[0]+' · 从「'+x[1]+'」出发，试着'+y[2]+'。'+x[3]+' '+y[3]
+ }
+ for(const el of [left,right]){deck.forEach(([name],i)=>el.add(new Option(name,i)));el.onchange=pair}
+ right.value=1;pair()
+ $('#lenSwap').onclick=()=>{const v=left.value;left.value=right.value;right.value=v;pair()}
  $('#lenLibrary').innerHTML=deck.map((d,i)=>'<details><summary>'+icon(i)+'</summary><p>'+d[1]+'<br>'+d[2]+'。</p><small>'+d[3]+'</small></details>').join('')
  function select(i){
   mode=i;hand=[];table.replaceChildren();read.replaceChildren();turn.hidden=true
@@ -75,6 +83,10 @@
    const cards=ids.map(i=>deck[i]),mid=cards[count===36?0:(count-1)/2]
    const pairs=[[],[[0,1],[1,2]],[[1,3],[0,4]],[[3,5],[1,7],[0,8],[2,6]],[[0,8],[9,17],[18,26],[27,35]]][mode]
    read.innerHTML='<h2>'+mid[0]+' · '+mid[1]+'</h2><p>'+mid[3]+'</p>'+pairs.map(([a,b])=>'<p><b>'+cards[a][0]+' × '+cards[b][0]+'</b>　面对'+cards[a][1]+'，可以试着'+cards[b][2]+'。</p>').join('')+'<div class="natRows">'+cards.map(([name,k,act],j)=>'<p>'+labels[j]+' · '+name+'<br><small>'+k+'，'+act+'。</small></p>').join('')+'</div>'
+   if(count===9){
+    const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+    read.insertAdjacentHTML('beforeend','<h2>九宫连读</h2><small>以中心牌为题，依次读作背景、焦点、行动。</small>'+lines.map(([x,y,z],i)=>'<p class="lenLine">'+['上行','中行','下行','左列','中列','右列','左上至右下','右上至左下'][i]+' · '+[x,y,z].map(k=>cards[k][0]).join(' → ')+'<br>'+cards[x][1]+'之中，留意'+cards[y][1]+'，试着'+cards[z][2]+'。</p>').join(''))
+   }
    if(count===36)read.querySelector('h2').textContent='大桌 · 首宫与四行首尾对读'
    if(!recall){
     const save=document.createElement('button');save.textContent='记下牌阵';read.append(save)

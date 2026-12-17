@@ -8,7 +8,7 @@
  const answer=$('#answer')
  if($('#draw')){
    const deck=read('#deck')
-   const special={love:['心动的缘由','相处的需要','需要说清的边界','下一次沟通'],career:['当前角色','已有优势','待补技能','可用资源','眼前阻力','本周行动']}
+   const special={celtic:['一 · 现状','二 · 交叉阻力','三 · 根基','四 · 过去','五 · 目标','六 · 近期方向','七 · 自我','八 · 周遭','九 · 希望与顾虑','十 · 可能走向'],love:['心动的缘由','相处的需要','需要说清的边界','下一次沟通'],career:['当前角色','已有优势','待补技能','可用资源','眼前阻力','本周行动']}
    let count='1'
    const gallery=$('.gallery')
    const faces=$('#faceMode')
@@ -25,11 +25,11 @@
    }
    const positions=()=>special[count]||(+count===5?['我的期待','我的顾虑','相处模式','沟通盲点','下一步']:+count===1?['此刻的提示']:['现状','阻力','行动建议'])
    function reset(n){
-     count=n
+     count=n;$('#spread').classList.toggle('crossTen',n==='celtic')
      document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)))
      $('#spread').innerHTML=positions().map(label=>'<div>'+$('#back').innerHTML+'<strong>'+label+'</strong></div>').join('')
      answer.innerHTML=''
-     $('#draw').textContent='翻开'+'零一二三四五六'[positions().length]+'张牌'
+     $('#draw').textContent='翻开'+'零一二三四五六七八九十'[positions().length]+'张牌'
    }
    document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>reset(b.dataset.n))
    $('#pool').onchange=()=>reset(count)
@@ -37,8 +37,13 @@
      document.querySelectorAll('[data-suit]').forEach(x=>x.setAttribute('aria-pressed',String(b===x)))
      deck.forEach(t=>$('.gallery').children[t.id].hidden=b.dataset.suit!=='全部' && (t.suit||'大阿卡纳')!==b.dataset.suit)
    })
-   const daily=deck[Math.floor(Date.parse(today)/86400000)%deck.length]
-   $('#dailyTarot').innerHTML='<a href="/tarot/'+daily.id+'/">'+today+' · '+daily.name+'</a>　'+daily.ask
+   const date=$('#pastDate')
+   date.max=date.value=today
+   date.onchange=()=>{
+    if(!date.value||!date.checkValidity()){ $('#dailyTarot').textContent='请选择今天或更早的日期';return }
+    const daily=deck[(Math.floor(Date.parse(date.value)/86400000)%deck.length+deck.length)%deck.length]
+   $('#dailyTarot').innerHTML='<a href="/tarot/'+daily.id+'/">'+date.value+' · '+daily.name+'</a>　'+daily.ask
+   };date.onchange()
    let records=[]
    try{records=JSON.parse(localStorage.getItem('gx.tarot')||'[]')}catch{}
    function refreshLog(){
@@ -56,8 +61,10 @@
      $('#spread').innerHTML=positions().map(label=>{
        const [t]=pool.splice(random(pool.length),1),rev=random(2)
        const name=t.name+' · '+(rev?'逆位':'正位')
+       const prompt=rev?['有没有因为过分在意「'+t.key+'」而忽略自己的感受？','先问问对方，彼此对「'+t.key+'」的理解有何不同。','检查「'+t.key+'」背后的成本，哪些任务可以暂缓？']:['今天哪件小事让你体会到「'+t.key+'」？','用一个具体例子告诉对方，你期待怎样的「'+t.key+'」。','把「'+t.key+'」写进下一步计划，怎样判断它有了进展？']
+       const scene=['love','5'].includes(count)?1:count==='career'?2:0
        const url='/tarot/'+t.id+'/'
-       answer.innerHTML+='<section><h2>'+label+' · '+name+'</h2><p>'+(rev?t.down:t.up)+'</p><p>'+t.ask+'</p><a href="'+url+'">完整牌义　›</a></section>'
+       answer.innerHTML+='<section><h2>'+label+' · '+name+'</h2><p>'+(rev?t.down:t.up)+'</p><p>'+t.ask+'</p><p>'+['自省','关系','事业'][scene]+' · '+prompt[scene]+'</p><details><summary>换个角度</summary>'+prompt.map((s,i)=>i===scene?'':'<p>'+['自省','关系','事业'][i]+' · '+s+'</p>').join('')+'</details><a href="'+url+'">完整牌义　›</a></section>'
        return '<a href="'+url+'" class="'+(rev?'rev':'')+'">'+$('.gallery').children[t.id].querySelector(gallery.classList.contains('gold')?'svg':'img').outerHTML+'<strong>'+label+'</strong>'+t.name+'<span class="direction">'+(rev?'逆位':'正位')+'</span></a>'
      }).join('')
      $('#draw').textContent='重新抽牌'

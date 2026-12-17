@@ -57,7 +57,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div id="lenTable"></div><section id="lenRead" aria-live="polite"></section>
 <details><summary>本机牌记 · 最近 20 次</summary><p>解读后可手动记下牌阵，仅存于当前浏览器。</p><div id="lenPast"></div><button id="wipeLen">清空牌记</button></details>
 <h2>三十六象</h2><p>点选图卡，阅读关键词与提问。</p>
-<div id="lenLibrary"></div>
+<details><summary>双牌对读 · 自选组合</summary><label>主题 <select id="lenA"></select></label> <button id="lenSwap">互换</button> <label>提示 <select id="lenB"></select></label><p id="lenPair"></p></details><div id="lenLibrary"></div>
 <p><a href="/tarot/">塔罗牌</a>　<a href="/natal/">西方星盘</a>　<a href="/studio/">象数研习馆</a></p>
 </article><script defer src="/lenormand.js"></script>
 
