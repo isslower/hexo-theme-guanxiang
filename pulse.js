@@ -149,11 +149,15 @@
  const upcoming=[]
  const birthdays=read('gx.bdays')||[]
  function listBirth(){
-  upcoming.length=0;const list=$('#birthList');list.replaceChildren()
+  $('#birthAlert')?.remove();upcoming.length=0;const list=$('#birthList');list.replaceChildren()
   birthdays.forEach(([name,s,type],i)=>{
    const l=lunar(s),start=s>today?s:today,y=+start.slice(0,4)
    let next=type==='农历'?nextLunar(l.getMonth(),l.getDay(),start):solarAnn(s,y)
    if(next<start)next=solarAnn(s,y+1)
+   if(Date.parse(next)-Date.parse(today)<=7*day){
+    if(!$('#birthAlert'))$('#dateDesk').insertAdjacentHTML('afterbegin','<a id="birthAlert" href="#birthList">近期提醒　</a>')
+    $('#birthAlert').append(name+' · '+(next===today?'今天':next)+'　')
+   }
    upcoming.push([name,next,type]);const row=document.createElement('p'),del=document.createElement('button')
    row.textContent=name+' · '+type+' '+(type==='农历'?l.getMonthInChinese()+'月'+l.getDayInChinese():s.slice(5))+' · '+next+'（还有 '+((Date.parse(next)-Date.parse(today))/day)+' 天）'
    del.textContent='移除';del.onclick=()=>{birthdays.splice(i,1);write('gx.bdays',birthdays);listBirth()};row.append(del);list.append(row)
@@ -208,7 +212,7 @@
   const [year,who,job,event]=annual[date.slice(5)]||[]
   const k='甲乙丙丁戊己庚辛壬癸'.indexOf(l.getDayGan())>>1
   const outfit=['竹青配月白','朱砂配米白','赭石配杏黄','银灰配素白','玄青配湖蓝'][k]
-  const lines=['日干属'+'木火土金水'[k]+' · '+outfit+'（民俗配色）','月令花笺 · '+flowers[i]+' · '+words[i]+'（本站寄意）',l.getWuHou()+' · 时令食材 '+meals[Math.floor((month%12)/2)],year+' 年生 · '+who+' · '+job,event]
+  const lines=['五行穿衣 · 日干属'+'木火土金水'[k]+' · '+outfit+'（民俗配色）','月令花笺 · '+flowers[i]+' · '+words[i]+'（本站寄意）',l.getWuHou()+' · 时令食材 '+meals[Math.floor((month%12)/2)],year+' 年生 · '+who+' · '+job,event]
   $('#lifeToday').replaceChildren(...lines.filter(Boolean).map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
   $('#briefPng').onclick=async()=>{
    visible=true;await card()

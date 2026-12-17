@@ -1,0 +1,109 @@
+:root{--surface:color-mix(in srgb,var(--sheet),white 42%);--soft:color-mix(in srgb,var(--pine) 7%,transparent);--gap:clamp(12px,2vw,22px);--curve:12px;--copy:clamp(16px,1.28vw,18px)}
+.night{--surface:#192734}
+body{background-image:radial-gradient(ellipse at 86% 0,color-mix(in srgb,var(--light) 13%,transparent),transparent 56%),linear-gradient(145deg,color-mix(in srgb,var(--leaf) 8%,transparent),transparent 60%);background-size:100% 90vh;background-repeat:no-repeat}
+:where(article,.panel,dialog,.banner,.gxCard){border-radius:var(--curve)}
+main :where(article,.panel) :where(p,li){line-height:1.95}
+main :where(article:not(.bookText),.panel) > :where(p,ul,ol){font-size:var(--copy);margin-block:1em}
+main :where(.navMark,.cutSeal svg,.quick svg,.dock svg){stroke-width:1.7;stroke-linejoin:round}
+:where(input,select,button,textarea){font:inherit;color:inherit}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+main :is(select,textarea,input:not([type=range],[type=checkbox],[type=radio],[type=color],[type=hidden],[aria-label="选择日期"])),dialog :is(select,textarea){color:var(--ink);border:1px solid var(--rule);background:var(--surface);border-radius:8px;max-width:100%}
+main :is(.cta,.panel,.banner),body dialog,#dailyGrid a{border-radius:var(--curve)}
+body dialog{background-color:var(--surface);color:var(--ink);border:1px solid var(--rule);max-width:94vw;max-height:90dvh}
+body dialog::backdrop{background:#101d248c;backdrop-filter:blur(3px)}
+main :is(.hallFind,.gxControls,.dateActions,#readTools) button:not(.cta),.gxBtn,#gxSections button{border:1px solid var(--rule);border-radius:8px;padding:.38em .7em;color:var(--pine);font:500 15px/1.5 var(--song)}
+main :is(.hallFind,.gxControls,.dateActions,#readTools) button[aria-pressed=true],.gxBtn:hover{background:var(--soft);border-color:var(--pine)}
+header nav{gap:clamp(8px,1.75vw,28px)}
+.gxNav{display:inline-flex;align-items:center}
+.gxNav button{width:20px;height:36px;display:grid;place-items:center;color:var(--pine);padding:0}
+.gxNav button svg{width:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.gxNav button[aria-expanded=true] svg{transform:rotate(180deg)}
+#gxDrop:not([hidden]){display:grid;position:absolute;z-index:150;grid-template-columns:1fr 1fr;gap:4px;min-width:260px;max-width:96vw;padding:12px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--curve);box-shadow:0 12px 36px #1429201c}
+#gxDrop a,#gxSections section div a{font-size:15px;padding:10px 6px;text-align:center;border-radius:7px;color:var(--pine)}
+#gxDrop a:hover,#gxSections section div a,.gxNav:hover button{background:var(--soft)}
+#gxSections{margin:auto auto 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));width:min(100%,560px);max-height:80dvh;overscroll-behavior:contain}
+#gxSections .row{position:sticky;top:0;background:var(--surface);padding-block:12px;border-bottom:1px solid var(--rule);z-index:1}
+#gxSections section div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#gxSections h3{margin:14px 0 6px;font-size:16px}
+#gxSections svg{vertical-align:middle}
+#gxMore{flex:1;display:grid;gap:3px;justify-items:center;padding:0;font-size:13px;color:var(--pine)}
+#gxMore svg,.quick svg,.dock svg,.navMark{stroke-linecap:round;stroke-linejoin:round}
+#todayView .heading{margin-top:var(--gap)}
+#todayView #dailyGrid{margin:12px 0 var(--gap);gap:12px}
+#dailyGrid a{border-top:2px solid color-mix(in srgb,var(--leaf) 60%,var(--rule))}
+#dailyGrid p{margin:.45em 0}
+#nowStrip{padding-inline:14px;border-radius:var(--curve);background:var(--soft)}
+.wheelPane{max-height:74dvh;overflow:auto;margin-top:12px}
+.wheelPane .natalWheel{display:block;width:680px;max-width:none}
+.gxCells>*{background:var(--soft);border-radius:8px}
+@media(max-width:520px){main .natRows{grid-template-columns:1fr}main .compass button{font-size:17px}}
+main :is(.gxCells,.months,.gxChart,.palaces,.chart,.starAtlas) {font-variant-numeric:tabular-nums;line-height:1.65;overflow-wrap:anywhere}
+main :is(.natalWheel,.geoMap,.gxChart) text{stroke:none}
+main :is(.gxChart,.starAtlas) text:not([fill]){fill:var(--ink)}
+main img.gxFade{opacity:.35}
+.retryImg{display:block;padding:10px;color:var(--red);background:var(--surface);position:relative;z-index:2}
+@media(prefers-reduced-motion:no-preference){html:not(.still) main img{transition:opacity .35s}html:not(.still) :is(#gxDrop,#gxSections)[open],html:not(.still) #gxDrop:not([hidden]){animation:paperIn .2s ease-out}}
+@media(max-width:1060px){header nav{gap:6px}.gxNav button{display:none}}
+@media(max-width:680px){header nav{gap:0}.dock a,#gxMore{min-height:45px;align-content:center;touch-action:manipulation}#dailyGrid strong{font-size:17px}#dailyGrid a{padding:12px}#dailyGrid p{-webkit-line-clamp:2}#gxSections section div a{font-size:14px;padding:11px 2px}main :is(input,textarea,select){font-size:16px}}
+.gxSection{margin:var(--gap) auto;padding:var(--gap);background:var(--surface);border:1px solid var(--rule);border-radius:var(--curve);scroll-margin-top:16px;font-size:var(--copy)}
+.gxSection h2,.gxSection h3{margin:0 0 12px}
+.gxSection small{color:var(--muted);font-size:14px}
+.gxSection label{display:grid;gap:.25rem;font-size:15px;min-width:0}
+.gxSection :is(input,select){min-width:0;max-width:100%;padding:8px}
+.gxFlex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gxTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}
+.gxTile{background:var(--soft);border-radius:9px;padding:12px;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.8}
+.gxTile :is(b,small,span){display:block}
+.gxTile b,.good{color:var(--pine)}
+.gxTile .avoid{color:var(--red)}
+.gxTile:hover{box-shadow:inset 0 0 0 1px var(--pine)}
+
+
+#phaseBook a{display:block;padding:4px 0}
+#planHits{max-height:62vh;overflow:auto}
+#seven .gxTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dialBox{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:var(--gap);align-items:center;margin:12px auto;max-width:610px}
+#gxClock{width:100%;display:block}
+#gxClock g{cursor:pointer;fill:var(--soft)}
+#gxClock g text{fill:var(--pine)}
+#gxClock g:is(:hover,.current){fill:#a34231}
+#gxClock g:is(:hover,.current) text{fill:white}
+#dialBox p{margin:.25em 0}
+#clockHour{font:24px/1.3 Georgia,serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#houMeter{width:100%;accent-color:var(--pine)}
+.simpleDay #dialBox{display:none}
+.cloth{display:inline-block;width:22px;height:22px;vertical-align:middle;border:1px solid var(--rule);border-radius:50%;margin-left:5px}
+#birthAlert{display:block;margin:.5rem auto;padding:10px;text-align:center;color:var(--red);background:var(--soft)}
+@media(max-width:900px){#seven .gxTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#seven .gxTiles{grid-template-columns:1fr}#dialBox{grid-template-columns:1fr;text-align:center}#gxClock{max-width:230px;margin:auto}}
+
+
+#readTools .studyLine{justify-content:center;flex-basis:100%;gap:6px}
+#readTools .studyLine small:empty{display:none}
+.studyLine a{padding:.4em .7em}
+.reader .gxOriginal{min-width:0}
+.reader.splitRead:not(.vertical){max-width:1080px}
+.reader.splitRead .verseSpread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.reader.splitRead .verseNotes{margin:0;padding:0 0 0 var(--gap);border:0;border-left:1px solid var(--rule);min-width:0}
+.reader.splitRead .verseNotes h2{font-size:17px}
+.reader.splitRead .verseNotes p{font-size:calc(var(--size) * .94)}
+.soundText{scroll-margin-top:150px;margin-block:1rem}
+.soundText summary{cursor:pointer;color:var(--pine)}
+.soundText small{display:block}
+.soundText div{line-height:2.9;font-size:var(--size);overflow-wrap:anywhere}
+.soundText ruby{margin-inline:.1em}
+.soundText rt{font:500 .6em/1.4 system-ui;color:var(--pine)}
+.soundText.rareOnly .known rt{display:none}
+.soundText.rareOnly ruby:not(.known){color:var(--red)}
+.soundText small[hidden]{display:none}
+article .voicing{background:#d3aa5433}
+#flyLine{width:min(270px,67vw)}
+@media(max-width:700px){
+ .reader.splitRead .verseSpread{display:block}
+ .reader.splitRead .verseNotes{border:0;padding:0}
+ .reader.splitRead .gxOriginal{max-height:38dvh;overflow:auto;position:sticky;top:0;z-index:1;background:inherit;border-bottom:1px solid var(--rule);padding-inline:12px}
+ .reader.splitRead .verseSpread{background:inherit}
+ .focusRead #readTools{max-height:27dvh;overflow:auto}
+ .focusRead .reader.splitRead .gxOriginal{position:static}
+ #readTools .studyLine{font-size:14px}
+}

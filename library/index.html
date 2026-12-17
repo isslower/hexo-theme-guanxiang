@@ -10,9 +10,9 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>典籍书架 · 观象</title>
-<meta name="description" content="典籍书架 · 典籍书架 四书 · 诗骚 · 诸子 · 山海 · 佛典 我的书架 收藏、批注和阅读位置仅存于本浏览器。清除浏览器数据会移除记录。 离线书库与空间管理 导出笔记 备份与迁移 备份包含收藏、批注和阅读位置。导入合并"><link rel="canonical" href="https://gx.dosbat.com/library/">
+<meta name="description" content="典籍书架 · 典籍书架 四书 · 诗骚 · 诸子 · 山海 · 佛典 飞花令 古籍全文检索 令字 接一句唐诗或宋词 对句 找灵感 从两册选本中接含令字的一句，忽略标点，不可重复。换字后重新计分。 我的书架 收藏、批注和阅读位"><link rel="canonical" href="https://gx.dosbat.com/library/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="典籍书架 · 观象"><meta property="og:description" content="典籍书架 · 典籍书架 四书 · 诗骚 · 诸子 · 山海 · 佛典 我的书架 收藏、批注和阅读位置仅存于本浏览器。清除浏览器数据会移除记录。 离线书库与空间管理 导出笔记 备份与迁移 备份包含收藏、批注和阅读位置。导入合并"><meta property="og:image" content="https://gx.dosbat.com/covers/9e9ca6ceb4394f62b970.webp"><meta property="og:url" content="https://gx.dosbat.com/library/">
+<meta property="og:title" content="典籍书架 · 观象"><meta property="og:description" content="典籍书架 · 典籍书架 四书 · 诗骚 · 诸子 · 山海 · 佛典 飞花令 古籍全文检索 令字 接一句唐诗或宋词 对句 找灵感 从两册选本中接含令字的一句，忽略标点，不可重复。换字后重新计分。 我的书架 收藏、批注和阅读位"><meta property="og:image" content="https://gx.dosbat.com/covers/9e9ca6ceb4394f62b970.webp"><meta property="og:url" content="https://gx.dosbat.com/library/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
 <script defer src="/install.js"></script>
@@ -20,7 +20,9 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <link rel="stylesheet" href="/style.css">
 <script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
 <link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"典籍书架","url":"https://gx.dosbat.com/library/","image":"https://gx.dosbat.com/covers/9e9ca6ceb4394f62b970.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"}]}]}</script></head>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><link rel="stylesheet" href="/spring.css"><script defer src="/spring.js"></script>
+
+<script defer src="/frequent.js"></script><script defer src="/study.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"典籍书架","url":"https://gx.dosbat.com/library/","image":"https://gx.dosbat.com/covers/9e9ca6ceb4394f62b970.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"}]}]}</script></head>
 <body data-route="library/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"><span class="gxMotto">仰观天地，静照本心</span></a>
@@ -49,6 +51,9 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/offline-books.js"></script>
 
 <section class="banner"><h1>典籍书架</h1><p>四书 · 诗骚 · 诸子 · 山海 · 佛典</p></section>
+<section class="gxSection" id="flying"><div class="row"><h2>飞花令</h2><button class="gxBtn" id="libraryFind">古籍全文检索</button></div>
+<form class="gxFlex"><label>令字<input id="flyWord" value="月" required size="3" aria-label="令字"></label><label>接一句唐诗或宋词<input id="flyLine" placeholder="明月几时有" required maxlength="80"></label><button class="cta">对句</button><button type="button" class="gxBtn" id="flyHint">找灵感</button></form>
+<small>从两册选本中接含令字的一句，忽略标点，不可重复。换字后重新计分。</small><p role="status" id="flyStatus"></p><div id="flyChoices" class="gxTiles"></div></section>
 <section id="myShelf"><h2>我的书架</h2><small>收藏、批注和阅读位置仅存于本浏览器。清除浏览器数据会移除记录。</small>
 <details><summary>离线书库与空间管理</summary><div id="offlineList"></div></details><p id="backupHint"></p><div id="continueBooks"></div><div class="hallFind"><input type="search" id="shelfQuery" aria-label="查找收藏" placeholder="检索题名、摘录和批注"><button id="saveNotes">导出笔记</button></div>
 <div id="myNotes"></div><details><summary>备份与迁移</summary><p>备份包含收藏、批注和阅读位置。导入合并时，同一篇或同一段保留本机记录。</p><div class="hallFind"><button id="backupShelf">下载备份</button><label>导入备份 <input type="file" accept=".json" id="restoreShelf"></label><small role="status" id="restoreMsg"></small></div></details></section>

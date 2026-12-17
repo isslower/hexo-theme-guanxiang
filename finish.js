@@ -16,15 +16,15 @@
   const row=document.createElement('div');row.className='hallFind'
   const title=document.createElement('b');title.textContent=name;row.append(title)
   const list=document.createElement('select');list.ariaLabel=name;row.append(list)
-  function sync(){list.replaceChildren(...[...box.children].map(a=>new Option(a.textContent.trim(),a.pathname)))}
+  function sync(){list.replaceChildren(...[...box.children].filter(a=>a.pathname).map(a=>new Option(a.textContent.trim(),a.pathname)))}
   sync()
   for(const [label,delta] of [['前移',-1],['后移',1],['还原',0]]){
    const b=document.createElement('button');b.textContent=label
    b.onclick=()=>{
-    const i=list.selectedIndex,a=box.children[i],before=box.children[i+delta]
-    if(!delta)box.append(...original)
+    const i=list.selectedIndex,a=box.children[i],before=box.children[i+delta]?.pathname?box.children[i+delta]:null
+    if(!delta)box.prepend(...original)
     else if(before)delta<0?before.before(a):before.after(a)
-    set(k,[...box.children].map(a=>a.pathname));sync();list.value=a.pathname
+    set(k,[...box.children].filter(a=>a.pathname).map(a=>a.pathname));sync();list.value=a.pathname
    };row.append(b)
   }
   $('#arrange').append(row)
@@ -33,6 +33,7 @@
  if($('#readTools')){
   const paper=document.createElement('select');paper.ariaLabel='阅读纸色'
   for(const p of ['随主题','宣纸','竹青','羊皮纸','玄夜'])paper.add(new Option(p,p))
+  paper.querySelector('[value=竹青]').textContent='竹青 · 护眼绿'
   paper.value=get('paper')||'随主题'
   paper.onchange=()=>{set('paper',paper.value);$('.bookText').dataset.paper=paper.value}
   paper.onchange();$('#readTools').append(paper)
