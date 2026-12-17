@@ -274,3 +274,17 @@ main :is(.gxTile,.panel,.folio,.gxTwin>*,.gxSpread>*){border-radius:var(--gxCorn
 .gxAlign section:target{border-color:var(--red)}
 .gxAlign a{display:block;line-height:2}
 .gxAlign p{margin:.5em 0}
+
+#pairChart input,#pairChart select{display:block;max-width:100%;font-size:16px}
+#pairChart label{min-width:0;max-width:100%}
+.pairRows>div,.pairBars{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr 2fr;gap:6px;text-align:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.pairRows>div:first-child{color:var(--pine);font-weight:bold}
+.pairBars{grid-template-columns:2em 1fr 1em 1fr 1em}
+.pairBars meter{width:100%;min-width:0}
+.pairBars meter:last-of-type::-webkit-meter-optimum-value{background:#bc8053}
+#kingYears{border-block:1px solid var(--rule);padding:18px 0;margin-bottom:20px}
+#kingYears button{padding:8px;color:var(--pine)}
+#kingHits .gxRelated{align-items:center}
+#spreadGuide{color:inherit;max-width:34em;margin:18px auto;line-height:1.85}
+#spreadGuide summary,#spreadGuide small{color:inherit}
+@media(max-width:520px){.pairRows{font-size:14px}#pairChart .gxFlex{display:grid;grid-template-columns:minmax(0,1fr)}}

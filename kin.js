@@ -11,6 +11,16 @@
   for(const [a,b,rel,src] of edges){
    const el=document.createElement('button');el.textContent=a+' → '+b+' · '+rel+'（'+src+'）'
    el.onclick=()=>{who.value=a===main?b:a;render()};box.append(el)
+   const refs={'大荒北经':a==='夸父'?'17/15':'17/20','大荒东经':a==='帝俊'?'14/2':'14/35','大荒西经':'16/31','北山经':'3/67'}
+   const ref=refs[src]
+   if(ref&&['黄帝','蚩尤','女魃','应龙','帝俊','夸父','精卫','炎帝'].includes(a)){
+    const [ch,n]=ref.split('/'),source=document.createElement('a')
+    source.href='/library/shan/'+ch+'/#para-'+n;source.textContent='查《'+src+'》第 '+(+n+1)+' 段 ›';box.append(source)
+   }
+  }
+  if(main==='炎帝'){
+   const extra=document.createElement('a')
+   extra.href='/library/shan/3/#para-67';extra.textContent='女娃化精卫 · 查《北山经》发鸠之山 ›';box.append(extra)
   }
   const w=all?3900:600,h=all?3900:395,r=all?1820:151
   map.setAttribute('viewBox',[-w/2,-h/2,w,h].join(' '));map.style.width=w+'px';map.style.height=h+'px';map.replaceChildren()

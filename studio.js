@@ -49,6 +49,16 @@
   if([1,6].includes(tab)&&$('#solarClock').checked){
    const input=$('#solarLongitude')
    if(!input.value||!input.checkValidity()){$('#board').textContent='请填写有效经度';return}
+   if(!window.Astro){
+    $('#board').textContent='正在加载太阳时计算…'
+    if(!loading.sun){
+     const script=document.createElement('script');loading.sun=script
+     script.src='/astro.js';script.onload=render
+     script.onerror=()=>{delete loading.sun;if($('#solarClock').checked&&[1,6].includes(tab))$('#board').textContent='天文库未加载，请联网后重新勾选太阳时。'}
+     document.head.append(script)
+    }
+    return
+   }
    const lon=Number(input.value),t=new Date(day+'T'+clock+':00+08:00')
    const apparent=(Astro.HourAngle('Sun',t,new Astro.Observer(0,lon,0))+12)%24
    const approx=t.getTime()+lon*240000,raw=new Date(approx).toISOString().slice(0,10)

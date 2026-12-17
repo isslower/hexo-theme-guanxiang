@@ -30,6 +30,19 @@
      document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)))
      $('#spread').innerHTML=positions().map(label=>'<div>'+$('#back').innerHTML+'<strong>'+label+'</strong></div>').join('')
      answer.innerHTML=''
+     let guide=$('#spreadGuide')
+     if(!guide){
+      guide=document.createElement('details');guide.id='spreadGuide'
+      $('#spread').after(guide)
+     }
+     guide.innerHTML='<summary>如何读这组牌</summary><p>'+({
+      1:'先描述画面里最吸引你的物件，再从牌义找一个今天能试的小行动。',
+      3:'先读现状与阻力的差异，再看第三张建议能否回应这个阻力。',
+      5:'把双方立场分开记录，再看相处模式与沟通盲点。对另一方的推测，需要通过交谈核实。',
+      love:'区分心动、需求和边界。试把最后一张改写成一句能当面说出口的话。',
+      career:'将优势和资源放在一起看，用待补技能核对阻力，最后写下本周能完成的一步。',
+      celtic:'先看交叉的前两张，再顺读根基、过去和目标。将近期方向与右列的自我、环境、期待对照，最后一张只作情境假设。'
+     })[count]+'</p><small>观象编写的牌位读法。逆位以画面旋转和文字同时标示，不代表必然结果。</small>'
      $('#draw').textContent='翻开'+'零一二三四五六七八九十'[positions().length]+'张牌'
    }
    document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>reset(b.dataset.n))

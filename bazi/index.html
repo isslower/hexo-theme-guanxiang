@@ -18,8 +18,8 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/lunar.js"></script><script defer src="/gx-9dcdc1f7d97c44.js"></script>
-<link rel="stylesheet" href="/gx-dcc0388c58663b.css">
+<script defer src="/lunar.js"></script><script defer src="/gx-7c83b023256d55.js"></script>
+<link rel="stylesheet" href="/gx-b79220a1a3dd21.css">
 <script defer src="/gx-98c07d5dad4e36.js"></script>
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"八字排盘","url":"https://gx.dosbat.com/bazi/","image":"https://gx.dosbat.com/covers/a80e80e4b255e77e608c.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"八字排盘","item":"https://gx.dosbat.com/bazi/"}]}]}</script></head>
@@ -91,6 +91,14 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <p><b>生我</b>　同阴阳为偏印，常借指独立领悟。异阴阳为正印，常借指系统学习。</p>
 <small>这些是传统术语的象征性说法，仅供学习，不据此判定性格或吉凶。</small></article>
 
+<section id="pairChart" class="gxSection"><h2>双人八字合盘</h2><p>两人均按北京时间输入，年柱以立春、月柱以交节时刻为界。仅在本页计算，不记录生日。</p>
+<form autocomplete="off" class="gxFlex">
+<label>甲方出生时间<input type="datetime-local" required min="1901-01-01T00:00" max="2099-12-31T23:59"></label>
+<label>乙方出生时间<input type="datetime-local" required min="1901-01-01T00:00" max="2099-12-31T23:59"></label>
+<label>日柱换日<select><option value="2">零点换日</option><option value="1">23 时换日</option></select></label>
+<button class="cta">对照两盘</button><button type="reset">清除</button></form>
+<div id="pairOutput" aria-live="polite"></div>
+<small>按 lunar-javascript 的两种日柱口径演示。五行等权计四干四支，未加藏干、旺衰与调候。只作传统文化对读，不判断关系吉凶。</small></section><script defer src="/pair-chart.js"></script>
 
 
 <script defer src="/channels.js"></script>

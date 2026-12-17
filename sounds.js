@@ -1,5 +1,6 @@
 (()=>{
  const sliders=[...document.querySelectorAll('.slider input')],minutes=$('#minutes'),start=$('#listen')
+ let attempt=0
  let ctx,buses=[],timer,end,remaining,playing=false
  function mix(){
    sliders.forEach((s,i)=>{
@@ -41,7 +42,15 @@
    beat++
  }
  function setup(){
-   ctx=new AudioContext()
+   const Audio=window.AudioContext||window.webkitAudioContext
+   ctx=new Audio()
+   const current=ctx
+   current.onstatechange=()=>{
+    if(ctx===current&&playing&&['suspended','interrupted'].includes(current.state)){
+     stop(false)
+     $('#soundStatus').textContent='设备中断了声音，点继续恢复静坐。'
+    }
+   }
    buses=sliders.map(()=>{const b=ctx.createGain();b.connect(ctx.destination);return b})
    mix()
    const noise=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),data=noise.getChannelData(0)
@@ -63,14 +72,14 @@
  function stop(reset,done=false){
    $('#still').classList.remove('burn')
    if(done&&phase!=='小憩')recordSit()
-   clearInterval(timer)
+   attempt++;start.disabled=false;clearInterval(timer)
    if(playing)remaining=Math.max(0,end-Date.now())
    playing=false
    if(reset||done){
-     if(ctx)ctx.close()
+     if(ctx){ctx.onstatechange=null;ctx.close().catch(()=>{})}
      ctx=null;minutes.disabled=false
      remaining=done?0:+minutes.value*60000
-   }else ctx?.suspend()
+   }else if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})
    start.textContent=reset||done?'开始静坐':'继续'
    $('#soundStatus').textContent=done?'静坐结束，慢慢睁开眼睛。':reset?'可混合六种声音，也可以全静音。':'已暂停'
    display()
@@ -78,12 +87,17 @@
  start.onclick=async()=>{
    if(playing){stop(false);return}
    if(!remaining)remaining=+minutes.value*60000
+   const token=++attempt
    start.disabled=true
    try{
      if(!ctx)setup()
      await ctx.resume()
+     if(token!==attempt)return
      $('#soundStatus').textContent='' + (phase||'静坐')+'中　·　自然呼吸'
-   }catch{$('#soundStatus').textContent='当前设备无法播放声音，计时仍可使用。'}
+   }catch{
+     if(token!==attempt)return
+     if(ctx){ctx.close().catch(()=>{});ctx=null}
+     $('#soundStatus').textContent='当前设备无法播放声音，计时仍可使用。'}
    start.disabled=false
    minutes.disabled=true;playing=true;start.textContent='暂停'
    end=Date.now()+remaining
@@ -99,12 +113,16 @@
        }
        return
      }
-     if(ctx&&Date.now()>=next){phrase();next=Date.now()+2800}
+     if(ctx&&ctx.state==='running'&&Date.now()>=next){phrase();next=Date.now()+2800}
      display()
    }
    timer=setInterval(tick,250);tick()
  }
  $('#resetTime').onclick=minutes.onchange=()=>{phase='';stop(true)}
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&playing){stop(false);$('#soundStatus').textContent='已切到后台，静坐暂停，返回后点继续。'}
+  else if(document.hidden&&start.disabled)stop(true)
+ })
  window.addEventListener('pagehide',()=>stop(true))
  mix();stop(true)
  const month=$('#stillMonth');month.value=today.slice(0,7)
