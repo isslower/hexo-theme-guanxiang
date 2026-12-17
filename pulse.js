@@ -1,7 +1,7 @@
 (()=>{
  const root=document.documentElement,all=s=>[...document.querySelectorAll(s)],path=location.pathname
  const btn=document.createElement('button')
- btn.id='backTop';btn.textContent='↑';btn.ariaLabel='回到顶部';btn.hidden=true;btn.onclick=()=>window.scrollTo(0,0);document.body.append(btn)
+ btn.id='backTop';gxIcon(btn,'up');btn.ariaLabel='回到顶部';btn.hidden=true;btn.onclick=()=>window.scrollTo(0,0);document.body.append(btn)
  const progress=document.createElement('div');progress.id='readLine';document.body.append(progress)
  const scroll=()=>{btn.hidden=scrollY<innerHeight;progress.style.width=Math.min(100,scrollY/Math.max(1,root.scrollHeight-innerHeight)*100)+'%'}
  window.addEventListener('scroll',scroll,{passive:true});scroll()

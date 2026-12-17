@@ -1,4 +1,10 @@
 const $ = s => document.querySelector(s)
+window.gxIcon=(el,name)=>{
+ const paths={sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19',moon:'M20.8 14.1A9 9 0 1 1 9.9 3.2 8 8 0 0 0 20.8 14.1Z',close:'M5 5l14 14M19 5L5 19',up:'M5 13l7-7 7 7M12 6v15M6 3h12',heart:'M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13Z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'}
+ el.innerHTML='<svg class="gxGlyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'
+}
+gxIcon($('#search'),'search')
+document.querySelectorAll('dialog button[aria-label^="关闭"]').forEach(el=>gxIcon(el,'close'))
 const catalog = window.gxCatalog
 const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'})
 const min='1901-01-01', max='2099-12-31'
@@ -19,7 +25,7 @@ function moonIcon(day){
 }
 function applyTheme(dark){
  document.documentElement.classList.toggle('night',dark)
- $('#theme').textContent=dark?'☀':'☾'
+ gxIcon($('#theme'),dark?'sun':'moon')
  $('#theme').ariaLabel=dark?'切换宣纸模式':'切换玄夜模式'
 }
 function syncTheme(){

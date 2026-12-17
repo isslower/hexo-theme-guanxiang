@@ -16,6 +16,7 @@
  const modal=document.createElement('dialog')
  modal.id='posterBox'
  modal.innerHTML='<form method="dialog"><button aria-label="关闭海报">×</button></form><img alt="海报预览"><a class="cta" download="观象.png">保存图片</a><button hidden>系统分享</button><p><small>也可以长按图片保存</small></p>'
+ gxIcon(modal.querySelector('button'),'close')
  document.body.append(modal)
  let objectURL
  const val=s=>$(s)?.textContent.trim()||''

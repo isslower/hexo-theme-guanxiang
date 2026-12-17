@@ -38,7 +38,7 @@
    function refresh(){
      for(const el of document.querySelectorAll('.swatches section')){
        const on=saved.includes(el.id),b=el.querySelector('.collect')
-       b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on)
+       if(!b.firstElementChild)gxIcon(b,'heart');b.setAttribute('aria-pressed',on)
        el.hidden=(only&&!on)||!el.textContent.toLowerCase().includes($('#findColor').value.trim().toLowerCase())
      }
      fav.textContent=only?'查看全部':'只看收藏'
