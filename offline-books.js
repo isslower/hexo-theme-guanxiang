@@ -33,9 +33,10 @@
    let count=0,bytes=0
    try{
     if(!navigator.serviceWorker.controller)await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,8000))])
-    await cache.add('/offline-books.js')
-    await cache.add('/codex.js')
-    for(const url of urls){
+    // Reader scripts are part of the active worker's versioned core.
+    const pending=urls.slice()
+    async function download(){while(pending.length){
+     const url=pending.shift()
      state.textContent='正在保存 '+count+' / '+urls.length
      const response=await fetch(url,{cache:'reload'})
      if(!response.ok||response.redirected||!(response.headers.get('content-type')||'').includes('text/html'))throw Error()
@@ -43,7 +44,9 @@
      if(!body.includes('rel="canonical" href="https://gx.dosbat.com'+url+'"'))throw Error()
      bytes+=new Blob([body]).size
      await cache.put(url,response);count++
-    }
+    }}
+    const results=await Promise.allSettled(Array.from({length:navigator.connection?.saveData?1:3},download))
+    if(results.some(r=>r.status==='rejected')||count!==urls.length)throw Error('incomplete')
     localStorage.setItem(key,JSON.stringify({...records(),[path]:{title:$('article h1').textContent,n:urls.length-1,bytes}}))
     state.textContent='已保存全书正文 · '+(urls.length-1)+' 篇';save.textContent='更新离线副本'
    }catch{state.textContent='保存中断，请联网并检查空间后重试。'}

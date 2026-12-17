@@ -58,6 +58,11 @@
   try{localStorage.setItem('gx.city',JSON.stringify({name:cities[+$('#city').value][0],lat,lon,custom}))}catch{}
   const observer=new A.Observer(lat,lon,0),start=new Date(date+'T00:00:00+08:00')
   const times=['Sun','Moon'].flatMap(body=>[1,-1].map(dir=>A.SearchRiseSet(body,observer,dir,start,1)?.date))
+  if(date===new Date(Date.now()+28800000).toISOString().slice(0,10))try{
+   if(times[0]&&times[1])localStorage.setItem('gx.sun',JSON.stringify([date,...times.slice(0,2).map(v=>local(v).slice(11,16))]))
+   else localStorage.removeItem('gx.sun')
+   syncTheme()
+  }catch{}
   const dur=Math.round((times[1]-times[0])/60000),fmt=t=>!Number.isFinite(t)||t<0?'跨日或无升落':Math.floor(t/60)+'时'+t%60+'分'
   const now=date===local(Date.now()).slice(0,10)?Date.now():+start+day/2
   const l=Solar.fromYmdHms(...date.split('-').map(Number),...local(now).slice(11,19).split(':').map(Number)).getLunar()

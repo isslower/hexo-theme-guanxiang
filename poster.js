@@ -1,7 +1,8 @@
 (()=>{
  const section=location.pathname.split('/')[1]
  const live=['tarot','lots','poem'].includes(section)&&$('#answer')
- const target=live||$('#leaf')||($('#detail')&&$('#daily'))||(['tarot','poem','lots','guandi','yuelao'].includes(section)&&$('article'))
+ const chapter=section==='library'&&$('article.reader')
+ const target=chapter||live||$('#leaf')||($('#detail')&&$('#daily'))||(['tarot','poem','lots','guandi','yuelao'].includes(section)&&$('article'))
  if(!target)return
  const line=document.createElement('div')
  line.className='posterLine'
@@ -22,6 +23,11 @@
  const val=s=>$(s)?.textContent.trim()||''
  const many=s=>[...document.querySelectorAll(s)].map(n=>n.textContent.trim())
  function material(){
+   if(chapter){
+    const title=document.title.replace(/ · 观象$/,'')
+    const lines=Array.from(chapter.querySelectorAll('.gxOriginal p')).map(p=>p.lastChild.textContent.trim()).join('')
+    return [title,[lines.slice(0,105)+(lines.length>105?'…':''),'','观象典籍书院 · 原文节选']]
+   }
    if(section==='huangli')return [date,[val('.date b'),val('.stems'),...many('.luck')]]
    if(section==='leaf')return [val('#leaf h1'),[val('#poet'),...val('#poetry').split('\n'),'',val('#saying'),val('#origin'),val('#leafDate')]]
    if(live){
@@ -41,7 +47,7 @@
    const [title,lines]=material()
    const canvas=document.createElement('canvas'),w=1080,h=section==='leaf'?1920:1536
    canvas.width=w;canvas.height=h
-   const c=canvas.getContext('2d'),[bg,logo]=await Promise.all([image('/lake.webp'),image('/logo.svg')])
+   const c=canvas.getContext('2d'),[bg,logo]=await Promise.all([image(chapter?'/medium/zen/'+(Number(location.pathname.split('/')[3])%30+1)+'.webp':'/lake.webp'),image('/logo.svg')])
    c.fillStyle='#faf6e9';c.fillRect(0,0,w,h)
    const scale=Math.max(w/bg.width,h*.5/bg.height)
    c.drawImage(bg,w-bg.width*scale,h-bg.height*scale,bg.width*scale,bg.height*scale)

@@ -1,7 +1,10 @@
 (()=>{
  const compact=s=>s.toLowerCase().replace(/[一-鿿]/g,c=>window.gxSimplify[c]||c).replace(/[^\p{L}\p{N}]/gu,'')
  const corrections={'周异':'周易','黄厉':'黄历','皇历':'黄历','塔罗排':'塔罗','星坐':'星座','山海精':'山海经','愚者':'愚人','斗栱':'斗拱','靑龍':'青龙','龍':'龙','應龍':'应龙','東至':'冬至','东至':'冬至','占卜牌':'塔罗','四柱':'八字','斗拱':'古建筑构件','青龙':'角木蛟'}
- const query=v=>corrections[compact(v)]||compact(v)
+ const query=v=>{
+  const word=compact(v.normalize('NFKC'))
+  return corrections[word]||word.replace(/黃歷|黄曆|黄厉|皇历/g,'黄历').replace(/塔罗排/g,'塔罗牌').replace(/周异/g,'周易').replace(/山海精/g,'山海经').replace(/道德径/g,'道德经').replace(/紫薇斗数/g,'紫微斗数')
+ }
  const extra=[
  ['九题合读 · 万物之间','/connections/','应龙 冬至 青龙 斗拱 月色 女娲 塔罗 复卦'],
  ['搬家 · 入宅择日','/calendar/?yi=入宅','移徙 搬迁 搬家 乔迁 banjia'],
@@ -98,6 +101,28 @@
    if(items.length>shown){let b=document.createElement('button');b.textContent='显示更多 ›';b.onclick=()=>{b.remove();more()};results.append(b)}
   }
   more()
+  if(!items.length&&q.length>=3&&q.length<=16){
+   const suggestions=new Set()
+   const near=(x,y)=>{
+    if(Math.abs(x.length-y.length)>1)return false
+    if(x.length>y.length)return near(y,x)
+    let i=0
+    while(i<x.length&&x[i]===y[i])i++
+    if(i===x.length)return true
+    return x.slice(i+Number(x.length===y.length))===y.slice(i+1)||
+      (x[i]===y[i+1]&&x[i+1]===y[i]&&x.slice(i+2)===y.slice(i+2))
+   }
+   for(const [title,path,,py] of entries){
+    if(s&&!path.startsWith('/'+s+'/'))continue
+    const label=title.split(' · ')[0]
+    if(near(q,compact(label))||(py&&near(q,py)))suggestions.add(label)
+    if(suggestions.size===4)break
+   }
+   for(const label of suggestions){
+    const btn=document.createElement('button');btn.textContent='试试「'+label+'」'
+    btn.onclick=()=>{field.value=label;field.oninput()};results.append(btn)
+   }
+  }
   if(!items.length&&q){
    const blank=document.createElement('div');blank.className='gxBlank'
    blank.textContent='未找到匹配内容，试试缩短关键词或切换范围。';results.append(blank)

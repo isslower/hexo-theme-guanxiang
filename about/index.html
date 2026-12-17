@@ -18,9 +18,9 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/gx-61c2b830242893.js"></script>
-<link rel="stylesheet" href="/gx-6dbe4968973ad1.css">
-<script defer src="/gx-e260aa516c4905.js"></script>
+<script defer src="/gx-9dcdc1f7d97c44.js"></script>
+<link rel="stylesheet" href="/gx-dcc0388c58663b.css">
+<script defer src="/gx-98c07d5dad4e36.js"></script>
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"关于观象","url":"https://gx.dosbat.com/about/","image":"https://gx.dosbat.com/covers/a8c31af1a015226d2789.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"关于观象","item":"https://gx.dosbat.com/about/"}]}]}</script></head>
 <body data-route="about/index.html">
@@ -56,6 +56,13 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <h2>隐私与设备</h2><p>观象无需账号。生日、抽牌、梦境关键词在浏览器内处理，本站没有收集这些输入的接口。主题、阅读偏好与静心计数保存在本机。页面请求和网址可能出现在静态托管平台的访问日志中。分享前请检查海报内容。</p>
 <h2 id="offline">离线阅读与安装</h2><p>联网打开后会缓存首页、常用工具和浏览过的页面。新章节、图片和搜索索引需先联网加载。浏览器可回收缓存。联网重访会更新内容，关闭全部观象标签再打开即可启用新版。</p>
 <p>在支持的浏览器菜单选择「安装应用」或「添加到主屏幕」。iPhone 可在 Safari 分享菜单中添加。要清除阅读偏好、计数和离线内容，可在浏览器的网站设置里清除此站数据。</p>
+<section id="dataVault"><h2>本机数据备份</h2>
+<p>带走书签、摘抄、阅读位置、生日与纪念日、静心记录、占卜记录和浏览偏好。备份在本机加密，不含网站文件和离线书籍。换设备后请重新下载书籍。</p>
+<label>备份口令　<input id="vaultPass" type="password" autocomplete="off" minlength="8" maxlength="128" placeholder="至少 8 位"></label>
+<p><small>请自行保存口令，本站无法找回。仅导入自己的备份。</small></p>
+<div class="dateActions"><button id="vaultSave" class="cta">下载加密备份</button><label>选择备份文件 <input type="file" accept=".json" id="vaultFile"></label><button id="vaultRead">预览备份</button></div>
+<div id="vaultPlan" hidden><p></p><label><input type="checkbox" id="vaultReplace"> 用备份覆盖冲突项</label>　<button id="vaultApply">确认恢复</button></div>
+<p role="status" id="vaultStatus"></p></section><script defer src="/vault.js"></script>
 <p id="cacheState" role="status"></p><button id="installApp" hidden>安装观象</button>
 <p>繁简转换使用 <a href="/opencc-license.txt">OpenCC JS</a>，仅供辅助阅读，古字及人名请对照底本。</p></article>
 
@@ -83,7 +90,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   </div>
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
-  <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a></div>
+  <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a><a href="/about/#dataVault">本机备份</a></div>
   <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>

@@ -4,7 +4,7 @@
  const get=k=>{try{return JSON.parse(localStorage.getItem('gx.'+k))}catch{return null}}
  const set=(k,v)=>{try{localStorage.setItem('gx.'+k,JSON.stringify(v))}catch{}}
  const dialog=document.createElement('dialog');dialog.id='gxPrefs'
- dialog.innerHTML='<button aria-label="关闭">关闭</button><h2>显示与导航</h2><p>自动明暗使用首页计算的北京日出日落，无当日记录时采用 6 时与 18 时。</p><button id="resetTheme">恢复自动明暗</button><div id="arrange"></div>'
+ dialog.innerHTML='<button aria-label="关闭">关闭</button><h2>显示与导航</h2><p>自动明暗使用首页计算的所选城市日出日落，无当日记录时采用 6 时与 18 时。</p><button id="resetTheme">恢复自动明暗</button><div id="arrange"></div>'
  document.body.append(dialog)
  dialog.querySelector('button').onclick=()=>dialog.close()
  $('#resetTheme').onclick=()=>{$('#autoMode').click();dialog.close()}

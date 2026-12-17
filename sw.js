@@ -1,48 +1,114 @@
-const version='guanxiang-mxrnhk89'
-const core=['/','/offline.html','/about/','/almanac/','/divination/','/tarot/','/topics/','/zen/','/wiki/','/gallery/','/geography/','/heritage/','/yearlight.js','/codex.js','/kin.js','/geography.js','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
+const version='guanxiang-mxroo9no'
+const core=['/','/offline.html','/about/','/almanac/','/divination/','/tarot/','/topics/','/zen/','/wiki/','/gallery/','/geography/','/heritage/','/yearlight.js','/vault.js','/codex.js','/kin.js','/geography.js','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
 ...['spring','pulse','refine','visual','style','topics','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
 ...['spring','frequent','study','planner','catalog','shelf','finish','offline-books','pulse','astro','orbit','refine','visual','app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
 // Production bundles supersede individual source files. Hexo preview uses originals.
-const assets={"removed":["/garden.css","/topics.css","/style.css","/oracle.css","/channels.css","/nature.css","/depth.css","/visual.css","/refine.css","/pulse.css","/spring.css","/catalog.js","/app.js","/reading.js","/poster.js","/nature.js","/visual.js","/refine.js","/pulse.js","/shelf.js","/finish.js","/spring.js","/seasons.webp"],"manifest":["/season-0.webp","/season-tile-0.webp","/season-1.webp","/season-tile-1.webp","/season-2.webp","/season-tile-2.webp","/season-3.webp","/season-tile-3.webp","/snow-small.webp","/gx-42966d394913d0.css","/gx-6dbe4968973ad1.css","/gx-61c2b830242893.js","/gx-e260aa516c4905.js","/brush.woff2","/oracle.js","/quiet.css","/quiet.js","/channels.js"]}
+const assets={"removed":["/garden.css","/topics.css","/style.css","/oracle.css","/channels.css","/nature.css","/depth.css","/visual.css","/refine.css","/pulse.css","/spring.css","/catalog.js","/app.js","/reading.js","/nature.js","/visual.js","/refine.js","/pulse.js","/shelf.js","/finish.js","/spring.js","/seasons.webp","/lake.webp","/snow.webp","/today.js"],"manifest":["/snow-small.webp","/gx-42966d394913d0.css","/gx-dcc0388c58663b.css","/gx-9dcdc1f7d97c44.js","/gx-98c07d5dad4e36.js","/brush.woff2","/oracle.js","/quiet.css","/quiet.js","/channels.js","/daily-86adfa13882c4b.js","/daily-dca037fa468471.js"],"revisions":{"/app.js":"a547609f30b01c240a2a","/apple-touch-icon.png":"90c6ad57bc0bdca383fb","/arts.js":"00b27e337023e5db2a8c","/astro.js":"507c9a0c01e3899076a6","/brush.woff2":"ab78bafb087e1c2c0bb7","/catalog.js":"00ac9755330fd3239b98","/celeste.css":"6a4020be271cb786edd7","/change.js":"1ed42c0c4a69a4a496ed","/channels.css":"a624b69264814858f411","/channels.js":"3a2f0003d8a5edddea90","/codex.js":"2f940c1cd463f8a91b17","/cycles.js":"122249329d8538f21ee8","/daily-86adfa13882c4b.js":"86adfa13882c4b9433ae","/daily-dca037fa468471.js":"dca037fa468471ce2f94","/daybook.css":"328b4c5aa72276b9a085","/daybook.js":"41130909bfcda61a596d","/depth.css":"e60101da8b66ed02de12","/depth.js":"8acccd82c1e6fa9bc794","/explore.js":"54a17e2548c36ae56940","/favicon.svg":"245459de7e21e9583457","/finish.js":"43e5d1e08f44f7691e8c","/fly-data.js":"c6204e8e45d8c82739aa","/frequent.js":"ff73aaa82a802d5fb78c","/garden.css":"ee9d674a72d375dcf29c","/garden.js":"6f6f8fa3ea584d5ab58a","/geography.js":"9bbca72e48d89eaa2c75","/gx-42966d394913d0.css":"42966d394913d0384984","/gx-98c07d5dad4e36.js":"98c07d5dad4e367cb764","/gx-9dcdc1f7d97c44.js":"9dcdc1f7d97c44d9330d","/gx-dcc0388c58663b.css":"dcc0388c58663bf66e0c","/icon192.png":"5f11516d287c33dd1aec","/icon512.png":"8f9a78a117e1b2652770","/install.js":"be87267bc36b3883d23d","/kangxi.js":"181788317f570d7b8439","/kin.js":"2f1c72914456c9a41b34","/lake.webp":"8a1d715f2f2ea559a99f","/lenormand.js":"bb0e05c2d97cc103432c","/logo-mono.svg":"3a834d1cec1a8a44cf32","/logo-night.svg":"abfde7154b6e945b55ca","/logo-seal.svg":"ce6e36bcd5533b1169de","/logo-stack.svg":"38b74330789469d4ca6b","/logo.svg":"e5d2c111ea6b0eb8e61f","/lunar.js":"8deb9fff773cb0b3a54b","/mark.svg":"cfe2d2e0b0f14ffe3dfc","/natal.js":"37a9ca4dd13f810a0c70","/nature.css":"f13235a249a39791f447","/nature.js":"7c1f3b7c26dc31488a3e","/offline-books.js":"2a2fb2f930f6f9eda83e","/opencc.js":"6f8dc5cf43d72930a044","/oracle.css":"8eb5c27cbbf0edd056af","/oracle.js":"39f1927b11fe1a9f4ed7","/orbit.js":"2c4b85285509506d2fb0","/planner.js":"421cb0c4a2542482f27f","/poster.js":"030f3bad55ff8908f96c","/pronounce.js":"599a065bb66f03fb169a","/pulse.css":"42f2cdfac030a2ba8097","/pulse.js":"98c49ba60c77c15a2e2e","/qimen-engine.js":"d28e95d6353dfe893b6f","/quiet.css":"e9e6db0d5c13310cc397","/quiet.js":"8176477c688228cf8c8a","/reading.js":"b20063ec662c182cba05","/refine.css":"f8a74575299571c7a575","/refine.js":"4b98e57241c3463ade3a","/season-0.webp":"969ea530a98475ea36e7","/season-1.webp":"342d9da2b695322d65a3","/season-2.webp":"fefaf741bf1295a14371","/season-3.webp":"80efbb19b43a1d853229","/season-mobile-0.webp":"279f7fb1a2772b3cb6fd","/season-mobile-1.webp":"8dd0f82a43ad3965f6d8","/season-mobile-2.webp":"3efd3166f327d6e7cf77","/season-mobile-3.webp":"57fa7683f178d4a2b560","/season-tile-0.webp":"ab05e1654524f203faa5","/season-tile-1.webp":"aa55327fe1903e9a7075","/season-tile-2.webp":"a209fc53505b2ea40eb7","/season-tile-3.webp":"f40f7d3da5c82168350a","/seasons.webp":"58d16bee1d996c636ebb","/shelf.js":"c51b7ecacb0e87806837","/snow-small.webp":"80ec82ee3787796ce1c9","/snow.webp":"1eb1ab4da12d94d5cecd","/sounds.js":"c33f0e2885f517e2aa5b","/spring.css":"d77af8cfe6a0741fc5b9","/spring.js":"bf14f2ed334fb492ddb2","/stamp.js":"f6ec550e9671d1e0f03c","/studio.js":"d873e83d3c13ac68d2d9","/study.js":"b796fb2f5a8792d8f591","/style.css":"91ebaa4f1e36c45eedac","/today.js":"8f4344c0f450f0a31c90","/topics.css":"3f5591bb5ce18ffe0daf","/topics.js":"71d2729d7ef45e81da67","/vault.js":"e7f8e415aa06f17217fc","/visual.css":"ee90bf54e6d692df0a93","/visual.js":"576f30a906f851b72659","/yearlight.js":"61b994e54288a66b6d96","/ziwei-engine.js":"cc2dd7a663f2a9656bb5"}}
 const offline=assets?core.filter(path=>!assets.removed.includes(path)).concat(assets.manifest):core
-self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(offline))))
+const coreSet=new Set(offline)
+const runtime=version+'-visits'
+const immutable=/^\/gx-[a-f0-9]{14}\.(js|css)$/
+const meta='/__gx_manifest__'
+const maxVisits=150
+async function install(){
+ const cache=await caches.open(version)
+ const ids=await caches.keys()
+ const previous=ids.find(n=>/^guanxiang-[a-z0-9]+$/.test(n)&&n!==version)
+ const old=previous&&await caches.open(previous)
+ const known=old&&await old.match(meta)
+ const hashes=known?await known.json():{}
+ const revisions=assets?.revisions||{}
+ // Limit competition with the page that triggered registration.
+ const jobs=[...coreSet]
+ async function take(){
+  while(jobs.length){
+   const path=jobs.shift()
+   if(old&&(immutable.test(path)||(hashes[path]&&hashes[path]===revisions[path]))){
+    const hit=await old.match(path)
+    if(hit){await cache.put(path,hit);continue}
+   }
+   const res=await fetch(path,{cache:'no-cache'})
+   if(!res.ok||res.redirected)throw Error('Missing offline resource '+path)
+   await cache.put(path,res)
+  }
+ }
+ try{
+  await Promise.all(Array.from({length:4},take))
+  await cache.put(meta,new Response(JSON.stringify(revisions)))
+ }catch(error){await caches.delete(version);throw error}
+}
+self.addEventListener('install',e=>e.waitUntil(install()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const name of await caches.keys())if(name.startsWith('guanxiang-')&&name!==version)await caches.delete(name)
+ for(const name of await caches.keys())if(name.startsWith('guanxiang-')&&name!==version&&name!==runtime)await caches.delete(name)
+ if(self.registration.navigationPreload)await self.registration.navigationPreload.enable().catch(()=>{})
  await self.clients.claim()
 })()))
+let queue=Promise.resolve()
+function saveVisit(key,response){
+ if(!response.ok||response.status!==200||response.redirected||/^\/(covers|editions|art)\//.test(key)||/no-store/i.test(response.headers.get('cache-control')||''))return
+ const copy=response.clone()
+ queue=queue.then(async()=>{
+  const cache=await caches.open(runtime)
+  await cache.put(key,copy)
+  const keys=await cache.keys()
+  if(keys.length>maxVisits)await Promise.all(keys.slice(0,keys.length-maxVisits+10).map(k=>cache.delete(k)))
+ }).catch(()=>{})
+ return queue
+}
+// A saved chapter may refer to bundles from a previous deployment.
+async function bookPage(key){
+ const saved=await caches.match(key,{cacheName:'gx-books'})
+ if(!saved||!assets||!key.endsWith('/'))return saved
+ const bundles=assets.manifest.filter(p=>immutable.test(p))
+ const groups={css:bundles.filter(p=>p.endsWith('.css')),js:bundles.filter(p=>p.endsWith('.js'))}
+ const html=(await saved.text()).replace(/((?:src|href)=")\/gx-[a-f0-9]{14}\.(js|css)"/g,(all,prefix,type)=>{
+  const file=groups[type].shift()
+  return file?prefix+file+'"':all
+ })
+ return new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}})
+}
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url)
- if(req.method!=='GET'||u.origin!==location.origin||u.pathname==='/sw.js'||req.headers.has('range'))return
- let write=Promise.resolve()
- const responseTask=(async()=>{
-   const cache=await caches.open(version)
-   if(!u.search&&req.cache!=='reload'&&req.cache!=='no-cache'&&(/^\/gx-[a-f0-9]{14}\.(js|css)$/.test(u.pathname)||/\.(webp|woff2)$/.test(u.pathname)||/^\/(kangxi|pronounce|opencc|astro|lunar|ziwei-engine|qimen-engine|fly-data)\.js$/.test(u.pathname))){
-     const hit=await cache.match(req)
-     if(hit)return hit
+ if(req.method!=='GET'||u.origin!==location.origin||u.pathname==='/sw.js'||req.headers.has('range')||req.cache==='no-store')return
+ const nav=req.mode==='navigate',key=u.pathname.replace(/index\.html$/,'')
+ const fresh=req.cache==='reload'||req.cache==='no-cache'
+ const staticFile=!nav&&!u.search&&(/\.(webp|woff2|png|svg|css|js)$/.test(key)||/^\/(tides\/\w+|lookup|search-[\w-]+)\.json$/.test(key))
+ let write
+ const task=(async()=>{
+  const core=await caches.open(version)
+  const cached=async()=>await core.match(key)||await caches.match(key,{cacheName:runtime})
+  if(staticFile&&!fresh){
+   const hit=await cached()
+   if(hit)return hit
+  }
+  try{
+   const response=(nav&&await event.preloadResponse)||await fetch(req)
+   if(response.status>=500)throw Error('server')
+   if(response.status===200&&!response.redirected&&(nav||staticFile)){
+    if(coreSet.has(key)){
+     if(!nav||!u.search)write=core.put(key,response.clone()).catch(()=>{})
+    }else if(!fresh||!key.startsWith('/library/'))write=saveVisit(key,response)
    }
-   const key=u.pathname.replace(/index\.html$/,'')
-   try{
-     const response=await fetch(req)
-     if(!response.ok&&response.status>=500)throw Error('server')
-     if(response.ok&&!response.redirected&&!key.startsWith('/covers/'))write=cache.put(key,response.clone()).catch(()=>{})
-     return response
-   }catch{
-     return (await caches.match(key,{cacheName:'gx-books'}))||(await cache.match(key))||(req.mode==='navigate'?await cache.match('/offline.html'):Response.error())
+   return response
+  }catch{
+   if(nav&&key.startsWith('/library/')){
+    const saved=await bookPage(key)
+    if(saved)return saved
    }
+   return await cached()||(nav?await core.match('/offline.html'):Response.error())
+  }
  })()
- event.respondWith(responseTask)
- // Store asynchronously while the response streams to the page.
- event.waitUntil(responseTask.then(()=>write,()=>{}))
+ event.respondWith(task)
+ event.waitUntil(task.then(()=>write,()=>{}))
 })
-
 self.addEventListener('message',event=>{
  if(event.data?.type==='activate'){event.waitUntil(self.skipWaiting());return}
- if(event.data?.type!=='remember')return
+ if(event.data?.type!=='remember'||!Array.isArray(event.data.urls))return
  event.waitUntil((async()=>{
-   const cache=await caches.open(version)
-   for(const path of new Set(event.data.urls)){
-     if(!/^\/(?!\/)/.test(path)||new URL(path,location.origin).origin!==location.origin||path==='/sw.js')continue
-     if(!await cache.match(path))try{await cache.add(path)}catch{}
-   }
+  const cache=await caches.open(runtime)
+  for(const path of new Set(event.data.urls)){
+   if(!/^\/(?!\/)[\w./-]+$/.test(path)||path.includes('..')||path==='/sw.js'||coreSet.has(path)||/^\/(art|editions|covers)\//.test(path))continue
+   if(!await cache.match(path))try{await saveVisit(path,await fetch(path,{cache:'force-cache'}))}catch{}
+  }
  })())
 })

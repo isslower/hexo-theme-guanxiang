@@ -130,11 +130,15 @@
   waiting.forEach(el=>observer.observe(el))
  }else waiting.forEach(el=>el.classList.remove('gxWaitingArt'))
  const names='松声 远寺 听雪 泛舟 寒江 晚照 山门 疏影 一苇 孤峰 月渡 林深 石径 云起 水镜 静岸 寻梅 烟岚 薄暮 秋汀 晨钟 澄怀 归帆 晴岫 霁色 潭心 溪桥 雁回 翠微 空山'.split(' ')
- const i=Math.floor(Date.parse(today)/86400000)%names.length
- pick.querySelector('em').textContent=['云深山更远，松静水初平','人闲听远寺，钟过半溪云','风入千山静，舟随一水长','一径穿林去，归来衣上云','月落溪桥外，烟生古渡头'][i%5]+'　· 观象题'
- pick.href+='#plate-'+(i+1)
- pick.querySelector('img').src='/thumb/zen/'+(i+1)+'.webp'
- pick.querySelector('strong').textContent=names[i]
+ const lines='松声落满径，风自岭头来|人闲听远寺，钟过半溪云|灯前书半卷，忽听竹枝低|轻舟随水转，山色入篷来|寒江收暮雪，一鸟下空汀|夕阳沿岸走，照遍打鱼人|山门开半扇，留与白云归|一枝横纸上，窗外月初升|苇叶随波去，春潮过石矶|四山都入暮，一峰犹带明|月落溪桥外，烟生古渡头|一径穿林去，归来衣上云|苔色深和浅，曾留几处痕|石上坐忘久，云从袖底生|小鱼翻水镜，摇碎半天青|无人惊宿鹭，岸柳自垂丝|隔溪闻暗香，踏雪不知远|山色分深浅，烟岚过几重|远村灯一点，已是晚归时|秋水连天碧，汀洲半是芦|一声穿晓雾，万木有回音|洗砚临清水，浮尘逐墨消|风送归帆近，潮平见故乡|雨收山骨秀，晴色满前川|檐滴声犹在，天光到竹间|潭深藏月影，石静听泉流|溪桥横两岸，花影自东西|长空留一字，寄与故园人|遥山青欲滴，岚气入衣襟|空山容我坐，松子落棋盘'.split('|')
+ function painting(){
+  const i=(Math.floor(Date.parse(date)/86400000)%names.length+names.length)%names.length
+  pick.querySelector('em').textContent=lines[i]+'　· 观象题'
+  pick.href='/gallery/zen/#plate-'+(i+1)
+  pick.querySelector('img').src='/thumb/zen/'+(i+1)+'.webp'
+  pick.querySelector('strong').textContent=names[i]
+ }
+ painting();window.addEventListener('gx-day',painting)
 })()
 
 ;(()=>{
@@ -153,7 +157,11 @@
  for(const key of recent.slice(0,6))if(Object.hasOwn(tools,key))link(nav,'/'+key+'/',tools[key])
  if(nav.childElementCount){nav.prepend('最近使用');nav.hidden=false}
  const saved=read('gx.progress.v1').find(v=>/^\/library\/[a-z]+\/\d+\/#para-\d+$/.test(v.href)&&!read('gx.completed')[v.href.split('#')[0]])
- if(saved)link($('#gxResume'),saved.href,'继续阅读　'+saved.title+' ›')
+ if(saved){
+  const resume=$('#gxResume')
+  link(resume,saved.href,'继续阅读　'+saved.title+' ›')
+  $('#gxRecent').after(resume)
+ }
  const box=$('#dailyReading'),[books,poems,idioms]=JSON.parse(box.dataset.titles)
  function draw(){
   const n=Math.floor(Date.parse(date)/864e5)+73000

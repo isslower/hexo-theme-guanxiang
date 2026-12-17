@@ -70,6 +70,38 @@
   hero.querySelector('[data-step="1"]').click()
  }
  nav.append(tear)
+ const horizon=document.createElement('details')
+ horizon.id='gxHorizon'
+ horizon.innerHTML='<summary>未来七天 · 日照变化</summary><small>北京时间，按所选城市估算。日长变化与前一天比较。</small><div></div>'
+ $('#ephem').after(horizon)
+ function sunlight(){
+  if(!horizon.open||!window.gxObservation)return
+  const {name,lat,lon}=window.gxObservation,o=new Astro.Observer(lat,lon,0)
+  const grid=horizon.querySelector('div')
+  grid.replaceChildren()
+  horizon.querySelector('summary').textContent=name+' · 七日日照'
+  let previous
+  for(let i=-1;i<7;i++){
+   const s=plus(date,i)
+   if(!valid(s))continue
+   const start=new Date(s+'T00:00:00+08:00')
+   const [up,down]=[1,-1].map(d=>Astro.SearchRiseSet('Sun',o,d,start,1)?.date)
+   const minutes=down>up?Math.round((down-up)/60000):null
+   if(i>=0){
+    const row=document.createElement('a');row.href='/huangli/?date='+s+'#ephemeris'
+    const diff=minutes&&previous?minutes-previous:null
+    const time=t=>t?new Date(+t+28800000).toISOString().slice(11,16):'—'
+    for(const val of [s.slice(5),time(up)+' – '+time(down),minutes?Math.floor(minutes/60)+'时'+minutes%60+'分':'跨日或无升落',diff===null?'—':(diff>0?'+':'')+diff+'分']){
+     const span=document.createElement('span');span.textContent=val;row.append(span)
+    }
+    grid.append(row)
+   }
+   previous=minutes
+  }
+ }
+ horizon.ontoggle=sunlight
+ for(const k of ['city','lat','lon'])$('#'+k).addEventListener('change',sunlight)
+ window.addEventListener('gx-day',sunlight)
  const week=choose.cloneNode(true);week.ariaLabel='一周事项'
  const hint=document.createElement('p')
  $('#seven h2').after(week,hint)

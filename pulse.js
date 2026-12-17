@@ -71,10 +71,20 @@
    const l=lunar(date)
    $('#nowStrip').innerHTML='<a href="/huangli/?date='+date+'">'+(date===today?'此刻 · '+names[period()]+'时':l.getDayInGanZhi()+'日')+'</a><a href="/jieqi/">'+l.getPrevJieQi(true).getName()+' · '+l.getWuHou()+' · '+l.getYueXiang()+'</a><a href="/huangli/?date='+date+'#signDay">保存日签 ›</a>'
    if(window.Astro){
-    const o=new Astro.Observer(39.904,116.407,0),start=new Date(date+'T00:00:00+08:00')
-    const times=[1,-1].map(d=>new Date(+Astro.SearchRiseSet('Sun',o,d,start,1).date+28800000).toISOString().slice(11,16))
-    if(date===today)try{localStorage.setItem('gx.sun',JSON.stringify([date,...times]));syncTheme()}catch{}
-    $('#nowStrip').insertAdjacentHTML('beforeend','<a href="/huangli/?date='+date+'#ephemeris">北京 · 日出 '+times[0]+'　日落 '+times[1]+'</a>')
+    let city={name:'北京',lat:39.904,lon:116.407}
+    try{
+     const saved=JSON.parse(localStorage.getItem('gx.city'))
+     if(saved&&Number.isFinite(saved.lat)&&Number.isFinite(saved.lon)&&Math.abs(saved.lat)<=90&&Math.abs(saved.lon)<=180)city=saved
+    }catch{}
+    const o=new Astro.Observer(city.lat,city.lon,0),start=new Date(date+'T00:00:00+08:00')
+    const times=[1,-1].map(d=>{
+     const t=Astro.SearchRiseSet('Sun',o,d,start,1)?.date
+     return t?new Date(+t+28800000).toISOString().slice(11,16):'—'
+    })
+    if(date===today&&times.every(t=>t!=='—'))try{localStorage.setItem('gx.sun',JSON.stringify([date,...times]));syncTheme()}catch{}
+    const sun=document.createElement('a')
+    sun.href='/huangli/?date='+date+'#ephemeris';sun.textContent=city.name+' · 日出 '+times[0]+'　日落 '+times[1]
+    $('#nowStrip').append(sun)
    }
    document.querySelectorAll('.quick a').forEach(a=>{if(['huangli','calendar'].includes(a.pathname.split('/')[1]))a.search='?date='+date})
   }
@@ -85,6 +95,8 @@
   }
   if(document.readyState==='complete')loadSun()
   else window.addEventListener('load',loadSun,{once:true})
+  window.addEventListener('storage',e=>{if(e.key==='gx.city')home()})
+  window.addEventListener('pageshow',e=>{if(e.persisted)home()})
   home();setInterval(home,60000);window.addEventListener('gx-day',home);return
  }
  if(!$('#dateDesk'))return
