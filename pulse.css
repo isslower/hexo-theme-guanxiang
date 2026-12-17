@@ -170,21 +170,47 @@ html:not(.night) .quick a{color:var(--seasonInk,var(--pine))}
 .gxGlyph,.dock svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 svg.gxGlyph{display:inline-block;width:21px;height:21px;vertical-align:middle;pointer-events:none}
 .collect[aria-pressed=true] .gxGlyph{fill:currentColor}
+header .brand{position:relative;flex:none}
+header .brand:before{content:"";position:absolute;inset:0;background:url(/logo.svg) center/contain no-repeat;clip-path:inset(0 66% 0 0)}
+.night header .brand:before{background-image:url(/logo-night.svg)}
+header .brand img{clip-path:inset(0 0 0 35%);transform:translateY(-15%)}
+header .gxMotto{position:absolute;top:83%;left:37%;white-space:nowrap;font:500 10px/1.2 var(--song);letter-spacing:0;color:var(--pine)}
+@media(max-width:680px){header .gxMotto{font-size:9px;left:33%;top:82%}}
 .geoBook,#lineage,.geoMap{min-width:0;max-width:100%}
 .geoBook,#lineage{margin:2rem auto;max-width:min(100%,960px)}
-.geoMap{overflow:auto;max-height:460px;background:linear-gradient(35deg,#65938312,transparent),radial-gradient(#8883 1px,transparent 1px) 0 0/24px 24px;border:1px solid #92866b55;border-radius:14px;margin:1rem auto}
-.geoMap svg{display:block;margin:auto;max-width:none;flex:none;font-size:14px}
+.geoMap{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--pine) 35%,transparent) transparent;overflow:auto;max-height:460px;background:linear-gradient(35deg,#65938312,transparent),radial-gradient(#8883 1px,transparent 1px) 0 0/24px 24px;border:1px solid #92866b55;border-radius:14px;margin:1rem auto}
+.geoMap svg{stroke:none;display:block;margin:auto;max-width:none;flex:none;font-size:14px}
 .geoMap g{cursor:pointer;fill:#295e53}
-.geoMap g:is(.active,:hover,:focus){fill:var(--red)}
+.geoMap g:is(.active,:hover,:focus-visible){fill:#ac402e}
+.geoMap text{letter-spacing:0;stroke:none}
+#landMap polyline{stroke:var(--pine);stroke-width:1.3;opacity:.52}
+#landMap .stopNumber{font:600 14px Arial,sans-serif;fill:#fff}
+#landMap .stopName{font:500 15px var(--song);fill:var(--ink);stroke:#fbfaf4;stroke-width:4;paint-order:stroke}
+.night #landMap .stopName{stroke:#18242b}
+#landMap g:is(.active,:hover,:focus-visible) .stopName{fill:var(--red);font-weight:600}
+#landMap g.active circle{filter:drop-shadow(0 0 5px #b2683440)}
+.geoMap g:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
 .geoMap g.active rect,.geoMap g.active circle{stroke:#bd965f;stroke-width:3}
-#geoHits,#kinCards,#geoList{display:flex;flex-wrap:wrap;gap:.55em;align-items:center;max-height:17rem;overflow:auto}
+#geoHits,#kinCards{display:flex;flex-wrap:wrap;gap:.55em;align-items:center;max-height:17rem;overflow:auto}
 #kinCards button,#geoHits button,#geoList button{white-space:normal;text-align:left;line-height:1.7;height:auto}
-#geoList button[aria-pressed=true]{color:white;background:var(--red)}
+#geoList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:19rem;overflow:auto;scrollbar-width:thin}
+#geoList button,.geoPager button{border:1px solid var(--rule);border-radius:8px;min-height:42px;color:var(--pine);font-size:15px;padding:6px 10px}
+#geoList button{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+#geoList span,#geoCount{font:500 13px/1.5 Arial,sans-serif;color:var(--muted);letter-spacing:.03em}
+#geoList button:hover,.geoPager button:enabled:hover{border-color:var(--pine);background:color-mix(in srgb,var(--pine) 7%,transparent)}
+#geoList button[aria-pressed=true]{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent);font-weight:600}
+#geoList button[aria-pressed=true] span{color:inherit}
+.geoPager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:center}
+.geoPager button:disabled{opacity:.4;cursor:default}
+#geoCount{display:block}
+#geoTitle{font-size:18px;font-weight:600}
+.geoIndexTitle{font-size:16px;letter-spacing:.1em;margin:1.4rem 0 .75rem;border-top:1px solid var(--rule);padding-top:1rem}
+#geoLink{font-size:15px}
+@media(max-width:790px){#geoList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.geoPager button{padding:4px 7px;font-size:14px}#geoTitle{font-size:16px}#geoList{grid-template-columns:repeat(2,minmax(0,1fr))}#geoList button{padding:6px;gap:6px;font-size:14px}}
 .geoBook .hallFind,#lineage .hallFind{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:1em 0}
 .geoBook select,.geoBook input,#kinWho{min-width:0;max-width:100%;flex:1 1 12rem}
-#geoTitle{flex:1;min-width:6rem}
 #geoText{line-height:2}
-#geoList{margin-top:1.5rem}
 .verseNotes{border-block:1px solid #94826355;padding:1rem 0;margin-block:2rem}
 .verseNotes h2{color:var(--red);font-size:1.05em;letter-spacing:.12em;margin:.5em 0}
 .verseNotes summary{cursor:pointer;color:var(--pine)}
