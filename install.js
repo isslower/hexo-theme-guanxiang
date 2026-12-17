@@ -25,6 +25,20 @@
      })
      await navigator.serviceWorker.ready
      status('常用页面已可离线使用。')
+     const info=document.getElementById('cacheState')
+     if(info&&window.caches){
+      const inspect=document.createElement('button'),out=document.createElement('output')
+      inspect.textContent='检查离线缓存'
+      inspect.onclick=async()=>{
+       try{
+        const ids=(await caches.keys()).filter(k=>k.startsWith('guanxiang-'))
+        const sizes=await Promise.all(ids.map(async k=>(await (await caches.open(k)).keys()).length))
+        const usage=(await navigator.storage?.estimate?.())?.usage
+        out.textContent=' 已缓存 '+sizes.reduce((x,y)=>x+y,0)+' 项'+(usage?' · 本站总占用约 '+(usage/1048576).toFixed(1)+' MB':'')
+       }catch{out.textContent=' 浏览器未允许读取缓存信息。'}
+      }
+      info.after(inspect,out)
+     }
      if(first&&r.active)r.active.postMessage({type:'remember',urls:[location.pathname,...performance.getEntriesByType('resource').filter(e=>e.name.startsWith(location.origin+'/')).map(e=>new URL(e.name).pathname)]})
    }catch{status('未启用离线访问，请检查网络与浏览器设置。')}
  })

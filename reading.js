@@ -1,6 +1,9 @@
 (()=>{
  const compact=s=>s.toLowerCase().replace(/[一-鿿]/g,c=>window.gxSimplify[c]||c).replace(/[^\p{L}\p{N}]/gu,'')
+ const corrections={'周异':'周易','黄厉':'黄历','皇历':'黄历','塔罗排':'塔罗','星坐':'星座','山海精':'山海经','愚者':'愚人','斗栱':'斗拱','靑龍':'青龙','龍':'龙','應龍':'应龙','東至':'冬至','东至':'冬至','占卜牌':'塔罗','四柱':'八字','斗拱':'古建筑构件','青龙':'角木蛟'}
+ const query=v=>corrections[compact(v)]||compact(v)
  const extra=[
+ ['九题合读 · 万物之间','/connections/','应龙 冬至 青龙 斗拱 月色 女娲 塔罗 复卦'],
  ['搬家 · 入宅择日','/calendar/?yi=入宅','移徙 搬迁 搬家 乔迁 banjia'],
  ['结婚 · 嫁娶择日','/calendar/?yi=嫁娶','婚礼 结婚 订婚 jiehun'],
  ['开业 · 开市择日','/calendar/?yi=开市','开店 kaiye'],
@@ -30,28 +33,50 @@
  })
  function load(part){
   if(cache[part]||pending[part])return
-  pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(data=>{cache[part]=data.map(([t,p,b])=>[t,p,b,'',compact(b)]);fail.delete(part);search()}).catch(()=>{fail.add(part);status.textContent='部分正文未加载，可继续搜索目录。'}).finally(()=>delete pending[part])
+  pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(async data=>{
+   const rows=[]
+   for(let i=0;i<data.length;i++){
+    const [t,p,b]=data[i];rows.push([t,p,b,'',compact(b)])
+    if(i%100===99)await new Promise(resolve=>setTimeout(resolve,0))
+   }
+   cache[part]=rows;fail.delete(part);search()}).catch(()=>{fail.add(part);status.textContent='部分正文未加载，可继续搜索目录。'}).finally(()=>delete pending[part])
  }
  function search(){
-  const raw=field.value.trim(),q=compact(raw),s=scope.value
+  const raw=field.value.trim(),q=query(raw),s=scope.value
   past.replaceChildren();results.replaceChildren()
   if(!q&&!s){
-    for(const word of history){const b=document.createElement('button');b.textContent=word;b.onclick=()=>{field.value=word;field.oninput()};past.append(b)}
-    list(results,extra.slice(0,14),'');status.textContent='支持标题拼音、关键词与正文';return
+    for(const word of history){const b=document.createElement('button');b.textContent=word;b.onclick=()=>{field.value=word;field.oninput()};const del=document.createElement('button')
+    del.textContent='×';del.setAttribute('aria-label','删除搜索记录 '+word)
+    del.onclick=()=>{history=history.filter(h=>h!==word);try{localStorage.setItem(key,JSON.stringify(history))}catch{}search()}
+    const pair=document.createElement('span');pair.append(b,del);past.append(pair)}
+    list(results,extra.slice(0,14),'');status.textContent='可输入拼音、首字母、关键词或正文';return
   }
   const matches=new Map()
-  for(const [title,path,body='',py='',normalized] of [...entries,...Object.values(cache).flat()]){
+  for(const [title,path,body='',py='',normalized,initials=''] of [...entries,...Object.values(cache).flat()]){
    if(s&&!path.startsWith('/'+s+'/'))continue
    const name=compact(title),hit=name.includes(q),pos=hit?0:(normalized||compact(body)).indexOf(q)
-   const sound=q.length>1&&/^[a-z]+$/.test(q)&&py.includes(q)
+   const sound=q.length>1&&/^[a-z]+$/.test(q)&&(py.includes(q)||initials.includes(q))
    if(!hit&&!sound&&pos<0)continue
-   let score=name===q?0:hit||sound?1:2
+   let score=name===q||initials===q?0:name.startsWith(q)&&path.split('/').length===3?0.5:hit||sound?1:2
+   if(path==='/tarot/'&&q==='塔罗')score=-1
    if(path.includes('#s')||path.includes('?yi='))score-=1
    if(matches.has(path)&&matches.get(path).score<=score)continue
    matches.set(path,{title,path,body,pos,score})
   }
   const items=[...matches.values()].sort((a,b)=>a.score-b.score)
-  status.textContent=items.length+' 条结果'+(fail.size?' · 部分索引未加载':'')
+  const groups={yijing:'易经',gallery:'画卷',heritage:'文博',myths:'神话',festivals:'节日',library:'典籍',poem:'诗词',tarot:'塔罗',jieqi:'节气',connections:'合读'}
+  if(q&&!s){
+   const nav=document.createElement('nav');nav.className='gxRelated';nav.setAttribute('aria-label','跨栏目阅读')
+   const used=new Set()
+   for(const {title,path} of items){
+    const group=groups[path.split('/')[1]]
+    if(!group||used.has(group))continue
+    used.add(group)
+    const a=document.createElement('a');a.href=path;a.textContent=group+' · '+title.split(' · ')[0].slice(0,14);nav.append(a)
+   }
+   if(used.size>1)results.append(nav)
+  }
+  status.textContent=(q!==compact(raw)?'按「'+q+'」查找 · ':'')+items.length+' 条结果'+(fail.size?' · 部分索引未加载':'')
   function mark(el,v){
    let i=raw?v.indexOf(raw):-1
    if(i<0){el.textContent=v;return}
@@ -83,9 +108,9 @@
   search();clearTimeout(timer)
   if(field.value.trim()||scope.value)timer=setTimeout(()=>{
    const parts=scope.value? [scope.value==='library'?'library':['tarot','yijing'].includes(scope.value)?'tools':'main']:['main','tools','library']
-   const q=compact(field.value.trim())
+   const q=query(field.value.trim())
    if(!scope.value&&entries.some(([t])=>compact(t)===q))return
-   if(!scope.value&&q.length<=1)return
+   if(!scope.value&&(q.length<=1||(/^[a-z]+$/.test(q)&&results.querySelector('.post'))))return
    if(!scope.value&&q.length>1&&entries.some(([t,p])=>p.startsWith('/library/')&&compact(t).includes(q))){
     const books=new Set(entries.filter(([t,p])=>p.startsWith('/library/')&&compact(t).includes(q)).map(([,p])=>p.split('/')[2]).filter(Boolean))
     if(books.size&&books.size<=2){books.forEach(id=>load('book-'+id));return}

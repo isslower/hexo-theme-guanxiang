@@ -10,17 +10,17 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>山径未通 · 观象</title>
-<meta name="description" content="山径未通 · 观象 · 四〇四 山径未通 此处没有找到页面，沿湖回到来处吧。 返回首页 ⟶ 随意看画 搜索全站 返回上一页 今日黄历 人间百问 典籍书架"><link rel="canonical" href="https://gx.dosbat.com/404.html">
+<meta name="description" content="山径未通 · 观 象 / 404 山径未通 找不到这一页。链接可能有误，或文章已迁往别处。 站内搜索 返回首页 典籍书架 今日黄历 观象画卷"><link rel="canonical" href="https://gx.dosbat.com/404.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="山径未通 · 观象"><meta property="og:description" content="山径未通 · 观象 · 四〇四 山径未通 此处没有找到页面，沿湖回到来处吧。 返回首页 ⟶ 随意看画 搜索全站 返回上一页 今日黄历 人间百问 典籍书架"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/404.html">
+<meta property="og:title" content="山径未通 · 观象"><meta property="og:description" content="山径未通 · 观 象 / 404 山径未通 找不到这一页。链接可能有误，或文章已迁往别处。 站内搜索 返回首页 典籍书架 今日黄历 观象画卷"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/404.html">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
-<link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
+<link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/gx-42966d394913d0.css">
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
-<script defer src="/lunar.js"></script><script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
-<link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
-<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><link rel="stylesheet" href="/spring.css"><script defer src="/spring.js"></script>
+
+<script defer src="/gx-b3e524ddf58cdd.js"></script>
+<link rel="stylesheet" href="/gx-f54431e7643fd5.css">
+<script defer src="/gx-76fb5fb3688fd4.js"></script>
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body data-route="404.html">
@@ -48,7 +48,26 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <main class="wrap" id="content">
 
 
-<section class="lost"><small>观象　·　四〇四</small><h1>山径未通</h1><p>此处没有找到页面，沿湖回到来处吧。</p><a class="cta" href="/">返回首页　⟶</a>　<a href="/gallery/">随意看画</a><p><button onclick="document.getElementById('search').click()">搜索全站</button>　<button onclick="if(document.referrer.startsWith(location.origin+'/'))history.back();else location.href='/'">返回上一页</button></p><div class="paths"><a href="/huangli/">今日黄历</a><a href="/questions/">人间百问</a><a href="/library/">典籍书架</a></div></section>
+<section class="gxLost">
+<div><small>观 象　 /　 404</small><h1>山径未通</h1>
+<p>找不到这一页。链接可能有误，或文章已迁往别处。</p>
+<form action="/" id="findPage"><input aria-label="站内关键词" placeholder="试试文章名、节气或卦名" type="search" maxlength="70"><button>站内搜索</button></form>
+<nav><a href="/">返回首页</a><a id="nearby" href="/library/">典籍书架</a><a href="/huangli/">今日黄历</a><a href="/gallery/">观象画卷</a></nav></div>
+</section>
+<script>
+(()=>{
+ const k=location.pathname.split('/')[1],names={library:'典籍书架',tarot:'塔罗牌',gallery:'观象画卷',yijing:'六十四卦',poem:'一笺诗签',jieqi:'二十四节气',myths:'神话宇宙',culture:'文化百科'}
+ if(Object.hasOwn(names,k)&&k!=='gallery'&&k!=='poem'){
+ const a=document.getElementById('nearby');a.href='/'+k+'/';a.textContent=names[k]}
+ document.getElementById('findPage').onsubmit=e=>{
+ e.preventDefault()
+ document.getElementById('search').click()
+ const input=document.querySelector('#siteSearch input')
+ input.value=e.target.querySelector('input').value.trim()
+ input.focus();input.dispatchEvent(new Event('input'))
+ }
+})()
+</script>
 
 
 

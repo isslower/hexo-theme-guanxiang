@@ -4,7 +4,7 @@
   '今日黄历 huangli 万年历 calendar 天文年历 year 二十四节气 jieqi 组合择日 calendar/#choose 七日宜忌 huangli/#seven',
   '周易起卦 qigua 六十四卦 yijing 八字排盘 bazi 姓名笔画 studio/#s9 生肖关系 studio/#s10 象数研习 studio 梅花易数 meihua 小六壬 liuren',
   '塔罗占卜 tarot 雷诺曼 lenormand 星盘 natal 星宿馆 stars 如尼符文 runes 梦境录 dreams',
-  '山海舆图 geography 风物百神 heritage 山海图鉴 shanhai 画卷 gallery 传统色 colors 文博 museum 人生一览 life 岁时长卷 scroll 东方艺文 arts 成语典故 arts/idiom',
+  '九题合读 connections 山海舆图 geography 风物百神 heritage 山海图鉴 shanhai 画卷 gallery 传统色 colors 文博 museum 人生一览 life 岁时长卷 scroll 东方艺文 arts 成语典故 arts/idiom',
   '静心阁 retreat 电子木鱼 zen 每日一笺 leaf 观音灵签 lots 月老灵签 yuelao 关帝灵签 guandi',
   '典籍书架 library 唐诗 library/tang 宋词 library/song 飞花令 library/#flying 我的书架 library/#myShelf 书院 shuyuan'
  ]
@@ -28,12 +28,22 @@
   const wrap=document.createElement('span'),b=document.createElement('button')
   a.before(wrap);wrap.className='gxNav';wrap.append(a,b)
   b.setAttribute('aria-label',a.textContent+'子菜单');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',pop.id)
+  b.addEventListener('keydown',e=>{
+   if(e.key==='ArrowDown'||(active===b&&e.key==='Tab'&&!e.shiftKey)){
+    e.preventDefault();open(i,b);pop.querySelector('a')?.focus()
+   }
+  })
   b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>'
   b.onclick=()=>{open(i,b);pop.firstElementChild.focus({preventScroll:true})}
   wrap.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)open(i,b)}
   wrap.onmouseleave=()=>{if(!pop.contains(document.activeElement))leave()}
  })
  pop.onmouseenter=()=>clearTimeout(timer);pop.onmouseleave=leave
+ pop.addEventListener('keydown',e=>{
+  if(e.key==='Tab'&&e.shiftKey&&e.target===pop.firstElementChild){
+   e.preventDefault();active?.focus();close()
+  }
+ })
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.gxNav,#gxDrop'))close()})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){active.focus();close()}})
  document.addEventListener('focusin',e=>{if(active&&!pop.contains(e.target)&&e.target!==active)close()})
@@ -105,4 +115,23 @@
  document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)loaded(e.target)},true)
  document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)failed(e.target)},true)
  document.querySelectorAll(images).forEach(i=>{if(!i.complete)i.classList.add('gxFade');else if(i.currentSrc&&!i.naturalWidth)failed(i)})
+})()
+
+;(()=>{
+ const pick=document.getElementById('inkPick')
+ if(!pick)return
+ const waiting=document.querySelectorAll('.gxWaitingArt')
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    entry.target.classList.remove('gxWaitingArt');observer.unobserve(entry.target)
+   }
+  },{rootMargin:'300px'})
+  waiting.forEach(el=>observer.observe(el))
+ }else waiting.forEach(el=>el.classList.remove('gxWaitingArt'))
+ const names='松声 远寺 听雪 泛舟 寒江 晚照 山门 疏影 一苇 孤峰 月渡 林深 石径 云起 水镜 静岸 寻梅 烟岚 薄暮 秋汀 晨钟 澄怀 归帆 晴岫 霁色 潭心 溪桥 雁回 翠微 空山'.split(' ')
+ const i=Math.floor(Date.parse(today)/86400000)%names.length
+ pick.href+='#plate-'+(i+1)
+ pick.querySelector('img').src='/thumb/zen/'+(i+1)+'.webp'
+ pick.querySelector('strong').textContent=names[i]
 })()

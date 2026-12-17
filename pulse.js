@@ -78,6 +78,13 @@
    }
    document.querySelectorAll('.quick a').forEach(a=>{if(['huangli','calendar'].includes(a.pathname.split('/')[1]))a.search='?date='+date})
   }
+  const loadSun=()=>{
+   if(window.Astro)return
+   const script=document.createElement('script')
+   script.src='/astro.js';script.onload=home;document.head.append(script)
+  }
+  if(document.readyState==='complete')loadSun()
+  else window.addEventListener('load',loadSun,{once:true})
   home();setInterval(home,60000);window.addEventListener('gx-day',home);return
  }
  if(!$('#dateDesk'))return
