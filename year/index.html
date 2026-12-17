@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>try{if(localStorage.getItem('gx.lite')==='1'||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))document.documentElement.dataset.lite='1'}catch{}</script>
+<style>html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after{animation:none!important;transition:none!important}html[data-lite] #daily[data-season]:before{background-image:none!important}</style>
 <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
@@ -10,18 +12,19 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>天文年历 · 观象</title>
-<meta name="description" content="天文年历 · 天文年历 选择年份 北京时间 · 金色圆点标记天文满月。假期按本地历库已收录的调休安排标识，未收录年份仅显示传统节日和节气。"><link rel="canonical" href="https://gx.dosbat.com/year/">
+<meta name="description" content="天文年历 · 天文年历 天文馆 · 日月食、流星雨与行星观测 › 选择年份 北京时间 · 金色圆点标记天文满月。假期按本地历库已收录的调休安排标识，未收录年份仅显示传统节日和节气。"><link rel="canonical" href="https://gx.dosbat.com/year/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="天文年历 · 观象"><meta property="og:description" content="天文年历 · 天文年历 选择年份 北京时间 · 金色圆点标记天文满月。假期按本地历库已收录的调休安排标识，未收录年份仅显示传统节日和节气。"><meta property="og:image" content="https://gx.dosbat.com/covers/3e8cce0b7895579241ba.webp"><meta property="og:url" content="https://gx.dosbat.com/year/">
+<meta property="og:title" content="天文年历 · 观象"><meta property="og:description" content="天文年历 · 天文年历 天文馆 · 日月食、流星雨与行星观测 › 选择年份 北京时间 · 金色圆点标记天文满月。假期按本地历库已收录的调休安排标识，未收录年份仅显示传统节日和节气。"><meta property="og:image" content="https://gx.dosbat.com/covers/3e8cce0b7895579241ba.webp"><meta property="og:url" content="https://gx.dosbat.com/year/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/gx-42966d394913d0.css">
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/lunar.js"></script><script defer src="/gx-7c83b023256d55.js"></script>
-<link rel="stylesheet" href="/gx-b79220a1a3dd21.css">
-<script defer src="/astro.js"></script><script defer src="/orbit.js"></script><script defer src="/gx-98c07d5dad4e36.js"></script>
+<script defer src="/lunar.js"></script><script defer src="/gx-02fbce3f3d43b1.js"></script>
+<link rel="stylesheet" href="/gx-f80b999564c8de.css">
+<script defer src="/astro.js"></script><script defer src="/orbit.js"></script><script defer src="/gx-9ec8cef6f1903e.js"></script>
 <script defer src="/planner.js"></script><script defer src="/yearlight.js"></script>
+<link rel="stylesheet" href="/day-view.css">
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"天文年历","url":"https://gx.dosbat.com/year/","image":"https://gx.dosbat.com/covers/3e8cce0b7895579241ba.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"天文年历","item":"https://gx.dosbat.com/year/"}]}]}</script></head>
 <body data-route="year/index.html">
 <header><div class="wrap bar">
@@ -48,7 +51,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <main class="wrap" id="content">
 
 
-<article><h1>天文年历</h1><label>选择年份 <input id="yearPick" type="number" min="1901" max="2099"></label><p>北京时间 · 金色圆点标记天文满月。假期按本地历库已收录的调休安排标识，未收录年份仅显示传统节日和节气。</p><div id="annual"></div></article>
+<article><h1>天文年历</h1><p><a href="/observatory/">天文馆 · 日月食、流星雨与行星观测 ›</a></p><label>选择年份 <input id="yearPick" type="number" min="1901" max="2099"></label><p>北京时间 · 金色圆点标记天文满月。假期按本地历库已收录的调休安排标识，未收录年份仅显示传统节日和节气。</p><div id="annual"></div></article>
 
 
 
@@ -69,7 +72,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a><a href="/about/#dataVault">本机备份</a></div>
-  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　34 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">

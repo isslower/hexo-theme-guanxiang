@@ -34,7 +34,32 @@
   indexLoaded=true
   fetch('/lookup.json').then(r=>r.json()).then(rows=>{entries.push(...rows);search()}).catch(()=>indexLoaded=false)
  })
+ let generation=0
+ async function scanLibrary(){
+  const q=query(field.value.trim())
+  if(!q||cache.library||pending.library)return
+  const id=++generation,rows=[]
+  pending.library=true
+  try{
+   for(let i=0;i<16;i++){
+    const res=await fetch('/search-shelf-'+i+'.json')
+    if(!res.ok)throw Error()
+    const data=await res.json()
+    if(id!==generation)return
+    for(const [t,p,b] of data){
+     const key=compact(b)
+     if(key.includes(q)||compact(t).includes(q))rows.push([t,p,b,'',key])
+    }
+    if(i%4===3){cache.library=rows;search()}
+    if(i<15)status.textContent+=' · 典籍检索 '+(i+1)+'/16'
+   }
+   fail.delete('library');search()
+  }catch{
+   if(id===generation){delete cache.library;fail.add('library');status.textContent='部分典籍未加载，请联网重试。'}
+  }finally{if(id===generation)delete pending.library}
+ }
  function load(part){
+  if(part==='library')return scanLibrary()
   if(cache[part]||pending[part])return
   pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(async data=>{
    const rows=[]
@@ -134,6 +159,7 @@
  }
  let timer
  scope.onchange=field.oninput=()=>{
+  generation++;delete pending.library;delete cache.library
   search();clearTimeout(timer)
   if(field.value.trim()||scope.value)timer=setTimeout(()=>{
    const parts=scope.value? [scope.value==='library'?'library':['tarot','yijing'].includes(scope.value)?'tools':'main']:['main','tools','library']
@@ -148,7 +174,7 @@
    parts.forEach(load)
   },140)
  }
- dialog.addEventListener('close',()=>{scope.value=''})
+ dialog.addEventListener('close',()=>{generation++;delete pending.library;delete cache.library;scope.value=''})
  const article=$('main article')
  if(!article||!/^\/((?:heritage\/(?:people|patterns)|questions|museum|culture|myths|aesthetics)\/\d+|library\/\w+\/\d+|yijing\/\d+|tarot\/\d+|shuyuan\/.+|poem\/\d+|guandi\/\d+|yuelao\/\d+|lots\/\d+|about|bagua|(?:mind|things|mountains|festivals|sages|spirits|academy)\/\d+)\/$/.test(location.pathname))return
  const bar=document.createElement('div')

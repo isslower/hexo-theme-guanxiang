@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>try{if(localStorage.getItem('gx.lite')==='1'||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))document.documentElement.dataset.lite='1'}catch{}</script>
+<style>html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after{animation:none!important;transition:none!important}html[data-lite] #daily[data-season]:before{background-image:none!important}</style>
 <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
@@ -18,11 +20,12 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/gx-7c83b023256d55.js"></script>
-<link rel="stylesheet" href="/gx-b79220a1a3dd21.css">
-<script defer src="/gx-98c07d5dad4e36.js"></script><script defer src="/codex.js"></script>
+<script defer src="/gx-02fbce3f3d43b1.js"></script>
+<link rel="stylesheet" href="/gx-f80b999564c8de.css">
+<script defer src="/gx-9ec8cef6f1903e.js"></script><script defer src="/codex.js"></script>
 
-<script defer src="/frequent.js"></script><script defer src="/study.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","name":"山海经","url":"https://gx.dosbat.com/library/shan/","image":"https://gx.dosbat.com/covers/a275b368262beeb1ec67.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"山海经","item":"https://gx.dosbat.com/library/shan/"}]}]}</script></head>
+<script defer src="/frequent.js"></script><script defer src="/study.js"></script><link rel="stylesheet" href="/book-view.css">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","name":"山海经","url":"https://gx.dosbat.com/library/shan/","image":"https://gx.dosbat.com/covers/a275b368262beeb1ec67.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"山海经","item":"https://gx.dosbat.com/library/shan/"}]}]}</script></head>
 <body data-route="library/shan/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"><span class="gxMotto">仰观天地，静照本心</span></a>
@@ -75,10 +78,10 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a><a href="/about/#dataVault">本机备份</a></div>
-  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　34 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>
-</body></html>
+<script type="application/json" id="chapterHashes">["94bb06e61e653ffcb84b8bc18164a47aaacfea5dae5bb66c3aabaa103669f6db","9d2141dc550489d6d82867d52b124db2009612c3f04b4acd035b45f951753f7d","029eeddfadf6a4e85c410f37bdef980fe04ae0a73afb638460f5345e3828ec81","0617fd5d88c6f81b40c5a59493b63a72f62eb42da577cd7b505cc5e92d237b72","e57b07c26ef5bca0fc8cf40facbd5a8a4b8b48723d7d530b743844c699f59f16","96cb53e7be0b223bf2064c8aec41c3d3833bdd0bc6ec6b9432db66cc38f2ec73","ed3284426cc2ee7a9a84c873f148ca07a179ebf8d98dd0f09bca59d1fafc262f","40a1f42936a6226b45e847d9b0070e44fb0026cf610a357d0b70238bdf86e6a9","12dddc2ce26a0e6605c3e750312bf80d46be9e6faf5caa85cb0619867dd09c98","4a12043148b62edab76ea089e182ea0732e688871b3fb12e91dd840fedad1664","eb5901d43a3f9f2233443cd6eb440259800740b5ecfa76f7fd96c0748aa228e4","5b64495e50d1d636cb02cc5f219ec6a0d1d26304b2126baa99a654438ab2ae12","5aa414b49301b6958eb9485279962da655be2e8d519741653a3544cb4b73c1e2","55409fc1225028271051be05384e0aa85717f607cd48dfb682e379da9a263520","b074ab2c53ba8ef940eba97d5c176d2cac55f509075ddda4187379be78474cd4","738aa3c3dfce8598dc9d6983628a5dd6f0a2c6569a8d0284d3a9e4794204729a","f6504a411f101bc01b462422098da6bf06dcb8de7f0a68f7f02d9f3aeed850d5","35c6a7506081906d75b8a8e3c334a378fc27bd28ab1d7df2960388bed6865fd6"]</script></body></html>
 

@@ -46,6 +46,15 @@
   if(!valid($('#birth').value)||!$('#birthTime').value){$('#board').textContent='请选择 1901 至 2099 年内的日期和时刻';return}
   let day=$('#birth').value,clock=$('#birthTime').value
   $('#effectiveTime').textContent=''
+  if([1,6].includes(tab)&&$('#historical').checked){
+   const f=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})
+   const raw=Date.parse(day+'T'+clock+'Z')
+   const matches=[8,9].filter(h=>f.format(raw-h*3600000).replace(',','')===day+' '+clock)
+   if(matches.length!==1){$('#board').textContent='该时刻存在跳时、重叠或历史偏移，请核实后改用 UTC+8。';return}
+   const fmt=new Date(raw+(8-matches[0])*3600000).toISOString()
+   day=fmt.slice(0,10);clock=fmt.slice(11,16)
+   $('#effectiveTime').textContent='上海民用时 UTC+'+matches[0]+' → 北京标准时 '+day+' '+clock
+  }
   if([1,6].includes(tab)&&$('#solarClock').checked){
    const input=$('#solarLongitude')
    if(!input.value||!input.checkValidity()){$('#board').textContent='请填写有效经度';return}
@@ -64,10 +73,11 @@
    const approx=t.getTime()+lon*240000,raw=new Date(approx).toISOString().slice(0,10)
    let stamp=Date.parse(raw)+apparent*3600000
    stamp+=Math.round((approx-stamp)/86400000)*86400000
-   const fmt=new Date(stamp).toISOString()
+   const mean=$('#sunMethod').value==='mean'
+   const fmt=new Date(mean?approx:stamp).toISOString()
    day=fmt.slice(0,10);clock=fmt.slice(11,16)
    if(!valid(day)){$('#board').textContent='校正后超出历库范围';return}
-   $('#effectiveTime').textContent='当地视太阳时约 '+day+' '+clock
+   $('#effectiveTime').textContent+=(mean?' 当地平太阳时约 ':' 当地视太阳时约 ')+day+' '+clock
   }
   const [y,m,d]=day.split('-').map(Number),[h,min]=clock.split(':').map(Number),sex=$('#sex').value
   const l=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),ec=l.getEightChar(),hour=Math.floor((h+1)/2)
@@ -83,11 +93,24 @@
    out='<p>'+tri[palace]+'宫属'+base+'　<a href="'+result[1]+'">'+result[0]+'</a> → <a href="'+change[1]+'">'+change[0]+'</a></p>'
    const moving=lines.flatMap((v,i)=>v===0||v===3?[('初二三四五上'[i])+'爻 · '+(v?'阳变阴':'阴变阳')]:[])
    out+='<p>月建 '+ec.getMonthZhi()+' · 日辰 '+ec.getDay()+' · 旬空 '+ec.getDayXunKong()+'</p><p>'+(moving.join('　')||'静卦 · 六爻皆不变')+'</p><button id="castSix">模拟三钱起卦</button>'
+   const pairs=[]
    out+=arr(6,i=>{
     const t=(bits>>(i<3?0:3))&7
     const stem=(i<3?'乙庚戊丁丙己辛甲':'癸庚戊丁丙己辛壬')[t],z='未巳卯丑亥酉 子寅辰午申戌 寅辰午申戌子 巳卯丑亥酉未 辰午申戌子寅 卯丑亥酉未巳 丑亥酉未巳卯 子寅辰午申戌'.split(' ')[t][i],el=wx[zhi.indexOf(z)]
+    pairs.push(stem+z)
     return '<p>'+choose('line'+i,['六 老阴','七 少阳','八 少阴','九 老阳'],lines[i])+' '+(bits>>i&1?'━━━':'━　━')+' '+stem+z+el+' '+rel[(els.indexOf(el)-els.indexOf(base)+5)%5]+' '+['青龙','朱雀','勾陈','螣蛇','白虎','玄武'][(god+i)%6]+' '+(i===shi?'世':i===(shi+3)%6?'应':'')+'</p>'
    }).reverse().join('')
+   const links=[]
+   pairs.forEach((x,i)=>pairs.slice(i+1).forEach((y,k)=>{
+    const j=i+k+1,u=zhi.indexOf(x[1]),v=zhi.indexOf(y[1])
+    const reasons=[]
+    if(Math.abs('甲乙丙丁戊己庚辛壬癸'.indexOf(x[0])-'甲乙丙丁戊己庚辛壬癸'.indexOf(y[0]))===5)reasons.push('干合')
+    if(Math.abs(u-v)===6)reasons.push('支冲')
+    if((u+v)%12===1)reasons.push('支合')
+    if(j-i===3&&[i,j].includes(shi))reasons.push('世应')
+    if(reasons.length)links.push('<p>'+('初二三四五上'[i])+x+' <svg aria-hidden="true" width="34" height="12"><path d="M0 7 Q17 0 34 7" fill="none" stroke="currentColor"/></svg> '+('初二三四五上'[j])+y+' · '+reasons.join('、')+'</p>')
+   }))
+   out+='<details><summary>本卦干支连线 · '+links.length+' 组</summary>'+links.join('')+'</details>'
   }
   if(tab===0)out+='<details><summary>纳甲、六亲、世应与六神</summary><p>按内外经卦给每爻配干支。六亲以卦宫五行为我，同我兄弟，我生子孙，我克妻财，克我官鬼，生我父母。世定位自身，应在相隔三爻处，代对方或所问之事。</p><p>日干起六神，由下向上轮布。青龙取喜庆，朱雀取言语，勾陈取牵连，螣蛇取疑虑，白虎取严厉，玄武取隐情。传统象意不能独立断事。</p></details>'
   if((tab===1&&!Charts.astro)||(tab===2&&!Charts.QimenChart)){
@@ -111,6 +134,7 @@
    }else introZi='请选出生后有效的观察日期'
    const major=p=>p.majorStars.filter(x=>x.type==='major').map(x=>x.name+(x.mutagen?'化'+x.mutagen:'')).join('、')||'无主星'
    out=cells(a.palaces.map(p=>p.heavenlyStem+p.earthlyBranch+' · '+p.name+(p.isBodyPalace?' 身':'')+'<br>'+ (p.majorStars.filter(x=>x.type==='major').map(x=>x.name).join(' ')||'无主星')))
+   out+='<details><summary>读辅星与四化</summary><p>读到天魁、天钺，可以问哪些机会来自引荐。遇到文昌、文曲，可分看条理和表达。左辅、右弼提示协作关系，擎羊、陀罗常借来讨论突发阻力与反复拖延。</p><p>顺着星名后的标记读：化禄看资源汇入，化权看主导与责任，化科看名声与条理，化忌看挂碍。先辨生年与流年，再对照本宫、三合、对宫。这里依 iztro 排列，仅作民俗阅读。</p></details>'
    out+='<h3>三方四正 · 选宫对读</h3><p>从本宫出发，左右各数四宫取三合，隔六宫取对宫。星名后标生年四化。</p><div class="volumes">'+a.palaces.map((p,i)=>'<button data-pal="'+i+'">'+p.name+'</button>').join('')+'</div><div id="companions"></div>'
    showPal=i=>{
     document.querySelectorAll('[data-pal]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pal===i))
@@ -155,6 +179,15 @@
     }
    }))
    for(const set of ['寅巳申','丑戌未'])if([...set].every(z=>pillars.some(p=>p[1]===z)))relations.push(set+' · 三刑')
+   const weight=[0,0,0,0,0],stemIndex=g=>'甲乙丙丁戊己庚辛壬癸'.indexOf(g)>>1
+   const hidden=['Year','Month','Day','Time'].map((part,i)=>{
+    const list=ec['get'+part+'HideGan'](),w=[[],[100],[70,30],[60,30,10]][list.length]
+    weight[stemIndex(pillars[i][0])]+=100
+    list.forEach((g,j)=>weight[stemIndex(g)]+=w[j])
+    return pillars[i][1]+'藏'+list.map((g,j)=>g+w[j]+'%').join('、')
+   })
+   const season=els.indexOf(wx[zhi.indexOf(ec.getMonthZhi())])
+   out+='<h3>藏干加权与月令</h3><p>'+hidden.join('；')+'</p>'+[...els].map((v,i)=>'<p>'+v+' · '+['旺','相','死','囚','休'][(i-season+5)%5]+' <meter max="800" value="'+weight[i]+'"></meter> '+(weight[i]/8).toFixed(1)+'%</p>').join('')+'<small>示例权重，四干各一份，每支按藏干次序分一份。旺相休囚死按月支本气与生克另列，土月从土。未计透出、合化或调候，不能据此判定用神。</small>'
    out+='<h3>四柱关系</h3><p>'+(relations.join('<br>')||'未见表列关系')+'</p><small>列天干五合、地支六合六冲六害、子卯刑和自刑，三刑按三支齐备展示，不断化局。</small>'
    const yun=ec.getYun(sex==='男'?1:0)
    out+='<h3>流月推演</h3><p>'+yun.getStartSolar().toYmd()+' 起运 · '+(yun.isForward()?'顺排':'逆排')+' · 日主 '+ec.getDayGan()+'</p><p>按节令列出十二月，首月始于立春。起运前的年份不列入大运。</p>'
@@ -221,6 +254,6 @@
   document.querySelectorAll('[data-wu]').forEach(el=>el.onclick=()=>{phase=+el.dataset.wu;render()})
  }
  window.addEventListener('hashchange',render)
- for(const s of ['#birth','#birthTime','#sex','#solarClock','#solarLongitude','#ziDate'])$(s).onchange=render
+ for(const s of ['#birth','#birthTime','#sex','#solarClock','#solarLongitude','#ziDate','#historical','#sunMethod'])$(s).onchange=render
  render()
 })()

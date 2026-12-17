@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>try{if(localStorage.getItem('gx.lite')==='1'||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))document.documentElement.dataset.lite='1'}catch{}</script>
+<style>html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after{animation:none!important;transition:none!important}html[data-lite] #daily[data-season]:before{background-image:none!important}</style>
 <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
@@ -18,11 +20,12 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/gx-7c83b023256d55.js"></script>
-<link rel="stylesheet" href="/gx-b79220a1a3dd21.css">
-<script defer src="/gx-98c07d5dad4e36.js"></script><script defer src="/codex.js"></script>
+<script defer src="/gx-02fbce3f3d43b1.js"></script>
+<link rel="stylesheet" href="/gx-f80b999564c8de.css">
+<script defer src="/gx-9ec8cef6f1903e.js"></script><script defer src="/codex.js"></script>
 
-<script defer src="/frequent.js"></script><script defer src="/study.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","name":"庄子","url":"https://gx.dosbat.com/library/zhuang/","image":"https://gx.dosbat.com/covers/d265809b48c3c4c769ff.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"庄子","item":"https://gx.dosbat.com/library/zhuang/"}]}]}</script></head>
+<script defer src="/frequent.js"></script><script defer src="/study.js"></script><link rel="stylesheet" href="/book-view.css">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","name":"庄子","url":"https://gx.dosbat.com/library/zhuang/","image":"https://gx.dosbat.com/covers/d265809b48c3c4c769ff.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"典籍书架","item":"https://gx.dosbat.com/library/"},{"@type":"ListItem","position":3,"name":"庄子","item":"https://gx.dosbat.com/library/zhuang/"}]}]}</script></head>
 <body data-route="library/zhuang/index.html">
 <header><div class="wrap bar">
 <a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"><span class="gxMotto">仰观天地，静照本心</span></a>
@@ -75,10 +78,10 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a><a href="/about/#dataVault">本机备份</a></div>
-  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　34 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>
-</body></html>
+<script type="application/json" id="chapterHashes">["d550abf7d652f60513c1fc9c66bc9ad056c7a556a958804e7f7f120d604ee82a","e27d9a32e697022345031b3a003eb9de1e8ff99d04e838e66b12586f09201118","968eb89c674bb6c94bbe6e4960644e34f0364edd91147f254325fa539328f4c4","661f20186cc237473fb41d3741072afb767f20986c6c338eb3477d8e9f25a3b5","2ada81fc934e04d83c162cff832b4e0500a29f73e3c6ab076c7624845af4c925","23e5a17ebed12ad0769036fc27a73a0734722da02b91c906f41842c27596c8fe","9db5ed6636341f6eebefc4e4e515609366ab53d60940f619a231270900eabb6e","a28c13533314b7269f59ef7352eb80b1df075a0d14b18443f9a40a11db37c29c","234b0d09ec191d0f9e94d47ae83049f29a313be8fa56d6f79c5c359cfbdcbb7f","92968b8fbd0c2c330489258e516007d36317946cbdc3f58ed065b29ad67cff69","a2f7b0cb30cd5a04c22ddccc2893c89fe0a127cb5f1f8de311c137f0bd30924b","1e451f8be3598456b276236fd136891b8bf85bfd53076b0baddb203e3662eafa","ab1d9601d4c3563f65c49412f3253cce097500b5dbf6e938ed7518dc018a4061","f9176a24f7d86cf85ba6ea403fbbf961502b3147beb6c6e231dd04a94b6e3053","2141734fb1b3581f5380c273bdde43b41abf7c6f6fc72b95d654231b60e0df5a","0c46756f46fd548aa142b2d271be759b31532d4daf5e374e2e49a26800fb40dd","9af0ac105d94cab62f005f9ce64c537455c8f534fc66c7253e5ab0fe5597e220","395997a99938bc38353b8a94b1d20e37f2de41ef680de2fbf7802021462c9f40","258f794136d7ef8e88290139c562d59bf18d0d24d61bafb04797f50645d14ca0","ad767b6e143ae62fa9f8987558eb179b7667e98762e3d5e15a94dd9af39c40c7","30c04355e2efe471b61181fdad99badaff0edf232c1b23e13e04377d2f95c07a","8fcebe91bfdd42f7255ada48e246712f23f81c7f306a5c842b6f5e46d8c5a113","7f681fc5418243253396f6386e9eb0a4cba7a1c7672e081ae46144114b9899b2","d65696d28e1efcd18db74b940e8c53b90c07b2e8ae184636961daaa5778780f5","d1fea424d294d435b7be8933cd0ceba5ed2c0e9250df3588a2b96ce00a938cb9","92b3f1fc049ce8e9cf802220a35539db9b9c55e5c571eee77f698ea39018f217","fd8d5cb47b50c4c7c773ee87df5a1485ceb0d57bf1bfad0ddc403ed1643fbb70","8492b5227240a6051a6f1d9ef5839e39fcff735c62697a403defaf094be3bf37","6b5b1d80a966dbb46a3179018e4439cf5fc95ee7f5b06d5425460c01cd14ca75","fc407aa02deb5103e52e771f6d8d8d9783e67733b416b204ff1ee109aa9278e7","aa083fdc8f16139a432dae7ac5a943b8ccd412ad419e6e5e7826dae73f66ccbf","19eb99a36159854fe7397a9286f8ad6a7e87eba435e073a8c6a1b842f37adab7","87b62f7bae76810d66b94be43cb97208130f4e18f4d8eaccb0ec52b836e3af15"]</script></body></html>
 

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>try{if(localStorage.getItem('gx.lite')==='1'||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))document.documentElement.dataset.lite='1'}catch{}</script>
+<style>html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after{animation:none!important;transition:none!important}html[data-lite] #daily[data-season]:before{background-image:none!important}</style>
 <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
@@ -18,9 +20,10 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/gx-7c83b023256d55.js"></script>
-<link rel="stylesheet" href="/gx-b79220a1a3dd21.css">
-<script defer src="/gx-98c07d5dad4e36.js"></script>
+<script defer src="/gx-02fbce3f3d43b1.js"></script>
+<link rel="stylesheet" href="/gx-f80b999564c8de.css">
+<script defer src="/gx-9ec8cef6f1903e.js"></script>
+
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"梦境录","url":"https://gx.dosbat.com/dreams/","image":"https://gx.dosbat.com/covers/3d2a41b5d551154ae04b.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"梦境录","item":"https://gx.dosbat.com/dreams/"}]}]}</script></head>
 <body data-route="dreams/index.html">
@@ -51,8 +54,8 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 <section class="banner"><h1>梦境录</h1><p>从梦里记得最清楚的一件事物开始。</p></section>
 
-<div class="gxControls"><input type="search" aria-label="梦境关键词" id="dreamQuery" placeholder="试试「掉牙」「下雨」「飞翔」"><select id="gx0" aria-label="意象类别"><option value="">全部意象</option><option>山水</option><option>生灵</option><option>人事</option><option>行旅</option><option>天象</option><option>山川</option><option>草木</option><option>鸟兽</option><option>虫羽</option><option>器物</option><option>衣饰</option><option>饮食</option><option>场所</option><option>动作</option></select></div>
-<p class="notice">以下是民俗意象与文学联想，仅供自我观察。输入的关键词只在当前页面使用。</p>
+<div class="gxControls"><input type="search" aria-label="梦境关键词" id="dreamQuery" placeholder="试试「掉牙」「下雨」「飞翔」"><select id="gx0" aria-label="意象类别"><option value="">全部意象</option><option>情境练习</option><option>山水</option><option>生灵</option><option>人事</option><option>行旅</option><option>天象</option><option>山川</option><option>草木</option><option>鸟兽</option><option>虫羽</option><option>器物</option><option>衣饰</option><option>饮食</option><option>场所</option><option>动作</option></select></div>
+<p class="notice">200 组民俗意象与文学联想，另有 40 个地点与 20 种变化组合的 800 条原创情境练习。仅供自我观察。输入的关键词只在当前页面使用。</p>
 <div class="gxTiles" id="dreams">
 <section data-region="山水"><div><small>山水　·　河水 / 洪水 / 涨水</small><h2>江河</h2><p>流动的水常借指变化，越过河流也有过关之意。</p><em>水流带你去了哪里，你能决定方向吗？</em></div></section>
 <section data-region="山水"><div><small>山水　·　海浪 / 海边</small><h2>大海</h2><p>海能容纳百川，也常用来描摹难测的远方。</p><em>岸上和水中，哪一处让你安心？</em></div></section>
@@ -254,7 +257,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <section data-region="动作"><div><small>动作　·　</small><h2>写字</h2><p>反复落笔让念头慢慢成形。</p><em>梦醒之后，你还想把这件事做完吗？</em></div></section>
 <section data-region="动作"><div><small>动作　·　</small><h2>剪头发</h2><p>改变发式常被当作新阶段的起点。</p><em>梦醒之后，你还想把这件事做完吗？</em></div></section>
 <section data-region="动作"><div><small>动作　·　</small><h2>洗澡</h2><p>洗去尘土的过程常被借来写更新。</p><em>梦醒之后，你还想把这件事做完吗？</em></div></section></div>
-<button class="cta" id="dreamMore" hidden>继续浏览</button>
+<output id="sceneCount"></output><button class="cta" id="dreamMore" hidden>继续浏览</button>
 <p class="notice" id="noItems" hidden>没有匹配的条目，请更换关键词或分类。</p>
 <div class="gxLinks"><a href="/shanhai/"><span>山</span>山海图鉴</a><a href="/stars/"><span>星</span>星宿馆</a><a href="/dreams/"><span>梦</span>梦境录</a><a href="/retreat/"><span>静</span>静心阁</a><a href="/leaf/"><span>笺</span>每日一笺</a></div>
 
@@ -280,7 +283,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a><a href="/about/#dataVault">本机备份</a></div>
-  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　34 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">

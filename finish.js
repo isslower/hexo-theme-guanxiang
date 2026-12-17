@@ -5,7 +5,12 @@
  const set=(k,v)=>{try{localStorage.setItem('gx.'+k,JSON.stringify(v))}catch{}}
  const dialog=document.createElement('dialog');dialog.id='gxPrefs'
  dialog.innerHTML='<button aria-label="关闭">关闭</button><h2>显示与导航</h2><p>自动明暗使用首页计算的所选城市日出日落，无当日记录时采用 6 时与 18 时。</p><button id="resetTheme">恢复自动明暗</button><div id="arrange"></div>'
+ dialog.insertAdjacentHTML('beforeend','<p><label><input id="liteMode" type="checkbox"> 省流量模式 · 减少动画、使用小图与串行下载</label></p><small>系统节流或 2G 网络下自动开启，手动切换会刷新页面。</small>')
  document.body.append(dialog)
+ const lite=$('#liteMode')
+ lite.checked=!!document.documentElement.dataset.lite
+ lite.onchange=()=>{try{localStorage.setItem('gx.lite',lite.checked?'1':'0');location.reload()}catch{lite.checked=!lite.checked}}
+ if(lite.checked)for(const img of document.querySelectorAll('img[loading=lazy][srcset*="/thumb/"]'))img.sizes='240px'
  dialog.querySelector('button').onclick=()=>dialog.close()
  $('#resetTheme').onclick=()=>{$('#autoMode').click();dialog.close()}
  $('#displayPrefs').onclick=()=>dialog.showModal()

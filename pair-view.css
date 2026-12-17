@@ -1,0 +1,8 @@
+#pairChart input,#pairChart select{display:block;max-width:100%;font-size:16px}
+#pairChart label{min-width:0;max-width:100%}
+.pairRows>div,.pairBars{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr 2fr;gap:6px;text-align:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.pairRows>div:first-child{color:var(--pine);font-weight:bold}
+.pairBars{grid-template-columns:2em 1fr 1em 1fr 1em}
+.pairBars meter{width:100%;min-width:0}
+.pairBars meter:last-of-type::-webkit-meter-optimum-value{background:#bc8053}
+@media(max-width:520px){.pairRows{font-size:14px}#pairChart .gxFlex{display:grid;grid-template-columns:minmax(0,1fr)}}

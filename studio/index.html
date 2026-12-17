@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>try{if(localStorage.getItem('gx.lite')==='1'||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))document.documentElement.dataset.lite='1'}catch{}</script>
+<style>html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after{animation:none!important;transition:none!important}html[data-lite] #daily[data-season]:before{background-image:none!important}</style>
 <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
@@ -10,17 +12,18 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>象数研习馆 · 观象</title>
-<meta name="description" content="象数研习馆 · 观象 · 易学实验 象数研习馆 以下为传统象数与民俗演示，仅供文化学习和娱乐参考。输入北京时间，默认不作校正。输入仅在本页计算。 公历 时刻 男 女 八字与紫微 · 真太阳时、流年 按太阳时排八字和紫微 东经（"><link rel="canonical" href="https://gx.dosbat.com/studio/">
+<meta name="description" content="象数研习馆 · 观象 · 易学实验 象数研习馆 以下为传统象数与民俗演示，仅供文化学习和娱乐参考。输入北京时间，默认不作校正。输入仅在本页计算。 公历 时刻 男 女 八字与紫微 · 真太阳时、流年 按太阳时排八字和紫微 校正口"><link rel="canonical" href="https://gx.dosbat.com/studio/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="象数研习馆 · 观象"><meta property="og:description" content="象数研习馆 · 观象 · 易学实验 象数研习馆 以下为传统象数与民俗演示，仅供文化学习和娱乐参考。输入北京时间，默认不作校正。输入仅在本页计算。 公历 时刻 男 女 八字与紫微 · 真太阳时、流年 按太阳时排八字和紫微 东经（"><meta property="og:image" content="https://gx.dosbat.com/covers/a766be14c46b9fd4299a.webp"><meta property="og:url" content="https://gx.dosbat.com/studio/">
+<meta property="og:title" content="象数研习馆 · 观象"><meta property="og:description" content="象数研习馆 · 观象 · 易学实验 象数研习馆 以下为传统象数与民俗演示，仅供文化学习和娱乐参考。输入北京时间，默认不作校正。输入仅在本页计算。 公历 时刻 男 女 八字与紫微 · 真太阳时、流年 按太阳时排八字和紫微 校正口"><meta property="og:image" content="https://gx.dosbat.com/covers/a766be14c46b9fd4299a.webp"><meta property="og:url" content="https://gx.dosbat.com/studio/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/gx-42966d394913d0.css">
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/lunar.js"></script><script defer src="/gx-7c83b023256d55.js"></script>
-<link rel="stylesheet" href="/gx-b79220a1a3dd21.css">
-<script defer src="/gx-98c07d5dad4e36.js"></script>
+<script defer src="/lunar.js"></script><script defer src="/gx-02fbce3f3d43b1.js"></script>
+<link rel="stylesheet" href="/gx-f80b999564c8de.css">
+<script defer src="/gx-9ec8cef6f1903e.js"></script>
+
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"象数研习馆","url":"https://gx.dosbat.com/studio/","image":"https://gx.dosbat.com/covers/a766be14c46b9fd4299a.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"象数研习馆","item":"https://gx.dosbat.com/studio/"}]}]}</script></head>
 <body data-route="studio/index.html">
@@ -51,7 +54,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <article class="studio"><small>观象　·　易学实验</small><h1>象数研习馆</h1>
 <p>以下为传统象数与民俗演示，仅供文化学习和娱乐参考。输入北京时间，默认不作校正。输入仅在本页计算。</p>
 <div class="gxControls"><label>公历 <input id="birth" type="date" min="1901-01-01" max="2099-12-31"></label><label>时刻 <input type="time" id="birthTime" value="12:00"></label><select id="sex" aria-label="排盘性别"><option>男</option><option>女</option></select></div>
-<details><summary>八字与紫微 · 真太阳时、流年</summary><div class="gxControls"><label><input type="checkbox" id="solarClock">按太阳时排八字和紫微</label><label>东经（西经为负）<input id="solarLongitude" type="number" value="116.407" min="-180" max="180" step="any"></label><label>紫微观察日期<input id="ziDate" type="date" min="1901-01-01" max="2099-12-31"></label></div>输入时刻统一为 UTC+8。以当地太阳时角近似视太阳时，经度修正并包含均时差，按校正后的钟表时间传入历库。其余盘保持北京时间。</details><p id="effectiveTime"></p>
+<details><summary>八字与紫微 · 真太阳时、流年</summary><div class="gxControls"><label><input type="checkbox" id="solarClock">按太阳时排八字和紫微</label><label>校正口径<select id="sunMethod"><option value="true">视太阳时 · 含均时差</option><option value="mean">平太阳时 · 仅经度</option></select></label><label><input type="checkbox" id="historical">按上海历史民用时输入</label><label>东经（西经为负）<input id="solarLongitude" type="number" value="116.407" min="-180" max="180" step="any"></label><label>紫微观察日期<input id="ziDate" type="date" min="1901-01-01" max="2099-12-31"></label></div>默认输入 UTC+8。历史选项仅校正八字和紫微，按本机 Asia/Shanghai 时区规则折回 UTC+8，夏令时跳时和重叠须手动核实。平太阳时只校正经度。以当地太阳时角近似视太阳时，经度修正并包含均时差，按校正后的钟表时间传入历库。其余盘保持北京时间。</details><p id="effectiveTime"></p>
 <p><a href="/bazi/#pairChart">双人四柱对照 ›</a></p><div class="volumes" id="studios"></div><div id="board"></div>
 <small>紫微采用 iztro，年家与时家奇门分别采用 bigfishmarquis-qimen 和 3meta，四柱采用 lunar-javascript。<a href="/chart-license.txt">开源授权</a></small></article>
 <script type="application/json" id="songs">{"22":"身寒骨冷苦伶仃，此命推来行乞人。碌碌巴巴无度日，终年打拱过平生。","23":"此命推来骨自轻，求谋作事事难成。妻儿兄弟应难许，别处他乡作散人。","24":"此命推来福禄无，门庭困苦总营难。六亲骨肉皆无靠，流到他乡作老翁。","25":"此命推来祖业微，门庭营度似稀奇。六亲骨肉如冰炭，一世难持自苦劳。","26":"平生衣禄苦中求，独自经营事不休。离祖出门宜早计，晚来衣禄自无忧。","27":"一生作事少商量，难靠祖宗作主张。独马单枪空做去，早年晚岁总无长。","28":"一生作事似飘蓬，祖宗产业在梦中。若不过房并改姓，也当移徙两三通。","29":"初年运限未曾亨，纵有功名在后成。须过四旬才可上，移居改姓始为良。","30":"劳劳碌碌苦中求，东走西奔何日休。若使终身勤与俭，老来稍可免忧愁。","31":"忙忙碌碌苦中求，何日云开见日头。难得祖基家可立，中年衣食渐无忧。","32":"初年运蹇事难谋，渐有财源如水流。到得中年衣食旺，那时名利一齐来。","33":"早年做事难成，百计徒劳枉费心。半世自由流浪去，后来运到得黄金。","34":"此命福气果如何，僧道门中衣禄多。离祖出家方得妙，终朝拜佛念弥陀。","35":"生平福量不周全，祖业根基觉少传。营事生涯宜守旧，时来衣食胜从前。","36":"不须劳碌过平生，独自成家福不轻。早有福星常照命，任君行去百般成。","37":"此命般般事不成，弟兄少力自孤成。虽然祖业须微有，来得明时去得明。","38":"一生骨肉最清高，早入黉门姓氏标。待看年将三十六，蓝衣脱去换红袍。","39":"此命终身运不穷，劳劳作事尽皆空。苦心竭力成家计，到得那时在梦中。","40":"平生衣禄是绵长，件件心中自主张。前面风霜多受过，后来必定享安康。","41":"此命推来事不同，为人能干异凡庸。中年还有逍遥福，不比前年运未通。","42":"得宽怀处且宽怀，何用双眉绉不开。若使中年命运济，那时名利一齐来。","43":"为人心性最聪明，作事轩昂近贵人。衣禄一生天数定，不须劳碌是丰亨。","44":"来事由天莫苦求，须知福禄胜前途。当年财帛难如意，晚景欣然便不忧。","45":"名利推来竟若何，前途辛苦后奔波。命中难养男与女，骨肉扶持也不多。","46":"东西南北尽皆通，出姓移名更觉隆。衣禄无亏天数定，中年晚景一般同。","47":"此命推来旺末年，妻荣子贵自怡然。平生原有滔滔福，可有财源如水源。","48":"幼年运道未曾亨，若是蹉跎再不兴。兄弟六亲皆无靠，一身事业晚年成。","49":"此命推来福不轻，自成自立显门庭。从来富贵人亲近，使婢差奴过一生。","50":"为利为名终日劳，中年福禄也多遭。老来是有财星照，不比前番目下高。","51":"一世荣华事事通，不须劳碌自亨通。弟兄叔侄皆如意，家业成时福禄宏。","52":"一世亨通事事能，不须劳思自然能。宗族欣然心皆好，家业丰亨自称心。","53":"此格推来气象真，兴家发达在其中。一生福禄安排定，却是人间一富翁。","54":"此命推来厚且清，诗书满腹看功成。丰衣足食自然稳，正是人间有福人。","55":"走马扬鞭争利名，少年做事费筹论。一朝福禄源源至，富贵荣华显六亲。","56":"此格推来福义通，一生福禄用无穷。甜酸苦辣皆尝过，财源滚滚稳且丰。","57":"福禄盈盈万事全，一生荣耀显双亲。名扬威振人钦敬，处世逍遥如遇春。","58":"平生福禄自然来，名利兼全福禄偕。雁塔题名为贵客，紫袍金带走金阶。","59":"细推此格妙且清，必定财高礼义通。甲第之中应有分，扬鞭走马显威荣。","60":"一朝金榜快题名，显祖荣宗立大勋。衣食定然原裕足，田园财帛更丰盈。","61":"不作朝中金榜客，定为世上一财翁。聪明天付经书熟，名显高科自是荣。","62":"此命生来福不穷，读书必定显亲荣。紫衣金带为卿相，富贵荣华皆可同。","63":"命主为官福禄长，得来富贵定非常。名题金塔传金榜，定中高科天下扬。","64":"此格威权不可当，紫袍金带坐高堂。荣华富贵谁能及，积玉堆金满储仓。","65":"细推此命福不轻，定国安邦极品人。文绣雕梁徽第立，威声照耀四方闻。","66":"此格人间一福人，堆金积玉满堂春。从来富贵由天定，正笏垂绅谒圣君。","67":"此命生来福自宏，田园家业最高隆。平生衣禄丰盈足，一世荣华万事通。","68":"富贵由天莫苦求，万金家计不须谋。十年不比前番事，祖业根基水上舟。","69":"君是人间衣禄星，一生富贵众人钦。纵然福禄由天定，安享荣华过一生。","70":"此命推来福不轻，不须忧虑苦劳心。一生衣禄天注定，富贵荣华过一生。","71":"此命生来大不同，公侯卿相在其中。一生自有逍遥福，富贵荣华极品隆。"}</script><script defer src="/studio.js"></script>
@@ -75,7 +78,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a><a href="/about/#dataVault">本机备份</a></div>
-  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　34 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">

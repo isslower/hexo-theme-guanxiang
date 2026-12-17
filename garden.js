@@ -2,16 +2,46 @@
  const box=$('#dreams')||$('#beasts')
  if(box){
    const query=$('#dreamQuery')
-   function filter(){
+   let scenes,loading
+   async function loadScenes(offset=0){
+    if(scenes||loading)return
+    loading=true
+    try{
+     const r=await fetch('/dream-scenes.json')
+     if(!r.ok)throw Error()
+     scenes=await r.json();filter(offset)
+    }catch{$('#sceneCount').textContent='情境练习未加载，联网后再试。'}
+    finally{loading=false}
+   }
+   function filter(offset=0){
      const q=query?.value.trim().replace(/^我?梦(见|到)/,'')||''
      for(const el of box.children){
        el.hidden=!!(($('#gx0').value&&el.dataset.region!==$('#gx0').value)||($('#gx1')?.value&&el.dataset.type!==$('#gx1').value)||!el.textContent.includes(q))
      }
      if(query){
        const hits=[...box.children].filter(node=>!node.hidden)
-       let shown=0
+       for(const old of box.querySelectorAll('[data-scene]'))old.remove()
+       const base=hits.filter(el=>!el.dataset.scene)
+       const add=!$('#gx0').value||$('#gx0').value==='情境练习'
+       if(add&&(q||$('#gx0').value)&&!scenes&&!loading)loadScenes()
+       const related=add&&scenes?scenes.filter(r=>r.join('').includes(q)):[]
+       const total=base.length+related.length
+       $('#sceneCount').textContent=(scenes||!add?total+' 条':q?'正在检索情境…':'共 1,000 条')
+       let shown=Number.isInteger(offset)?offset:0
        const more=$('#dreamMore')
-       const page=()=>{shown+=18;hits.forEach((node,i)=>node.hidden=i>=shown);more.hidden=shown>=hits.length;more.textContent='继续浏览 · 余 '+Math.max(0,hits.length-shown)+' 条'}
+       const page=async()=>{
+        if(!scenes&&add&&shown+18>=base.length&&shown){await loadScenes(shown);return}
+        const start=shown;shown+=18
+        base.forEach((node,i)=>node.hidden=i>=shown)
+        for(let n=Math.max(base.length,start);n<Math.min(shown,total);n++){
+         const section=document.createElement('section'),div=document.createElement('div')
+         section.dataset.scene='1';section.dataset.region='情境练习'
+         related[n-base.length].forEach((txt,i)=>{const el=document.createElement(['small','h2','p','em'][i]);el.textContent=txt;div.append(el)})
+         section.append(div);box.append(section)
+        }
+        more.hidden=shown>=total&&(!!scenes||!add)
+        more.textContent='继续浏览'+(scenes||!add?' · 余 '+Math.max(0,total-shown)+' 条':'')
+       }
        more.onclick=page;page()
      }
      $('#noItems').hidden=!!box.querySelector('section:not([hidden])')
