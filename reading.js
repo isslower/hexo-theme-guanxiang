@@ -98,6 +98,10 @@
    if(items.length>shown){let b=document.createElement('button');b.textContent='显示更多 ›';b.onclick=()=>{b.remove();more()};results.append(b)}
   }
   more()
+  if(!items.length&&q){
+   const blank=document.createElement('div');blank.className='gxBlank'
+   blank.textContent='未找到匹配内容，试试缩短关键词或切换范围。';results.append(blank)
+  }
   if(!s&&q&&['main','tools','library'].some(k=>!cache[k])){
    const full=document.createElement('button');full.textContent='检索全部正文 ›'
    full.onclick=()=>['main','tools','library'].forEach(load);results.append(full)

@@ -131,7 +131,49 @@
  }else waiting.forEach(el=>el.classList.remove('gxWaitingArt'))
  const names='松声 远寺 听雪 泛舟 寒江 晚照 山门 疏影 一苇 孤峰 月渡 林深 石径 云起 水镜 静岸 寻梅 烟岚 薄暮 秋汀 晨钟 澄怀 归帆 晴岫 霁色 潭心 溪桥 雁回 翠微 空山'.split(' ')
  const i=Math.floor(Date.parse(today)/86400000)%names.length
+ pick.querySelector('em').textContent=['云深山更远，松静水初平','人闲听远寺，钟过半溪云','风入千山静，舟随一水长','一径穿林去，归来衣上云','月落溪桥外，烟生古渡头'][i%5]+'　· 观象题'
  pick.href+='#plate-'+(i+1)
  pick.querySelector('img').src='/thumb/zen/'+(i+1)+'.webp'
  pick.querySelector('strong').textContent=names[i]
+})()
+
+;(()=>{
+ const tools={huangli:'今日黄历',calendar:'万年历',qigua:'周易起卦',tarot:'塔罗占卜',lots:'观音签',dreams:'梦境查询',zen:'静心木鱼',bazi:'八字',studio:'术数研习',liuren:'小六壬',meihua:'梅花易数',natal:'西方星盘',lenormand:'雷诺曼卡',runes:'符文',life:'人生一览',year:'天文年历',retreat:'静心阁',numbers:'数字起卦',leaf:'每日一笺'}
+ const k=location.pathname.split('/')[1]
+ const read=key=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch{return []}}
+ const recent=read('gx.recentTools')
+ if(Object.hasOwn(tools,k)&&location.pathname==='/'+k+'/'){
+  try{localStorage.setItem('gx.recentTools',JSON.stringify([k,...recent.filter(v=>v!==k)].slice(0,6)))}catch{}
+ }
+ if(!$('#dailyReading'))return
+ const nav=$('#gxRecent')
+ const link=(parent,url,label)=>{
+  const a=document.createElement('a');a.href=url;a.textContent=label;parent.append(a)
+ }
+ for(const key of recent.slice(0,6))if(Object.hasOwn(tools,key))link(nav,'/'+key+'/',tools[key])
+ if(nav.childElementCount){nav.prepend('最近使用');nav.hidden=false}
+ const saved=read('gx.progress.v1').find(v=>/^\/library\/[a-z]+\/\d+\/#para-\d+$/.test(v.href)&&!read('gx.completed')[v.href.split('#')[0]])
+ if(saved)link($('#gxResume'),saved.href,'继续阅读　'+saved.title+' ›')
+ const box=$('#dailyReading'),[books,poems,idioms]=JSON.parse(box.dataset.titles)
+ function draw(){
+  const n=Math.floor(Date.parse(date)/864e5)+73000
+  const [id,title,total]=books[n%books.length],i=Math.floor(n/books.length)%total+1
+  box.replaceChildren()
+  link(box,'/library/'+id+'/'+i+'/','古籍　'+title+' · 第 '+i+' 篇')
+  link(box,'/library/tang/'+(1+n%poems.length)+'/','唐诗　'+poems[n%poems.length])
+  link(box,'/arts/idiom/#entry-'+(1+n%idioms.length),'典故　'+idioms[n%idioms.length])
+  const l=Solar.fromYmd(...date.split('-').map(Number)).getLunar()
+  const term=l.getPrevJieQi(true).getName(),index=(LunarUtil.JIE_QI.indexOf(term)+21)%24
+  const season=$('#gxInSeason')
+  season.replaceChildren()
+  link(season,'/jieqi/'+(index+1)+'/','当令 · '+term)
+  link(season,'/gallery/hou/#plate-'+(index*3+1),'三候画卷')
+  link(season,['/arts/','/colors/','/library/song/','/connections/'][Math.floor(index/6)],['春日花信','夏日色谱','秋声入词','冬至合读'][Math.floor(index/6)])
+  const festival={'1-1':'春节','1-15':'元宵','5-5':'端午','7-7':'七夕','8-15':'中秋','9-9':'重阳'}[l.getMonth()+'-'+l.getDay()]
+  if(festival){
+   $('#daily').dataset.festival=festival
+   $('#daily .gxMotto').textContent=festival+'　·　'+({春节:'新岁启封',元宵:'灯火上元',端午:'艾香满庭',七夕:'星河相望',中秋:'月满人间',重阳:'登高望远'})[festival]
+  }else delete $('#daily').dataset.festival
+ }
+ draw();window.addEventListener('gx-day',draw)
 })()

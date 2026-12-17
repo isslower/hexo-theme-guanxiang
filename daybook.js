@@ -40,6 +40,12 @@ const daybook=(()=>{
    const year=+date.slice(0,4)
    const info=JSON.parse($('#stations').textContent)
    station=sel.value
+   try{localStorage.setItem('gx.port',station)}catch{}
+   const years=info[station].years
+   sel.parentElement.nextElementSibling.title=year+' 年 · 香港天文台'
+   let coverage=$('#gxCoverage')
+   if(!coverage){coverage=document.createElement('small');coverage.id='gxCoverage';sel.parentElement.after(coverage)}
+   coverage.textContent=year+' 年 · 收录 '+years.length+' 年（'+Math.min(...years)+'—'+Math.max(...years)+'）'
    if(!info[station]?.years.includes(year)){
      out.textContent='该站暂无 '+year+' 年潮汐表，请切换日期或站点。'
      return
@@ -67,6 +73,7 @@ const daybook=(()=>{
    const age=cycle(l.getYear()-4-LunarUtil.getJiaZiIndex(clash),60)+1
    const ages=i=>Array.from({length:49},(_,n)=>n+1).filter(n=>cycle(l.getYearZhiIndex()-n+1,12)===i)
    const peers=[(z+4)%12,(z+8)%12],lucky=peers.flatMap(ages).sort((a,b)=>a-b)
+   try{station=localStorage.getItem('gx.port')||station}catch{}
    const signs=Object.entries(JSON.parse($('#stations').textContent))
    const times=l.getTimes()
    const original=Date.now()+28800000

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="robots" content="noindex">
 <script>
@@ -10,17 +10,17 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>山径未通 · 观象</title>
-<meta name="description" content="山径未通 · 观 象 / 404 山径未通 找不到这一页。链接可能有误，或文章已迁往别处。 站内搜索 返回首页 典籍书架 今日黄历 观象画卷"><link rel="canonical" href="https://gx.dosbat.com/404.html">
+<meta name="description" content="山径未通 · 观 象 / 404 山径未通 此页未找到，请核对网址或搜索站内文章。 站内搜索 返回首页 典籍书架 今日黄历 观象画卷"><link rel="canonical" href="https://gx.dosbat.com/404.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="山径未通 · 观象"><meta property="og:description" content="山径未通 · 观 象 / 404 山径未通 找不到这一页。链接可能有误，或文章已迁往别处。 站内搜索 返回首页 典籍书架 今日黄历 观象画卷"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/404.html">
+<meta property="og:title" content="山径未通 · 观象"><meta property="og:description" content="山径未通 · 观 象 / 404 山径未通 此页未找到，请核对网址或搜索站内文章。 站内搜索 返回首页 典籍书架 今日黄历 观象画卷"><meta property="og:image" content="https://gx.dosbat.com/lake.webp"><meta property="og:url" content="https://gx.dosbat.com/404.html">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/gx-42966d394913d0.css">
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/gx-b3e524ddf58cdd.js"></script>
-<link rel="stylesheet" href="/gx-f54431e7643fd5.css">
-<script defer src="/gx-76fb5fb3688fd4.js"></script>
+<script defer src="/gx-61c2b830242893.js"></script>
+<link rel="stylesheet" href="/gx-6dbe4968973ad1.css">
+<script defer src="/gx-e260aa516c4905.js"></script>
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body data-route="404.html">
@@ -50,12 +50,14 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 <section class="gxLost">
 <div><small>观 象　 /　 404</small><h1>山径未通</h1>
-<p>找不到这一页。链接可能有误，或文章已迁往别处。</p>
+<p>此页未找到，请核对网址或搜索站内文章。</p>
 <form action="/" id="findPage"><input aria-label="站内关键词" placeholder="试试文章名、节气或卦名" type="search" maxlength="70"><button>站内搜索</button></form>
 <nav><a href="/">返回首页</a><a id="nearby" href="/library/">典籍书架</a><a href="/huangli/">今日黄历</a><a href="/gallery/">观象画卷</a></nav></div>
 </section>
 <script>
 (()=>{
+ const lines=['行到水穷处，坐看云起时。　王维','山重水复疑无路，柳暗花明又一村。　陆游','不识庐山真面目，只缘身在此山中。　苏轼']
+ const verse=document.createElement('p');verse.textContent=lines[Math.floor(Math.random()*lines.length)];document.querySelector('.gxLost h1').after(verse)
  const k=location.pathname.split('/')[1],names={library:'典籍书架',tarot:'塔罗牌',gallery:'观象画卷',yijing:'六十四卦',poem:'一笺诗签',jieqi:'二十四节气',myths:'神话宇宙',culture:'文化百科'}
  if(Object.hasOwn(names,k)&&k!=='gallery'&&k!=='poem'){
  const a=document.getElementById('nearby');a.href='/'+k+'/';a.textContent=names[k]}
@@ -76,6 +78,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 
 
+
 </main>
 <div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
 <footer class="wrap gxFoot">
@@ -87,7 +90,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a></div>
-  <div class="gxFootNote"><span>观象　·　易经、黄历与塔罗</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">

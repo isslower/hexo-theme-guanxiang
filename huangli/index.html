@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
 <script>
@@ -18,10 +18,10 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/lunar.js"></script><link rel="stylesheet" href="/daybook.css"><script defer src="/daybook.js"></script><script defer src="/gx-b3e524ddf58cdd.js"></script>
-<link rel="stylesheet" href="/gx-f54431e7643fd5.css">
-<script defer src="/astro.js"></script><script defer src="/orbit.js"></script><script defer src="/gx-76fb5fb3688fd4.js"></script>
-<script defer src="/planner.js"></script>
+<script defer src="/lunar.js"></script><link rel="stylesheet" href="/daybook.css"><script defer src="/daybook.js"></script><script defer src="/gx-61c2b830242893.js"></script>
+<link rel="stylesheet" href="/gx-6dbe4968973ad1.css">
+<script defer src="/astro.js"></script><script defer src="/orbit.js"></script><script defer src="/gx-e260aa516c4905.js"></script>
+<script defer src="/planner.js"></script><script defer src="/yearlight.js"></script>
 <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"黄历查询","url":"https://gx.dosbat.com/huangli/","image":"https://gx.dosbat.com/covers/2159f95180d0e5d68d24.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"黄历查询","item":"https://gx.dosbat.com/huangli/"}]}]}</script></head>
 <body data-route="huangli/index.html">
 <header><div class="wrap bar">
@@ -52,6 +52,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <div class="paths"><a href="/festivals/">传统节日</a><a href="/calendar/">万年历月视图</a><a href="/calendar/?yi=嫁娶">吉日筛选</a><a href="/calendar/#solarIn">公农历互转</a></div><div id="daily" class="hero"></div><div id="detail"></div><script type="application/json" id="stations">{"QUB":{"name":"鲗鱼涌","years":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028]},"CCH":{"name":"长洲","years":[2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028]},"TAO":{"name":"大澳","years":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028]},"CLK":{"name":"赤鱲角东","years":[2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028]},"TBT":{"name":"尖鼻咀","years":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028]},"TPK":{"name":"大埔滘","years":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028]}}</script>
 
 
+
 <section id="dateDesk">
 <div class="dateActions"><button id="simpleDay" aria-pressed="false">简洁版</button><a href="#everyday">今日生活</a><a href="#dates">日期工具</a><a href="#ephemeris">日月升落</a><a href="#signDay">观象日签</a></div>
 <div id="timeRail"></div><small id="nextInstant"></small><div id="timeMeter"></div>
@@ -61,7 +62,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <article id="dates"><details><summary>批量公农历转换</summary><p>每行一项，年、月、日用空格分开。农历闰月请在月份前加负号。</p><select aria-label="转换方向" id="convertMode"><option>公历转农历</option><option>农历转公历</option></select><textarea rows="4" id="batchDate" placeholder="2026 12 17" aria-label="待转换日期"></textarea><button id="convertMany">逐行转换</button><div id="converted"></div></details><h2>日期与纪念日</h2><p id="festNear"></p><div class="dateFields"><label>起始日期<input type="date" id="fromDay"></label><label>结束日期<input type="date" id="toDay"></label><label>推算天数<input type="number" id="addDays" min="-73000" max="73000" value="100"></label></div>
 <div class="dateActions"><button data-plus="100">百日</button><button data-plus="year">一周年</button><button data-plus="today">从今天算</button></div><p id="diff" aria-live="polite"></p>
 <h2>生日历</h2><small>仅保存在当前浏览器。填写出生的公历日期，可按当日对应的农历重复。闰月生日在无同名闰月时取普通月，遇小月取月末。</small>
-<form id="birthForm" class="dateFields"><label>称呼<input required id="who" maxlength="18" placeholder="家人或朋友"></label><label>公历生日<input required id="born" type="date" min="1901-01-01" max="2099-12-31"></label><label>每年重复<select id="repeat"><option>公历</option><option>农历</option><option>公历纪念日</option></select></label><button class="cta">记下生日</button></form>
+<form id="birthForm" class="dateFields"><label>称呼<input required id="who" maxlength="18" placeholder="家人或朋友"></label><label>公历起始日<input required id="born" type="date" min="1901-01-01" max="2099-12-31"></label><label>每年重复<select id="repeat"><option>公历</option><option>农历</option><option>公历纪念日</option><option>农历纪念日</option></select></label><button class="cta">保存日期</button></form>
 <button id="exportDays">导出下次生日与纪念日 ICS</button><div id="birthList"></div></article>
 <article id="signDay"><h2>观象日签</h2><div class="dateActions"><select aria-label="日签风格" id="paperKind"><option>山水宣纸</option><option>朱砂印历</option><option>玄夜金笺</option></select><a id="signSave" download>保存日签</a><button id="copyDay">复制文字</button><button id="copyLink">分享链接</button></div><canvas id="dayPrint" width="1080" height="1440" aria-label="日期、宜忌及诗句海报"></canvas><small id="copied" role="status"></small></article>
 <script type="application/json" id="verses">[["登鹳雀楼","王之涣","白日依山尽，黄河入海流。欲穷千里目，更上一层楼。"],["鹿柴","王维","空山不见人，但闻人语响。返景入深林，复照青苔上。"],["赋得古原草送别","白居易","离离原上草，一岁一枯荣。野火烧不尽，春风吹又生。远芳侵古道，晴翠接荒城。又送王孙去，萋萋满别情。"],["问刘十九","白居易","绿蚁新醅酒，红泥小火炉。晚来天欲雪，能饮一杯无？"],["独坐敬亭山","李白","众鸟高飞尽，孤云独去闲。相看两不厌，只有敬亭山。"],["春晓","孟浩然","春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。"],["竹里馆","王维","独坐幽篁里，弹琴复长啸。深林人不知，明月来相照。"],["早发白帝城","李白","朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。"],["咏柳","贺知章","碧玉妆成一树高，万条垂下绿丝绦。不知细叶谁裁出，二月春风似剪刀。"],["早春呈水部张十八员外·其一","韩愈","天街小雨润如酥，草色遥看近却无。最是一年春好处，绝胜烟柳满皇都。"],["鸟鸣涧","王维","人闲桂花落，夜静春山空。月出惊山鸟，时鸣春涧中。"],["绝句二首·其二","杜甫","江碧鸟逾白，山青花欲燃。今春看又过，何日是归年。"],["池上·其二","白居易","小娃撑小艇，偷采白莲回。不解藏踪迹，浮萍一道开。"],["小儿垂钓","胡令能","蓬头稚子学垂纶，侧坐莓苔草映身。路人借问遥招手，怕得鱼惊不应人。"],["山亭夏日","高骈","绿树阴浓夏日长，楼台倒影入池塘。水晶帘动微风起，满架蔷薇一院香。"],["山中与幽人对酌","李白","两人对酌山花开，一杯一杯复一杯。我醉欲眠卿且去，明朝有意抱琴来。"],["秋夕","杜牧","银烛秋光冷画屏，轻罗小扇扑流萤。天阶夜色凉如水，卧看牵牛织女星。"],["山行","杜牧","远上寒山石径斜，白云生处有人家。停车坐爱枫林晚，霜叶红于二月花。"],["宿建德江","孟浩然","移舟泊烟渚，日暮客愁新。野旷天低树，江清月近人。"],["九月九日忆山东兄弟","王维","独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。"],["江雪","柳宗元","千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪。"],["逢雪宿芙蓉山主人","刘长卿","日暮苍山远，天寒白屋贫。柴门闻犬吠，风雪夜归人。"],["夜雪","白居易","已讶衾枕冷，复见窗户明。夜深知雪重，时闻折竹声。"],["静夜思","李白","床前明月光，疑是地上霜。举头望明月，低头思故乡。"]]</script>
@@ -88,7 +89,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
   <div class="gxFootCol"><strong>人文探索</strong><a href="/questions/">人间百问</a><a href="/culture/">文化百科</a><a href="/museum/">博物馆</a><a href="/ritual/">道教科仪</a></div>
   <div class="gxFootCol"><strong>阅读与设置</strong><a href="/gallery/">观象画卷</a><a href="/library/#myShelf">我的书架</a><button id="displayPrefs">显示与导航</button><button id="motionSwitch">关闭动态效果</button></div>
   <div class="gxFootCol"><strong>站点信息</strong><a href="/about/">关于观象</a><a href="/updates/">更新日志</a><a href="/credits.html">资料来源</a><a href="/about/#offline">离线安装</a></div>
-  <div class="gxFootNote"><span>观象　·　易经、黄历与塔罗</span><span>历注仅供民俗参考</span></div>
+  <div class="gxFootNote"><span>观象　·　以历法记时，以图文读古今　33 部典籍及选本 · 490 幅画卷</span><span>历注仅供民俗参考</span></div>
 </footer>
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">

@@ -34,7 +34,7 @@
    try{
     if(!navigator.serviceWorker.controller)await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,8000))])
     await cache.add('/offline-books.js')
-    await cache.add('/shelf.js')
+    await cache.add('/codex.js')
     for(const url of urls){
      state.textContent='正在保存 '+count+' / '+urls.length
      const response=await fetch(url,{cache:'reload'})

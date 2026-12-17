@@ -177,3 +177,85 @@ article .voicing{background:#d3aa5433}
 .featureLinks a,.quick a{min-height:44px}
 .gxRelated{gap:0 12px}
 }
+
+@font-face{font-family:gxBrush;src:url(/brush.woff2) format("woff2");font-display:swap}
+:root:not(.night){--sheet:#F8F6EF;--ink:#24332D;--pine:#24574B;--red:#B64132}
+:root{--gxGold:#B79558;--gxCorner:14px}
+html:not(.night) body{background-color:#F8F6EF}
+html.night body{background-color:#111E29}
+.night main img:not(.navMark){filter:brightness(.86)}
+.night main img:hover{filter:brightness(1)}
+main :is(.gxTile,.panel,.folio,.gxTwin>*,.gxSpread>*){border-radius:var(--gxCorner);border:1px solid var(--rule);box-shadow:0 4px 20px #14251a06}
+.gxMotto,.gxTwin h2,.gxSpread h2,#inkPick strong,.heading h2,.inkTitle{font-family:gxBrush,var(--song);font-weight:400;letter-spacing:.08em}
+.gxMotto{position:relative;font-size:clamp(25px,3.4vw,46px);line-height:1.25;margin-bottom:18px;z-index:1}
+#daily[data-festival]{border:2px solid #b79558}
+#daily[data-festival] .gxMotto{color:#a03928}
+#daily[data-festival="端午"] .gxMotto{color:#145949}
+#daily[data-festival="中秋"] .gxMotto,.night #daily[data-festival] .gxMotto{color:#f6ce8a}
+.gxMist{position:absolute;pointer-events:none;width:70%;height:23%;right:0;top:45%;background:radial-gradient(ellipse,#fff9e865,transparent 70%);animation:gxBreeze 22s ease-in-out alternate infinite}
+@keyframes gxBreeze{to{transform:translate(-28%,22%);opacity:.45}}
+#usual summary{cursor:pointer;color:var(--pine);padding:10px;text-align:center}
+#gxRecent:not([hidden]),.gxBrand{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;font-size:15px}
+#gxRecent a,#gxResume a{padding:10px 0}
+.gxBrand img{width:110px;height:80px;object-fit:contain;background:#f8f6ef;padding:6px;display:block}
+#gxResume,#gxInSeason{justify-content:center;text-align:center;margin:22px 0}
+.gxTwin,.gxSpread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0}
+.gxTwin>*,.gxSpread section{padding:clamp(16px,2.5vw,30px);overflow:hidden}
+.gxTwin a>img{width:100%;height:auto;aspect-ratio:2.9;object-fit:cover;border-radius:8px}
+.gxTwin h2,.gxSpread h2{margin:0 0 .4em;font-size:29px}
+.gxTwin>a h2{margin:.25em 0 0}
+#dailyReading a{display:block;border-top:1px solid var(--rule);padding:10px 0;line-height:1.65}
+#inkPick{position:relative;overflow:hidden;display:block;min-height:250px;color:#fff9ea;background:#244b43}
+#inkPick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#inkPick span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:24px;background:linear-gradient(transparent,#10261deb)}
+#inkPick strong{font-size:36px;line-height:1.35}
+#inkPick em{font-style:normal;font-size:15px}
+#inkPick i{position:absolute;top:20px;right:20px;writing-mode:vertical-rl;color:#fffaf1;background:#b64132;font:21px gxBrush;padding:5px;border:3px double;border-radius:4px}
+.gxBlank{padding:88px 10px 22px;text-align:center;background:url(/thumb/zen/14.webp) center 8px/128px 70px no-repeat}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.18s}}
+.still{view-transition-name:none}
+@media(max-width:720px){.gxSpread,.gxTwin{grid-template-columns:1fr;gap:12px;margin:15px 0}.gxMotto{font-size:23px;margin-right:40px}.gxTwin>*,.gxSpread section{padding:16px}#inkPick{min-height:216px}#inkPick span{padding:16px}}
+
+
+.gxDayNav,.gxPageBar,#gxCodex :is(header,footer){display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto}
+.gxDayNav button,.gxPageBar button,#gxCodex button,#signDay button{min-height:42px;padding:6px 12px;border-radius:9px;border:1px solid var(--rule);color:var(--pine)}
+.gxDayNav [aria-pressed=true],.gxPageBar [aria-pressed=true]{background:var(--pine);color:var(--sheet)}
+#seven .gxMatch{box-shadow:inset 0 0 0 2px var(--pine)}
+.sunBars a{display:grid;grid-template-columns:3em 9em 1fr 6em;align-items:center;min-height:36px;gap:6px;border-bottom:1px solid var(--rule);font-size:15px}
+.sunBars i{background:var(--gxGold);height:8px;border-radius:6px}
+.heatMap{overflow:auto;padding:6px 0}
+.heatMap>div{display:grid;grid-template-columns:3em repeat(31,minmax(24px,1fr));gap:3px;min-width:880px;margin:3px 0;font-size:14px}
+.heatMap a{border-radius:4px;text-align:center;background:var(--rule);color:var(--ink)}
+.heatMap [data-suit=宜]{background:#24574b;color:white}
+.heatMap [data-suit=忌]{background:#b64132;color:white}
+.gxPageBar{font-size:15px;background:var(--sheet);border-block:1px solid var(--rule);padding:8px;position:sticky;top:0;z-index:6}
+.gxPageBar select{max-width:45vw}
+.gxPageBar output{font-size:14px}
+.gxAlign section{margin:14px 0;border-inline-start:2px solid var(--gxGold);padding-inline:14px}
+#gxCodex{width:min(96vw,1200px);max-width:96vw;height:90dvh;max-height:92dvh;overflow:hidden;background:#f8f6ef;color:#24332d;padding:16px;border:1px solid #b79558}
+#gxCodex[open]{display:grid;grid-template-rows:auto 1fr auto}
+#gxCodex :is(header,footer){position:static;width:100%;padding:0;justify-content:space-between;margin:0;background:transparent;min-height:54px;border:0;color:inherit}
+#gxCodex strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:center}
+#gxCodex section{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:38px;padding:14px;border:4px double #b79558;background:linear-gradient(90deg,transparent 48%,#82664021 50%,transparent 52%)}
+#gxCodex section div{min-width:0;min-height:0;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font:var(--size)/var(--leading) var(--song);text-align:justify}
+#gxCodex.upright section{direction:rtl}
+#gxCodex.upright section div{writing-mode:vertical-rl;direction:ltr}
+.night #gxCodex{color:#f4e9d5;background:#132833}
+.gxLex{max-width:min(90vw,420px);padding:24px}
+@media(max-width:720px){
+.gxDayNav{gap:3px}.gxDayNav button{font-size:14px;padding:6px 9px}
+.sunBars a{font-size:13px;grid-template-columns:2.5em 8em 1fr 5em;gap:2px}
+#gxCodex{padding:8px}#gxCodex section{grid-template-columns:1fr;background:none;padding:8px}
+#gxCodex section div+div{display:none}
+.gxPageBar{position:static}
+}
+.gxLens{overflow:hidden}
+#lightbox .gxLens img{margin-bottom:0}
+.gxLens+.row{margin-top:14px}
+.gxDayNav button .gxGlyph,.gxPageBar button .gxGlyph,#signDay button .gxGlyph{display:inline-block;width:1.06em;height:1.06em;vertical-align:-.15em;margin-right:4px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#gxCodex section{position:relative}
+#gxCodex section:before{content:"";position:absolute;inset:8% auto 8% -8px;width:9px;background:repeating-linear-gradient(to bottom,#977846 0 3px,transparent 3px 22%);border-left:1px solid #977846;pointer-events:none}
+#gxCodex.upright section:before{left:auto;right:-8px}
+.soundText ruby{cursor:help}
+@media(max-width:400px){.gxDayNav button{padding:5px 7px}}
+.night #daily[data-festival] .gxMotto{color:#f5d6a5}

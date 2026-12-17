@@ -69,7 +69,7 @@
  if($('#nowStrip')){
   const home=()=>{
    const l=lunar(date)
-   $('#nowStrip').innerHTML='<a href="/huangli/?date='+date+'">'+(date===today?'此刻 · '+names[period()]+'时':l.getDayInGanZhi()+'日')+'</a><a href="/jieqi/">'+l.getWuHou()+'</a><a href="/huangli/?date='+date+'#signDay">保存日签 ›</a>'
+   $('#nowStrip').innerHTML='<a href="/huangli/?date='+date+'">'+(date===today?'此刻 · '+names[period()]+'时':l.getDayInGanZhi()+'日')+'</a><a href="/jieqi/">'+l.getPrevJieQi(true).getName()+' · '+l.getWuHou()+' · '+l.getYueXiang()+'</a><a href="/huangli/?date='+date+'#signDay">保存日签 ›</a>'
    if(window.Astro){
     const o=new Astro.Observer(39.904,116.407,0),start=new Date(date+'T00:00:00+08:00')
     const times=[1,-1].map(d=>new Date(+Astro.SearchRiseSet('Sun',o,d,start,1).date+28800000).toISOString().slice(11,16))
@@ -98,7 +98,7 @@
  simple(!deep()&&read('gx.brief')===true)
  window.addEventListener('hashchange',()=>{if(deep()){simple(false);document.getElementById(location.hash.slice(1))?.scrollIntoView()}})
  $('#simpleDay').onclick=()=>{const next=!root.classList.contains('simpleDay');simple(next);write('gx.brief',next)}
- const titles={'建除':'按月建轮排建、除、满、平等十二日序。','胎神':'旧俗中的方位符号，不作健康判断。','值神':'历书为日期或时辰轮排的神名。','冲煞':'地支相隔六位称冲，煞指民俗方位。','彭祖':'以天干地支排列的民间禁忌歌诀。','纳音':'六十甲子两两配合，共三十组传统称谓。','九星':'按洛书次序轮转的传统九星。'}
+ const titles={'吉神':'传统历书列出的当日吉神名目。','凶神':'历书中提醒趋避的神煞名目。','财神':'传统历书中与财帛相关的象征方位。','喜神':'民俗中迎喜所取的象征方位。','福神':'传统祈福时所取的方位。','三合':'十二地支按相隔四位组成的四组三支关系。','六合':'地支两两相合的六组配对。','三煞':'按地支三合局推得的民俗方位。','建除':'按月建轮排建、除、满、平等十二日序。','胎神':'旧俗中的方位符号，不作健康判断。','值神':'历书为日期或时辰轮排的神名。','冲煞':'地支相隔六位称冲，煞指民俗方位。','彭祖':'以天干地支排列的民间禁忌歌诀。','纳音':'六十甲子两两配合，共三十组传统称谓。','九星':'按洛书次序轮转的传统九星。'}
  const mount=()=>{
   dock.innerHTML='<option value="">跳转章节</option>'
   all('#detail .folio').forEach((s,i)=>{
@@ -159,14 +159,15 @@
   $('#birthAlert')?.remove();upcoming.length=0;const list=$('#birthList');list.replaceChildren()
   birthdays.forEach(([name,s,type],i)=>{
    const l=lunar(s),start=s>today?s:today,y=+start.slice(0,4)
-   let next=type==='农历'?nextLunar(l.getMonth(),l.getDay(),start):solarAnn(s,y)
+   let next=type.startsWith('农历')?nextLunar(l.getMonth(),l.getDay(),start):solarAnn(s,y)
    if(next<start)next=solarAnn(s,y+1)
    if(Date.parse(next)-Date.parse(today)<=7*day){
     if(!$('#birthAlert'))$('#dateDesk').insertAdjacentHTML('afterbegin','<a id="birthAlert" href="#birthList">近期提醒　</a>')
     $('#birthAlert').append(name+' · '+(next===today?'今天':next)+'　')
    }
    upcoming.push([name,next,type]);const row=document.createElement('p'),del=document.createElement('button')
-   row.textContent=name+' · '+type+' '+(type==='农历'?l.getMonthInChinese()+'月'+l.getDayInChinese():s.slice(5))+' · '+next+'（还有 '+((Date.parse(next)-Date.parse(today))/day)+' 天）'
+   const years=type.startsWith('农历')?lunar(next).getYear()-l.getYear():+next.slice(0,4)-Number(s.slice(0,4))
+   row.textContent=name+' · '+(years>0?years+' 周年 · ':'')+type+' '+(type.startsWith('农历')?l.getMonthInChinese()+'月'+l.getDayInChinese():s.slice(5))+' · '+next+'（还有 '+((Date.parse(next)-Date.parse(today))/day)+' 天）'
    del.textContent='移除';del.onclick=()=>{birthdays.splice(i,1);write('gx.bdays',birthdays);listBirth()};row.append(del);list.append(row)
   })
  }
@@ -205,7 +206,8 @@
   $('#signSave').download='观象-'+date+'.png';$('#signSave').href=canvas.toDataURL('image/png')
  }
  new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!visible){visible=true;card()}},{rootMargin:'400px'}).observe(canvas)
- $('#paperKind').onchange=card
+ window.gxDrawPaper=()=>{visible=true;return card()}
+ $('#paperKind').onchange=()=>{$('#signSave').removeAttribute('href');card()}
  for(const key of ['copyDay','copyLink'])$('#'+key).onclick=async()=>{
   const value=key==='copyDay'?text:location.origin+'/huangli/?date='+date+'#signDay'
   try{await navigator.clipboard.writeText(value);$('#copied').textContent='已复制'}catch{$('#copied').textContent=value}

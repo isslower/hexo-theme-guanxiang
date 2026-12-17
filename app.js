@@ -1,7 +1,10 @@
 const $ = s => document.querySelector(s)
 window.gxIcon=(el,name)=>{
- const paths={sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19',moon:'M20.8 14.1A9 9 0 1 1 9.9 3.2 8 8 0 0 0 20.8 14.1Z',close:'M5 5l14 14M19 5L5 19',up:'M5 13l7-7 7 7M12 6v15M6 3h12',heart:'M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13Z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'}
+ const paths={book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20M5 9H9M5 12H9M15 9H19M15 12H19',scroll:'M6 4H19A2 2 0 0 1 21 6V8H17V18A2 2 0 0 1 15 20H5A2 2 0 0 1 3 18V16H13V18A2 2 0 0 0 15 20M6 16V4M17 8V6A2 2 0 0 1 19 4M10 8V12M13 8V11',landscape:'M3 4H21V20H3ZM3 17L10 10L14 14L17 11L21 15M17 8A1.5 1.5 0 1 1 14 8A1.5 1.5 0 1 1 17 8',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19',moon:'M20.8 14.1A9 9 0 1 1 9.9 3.2 8 8 0 0 0 20.8 14.1Z',close:'M5 5l14 14M19 5L5 19',up:'M5 13l7-7 7 7M12 6v15M6 3h12',heart:'M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13Z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'}
  el.innerHTML='<svg class="gxGlyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'
+}
+window.gxLabel=(el,name,label)=>{
+ const icon=document.createElement('span');gxIcon(icon,name);el.replaceChildren(icon.firstChild,document.createTextNode(label))
 }
 gxIcon($('#search'),'search')
 document.querySelectorAll('dialog button[aria-label^="关闭"]').forEach(el=>gxIcon(el,'close'))
@@ -52,6 +55,7 @@ function render(){
   const termIndex=(LunarUtil.JIE_QI.indexOf(prev.getName())+21)%24
   $('#daily').dataset.season=Math.floor(termIndex/6)
   $('#daily').innerHTML=`
+    ${$('#nowStrip')?'<div class="gxMotto">观天地，静得本心</div><div class="gxMist"></div>':''}
     <a class="seasonTag" href="/jieqi/${termIndex+1}/">${prev.getName()}<i>观象</i></a><div class="daybar"><button aria-label="前一天" data-step="-1" ${date===min?'disabled':''}>‹</button>
     <label>${y} 年 ${m} 月 <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
     <input type="date" aria-label="选择日期" min="${min}" max="${max}" value="${date}"></label>

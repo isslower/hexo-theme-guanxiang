@@ -41,11 +41,21 @@
  }
  const cities=[['北京',39.904,116.407],['上海',31.23,121.47],['广州',23.13,113.27],['深圳',22.54,114.06],['杭州',30.27,120.15],['成都',30.57,104.07],['西安',34.34,108.94],['香港',22.32,114.17],['乌鲁木齐',43.83,87.62],['南京',32.06,118.8],['天津',39.12,117.2],['重庆',29.56,106.55],['武汉',30.59,114.31],['长沙',28.23,112.94],['福州',26.08,119.3],['厦门',24.48,118.09],['济南',36.65,117.12],['青岛',36.07,120.38],['郑州',34.75,113.62],['合肥',31.82,117.23],['太原',37.87,112.55],['昆明',25.04,102.71],['贵阳',26.65,106.63],['南宁',22.82,108.37],['南昌',28.68,115.86],['兰州',36.06,103.83],['西宁',36.62,101.78],['银川',38.49,106.23],['呼和浩特',40.84,111.75],['石家庄',38.04,114.51],['沈阳',41.8,123.43],['长春',43.82,125.32],['哈尔滨',45.8,126.54],['大连',38.91,121.61],['拉萨',29.65,91.12],['海口',20.04,110.34],['三亚',18.25,109.51],['澳门',22.2,113.54],['台北',25.04,121.56],['宁波',29.87,121.55],['自定经纬度',0,0]]
  $('#city').innerHTML=cities.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
+ try{
+  const stored=JSON.parse(localStorage.getItem('gx.city'))
+  if(stored){
+   const i=cities.findIndex(c=>c[0]===stored.name)
+   if(i>=0)$('#city').value=i
+   if(stored.custom){$('#lat').value=stored.lat;$('#lon').value=stored.lon}
+  }
+ }catch{}
  function draw(){
   const custom=+$('#city').value===cities.length-1
   $('#coords').hidden=!custom
   const [,lat,lon]=custom?['',+$('#lat').value,+$('#lon').value]:cities[+$('#city').value]
   if(custom&&['#lat','#lon'].some(id=>!$(id).checkValidity())){$('#ephem').textContent='请核对经纬度';return}
+  window.gxObservation={name:cities[+$('#city').value][0],lat,lon,custom}
+  try{localStorage.setItem('gx.city',JSON.stringify({name:cities[+$('#city').value][0],lat,lon,custom}))}catch{}
   const observer=new A.Observer(lat,lon,0),start=new Date(date+'T00:00:00+08:00')
   const times=['Sun','Moon'].flatMap(body=>[1,-1].map(dir=>A.SearchRiseSet(body,observer,dir,start,1)?.date))
   const dur=Math.round((times[1]-times[0])/60000),fmt=t=>!Number.isFinite(t)||t<0?'跨日或无升落':Math.floor(t/60)+'时'+t%60+'分'

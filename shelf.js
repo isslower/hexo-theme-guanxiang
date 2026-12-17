@@ -18,6 +18,10 @@
  }
  function button(s,f){const b=document.createElement('button');b.textContent=s;b.onclick=f;return b}
  if(home||book){
+  const category=document.createElement('select')
+  category.ariaLabel='收藏分类'
+  for(const c of ['所有收藏','整篇收藏','段落书签','选文摘抄','含有批注'])category.add(new Option(c))
+  if(home){$('#shelfQuery').after(category);category.onchange=()=>render()}
   const render=()=>{
    const box=book||$('#continueBooks')
    box.replaceChildren()
@@ -30,13 +34,14 @@
    const list=$('#myNotes'),q=$('#shelfQuery').value.trim().toLowerCase(),all=read(key)
    list.replaceChildren()
    $('#saveNotes').disabled=!all.length
-   for(const v of all.filter(v=>[v.title,v.note,v.quote].join(' ').toLowerCase().includes(q))){
+   for(const v of all.filter(v=>[true,!v.href.includes('#'),v.href.includes('#')&&!v.excerpt,v.excerpt,v.note][category.selectedIndex]).filter(v=>[v.title,v.note,v.quote].join(' ').toLowerCase().includes(q))){
     const row=document.createElement('div');row.className='savedRow'
     const info=document.createElement('div');info.append(link(v))
     for(const s of [v.quote,v.note])if(s){const p=document.createElement('p');p.textContent=s;info.append(p)}
     row.append(info,button('删除',()=>{if(confirm('从本机删除这条收藏和批注？')&&put(key,read(key).filter(x=>x.href!==v.href)))render()}))
     list.append(row)
    }
+   list.classList.toggle('gxBlank',!list.children.length)
    if(!list.children.length)list.textContent=q?'没有匹配的收藏。':'在文章中点「收藏本篇」，或点古籍段落旁的序号做批注。'
   }
   if(home){
@@ -146,8 +151,10 @@
   function progress(){
    const vert=chapter.classList.contains('vertical'),r=chapter.getBoundingClientRect()
    if(r.top>innerHeight||r.bottom<0)return
+   if(document.querySelector('#gxCodex[open]'))return
    const idx=paras.findIndex(p=>{const v=p.getBoundingClientRect();return vert?v.left<r.right-35:v.bottom>Math.max(110,innerHeight*.24)})
    const i=idx<0?paras.length-1:idx
+   if(!paras.length)return
    put(last,[{href:path+'#'+paras[i].id,title:title+' · 第 '+(i+1)+' 段'},...read(last).filter(v=>!v.href.startsWith(base))])
   }
   const schedule=()=>{clearTimeout(timer);timer=setTimeout(progress,350)}
