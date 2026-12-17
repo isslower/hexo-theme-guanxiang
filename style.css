@@ -69,7 +69,29 @@ article h2,article .row:last-child{margin-top:32px}
 article p{margin:15px 0}
 .center{text-align:center;margin-top:22px}
 .hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:16px;margin:24px 0}
-footer.wrap{padding:28px 0;margin-top:50px;border-top:1px solid var(--rule);text-align:center}
+footer.gxFoot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:26px 4%;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--rule);padding:38px 2% 24px;text-align:left;line-height:1.6}
+.focusRead footer.gxFoot{display:none}
+.gxSignature{padding-top:2px;letter-spacing:.08em}
+.gxSignature img{display:block;margin-bottom:14px;height:auto}
+.gxSignature img+img,.night .gxSignature img:first-child{display:none}
+.night .gxSignature img+img{display:block}
+.gxFeeds{display:flex;align-items:center;gap:14px;margin-top:14px;color:var(--pine);letter-spacing:.04em}
+.gxFeeds a{display:flex;align-items:center;min-height:36px}
+.gxFeeds a+a:before{content:"";height:12px;border-left:1px solid var(--rule);margin-right:14px}
+.gxFootCol{display:flex;flex-direction:column;align-items:flex-start}
+.gxFootCol strong{font-size:16px;letter-spacing:.12em;color:var(--ink);margin-bottom:9px}
+.gxFootCol strong:before{content:"";display:inline-block;width:5px;height:5px;transform:rotate(45deg);background:var(--red);margin:0 9px 3px 1px}
+.gxFoot .gxFootCol :is(a,button){display:flex;align-items:center;min-height:32px;font:inherit;color:inherit;padding:0;border:none;background:none;text-align:left}
+.gxFoot :is(a,button):is(:hover,:focus-visible){color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.gxFootNote{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-top:1px solid var(--rule);padding-top:16px;font-size:13px}
+@media(max-width:740px){
+ footer.gxFoot{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 6%;padding:26px 4% 30px}
+ .gxSignature{font-size:13px;letter-spacing:0}
+ .gxSignature img{width:min(104px,100%)}
+ .gxFootCol strong{font-size:15px;margin-bottom:6px}
+ .gxFoot .gxFootCol :is(a,button),.gxFeeds a{min-height:40px}
+ .gxFootNote{justify-content:center;font-size:12px;letter-spacing:0}
+}
 dialog{width:min(520px,92%);padding:26px;color:inherit}
 dialog::backdrop{background:#14201a77}
 dialog form{float:right;font-size:24px}
