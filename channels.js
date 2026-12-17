@@ -134,6 +134,15 @@ if($('#calc')){
      change[6-n]=1-change[6-n]
      const a=book.find(g=>g.bits===bits),b=book.find(g=>g.bits===change.join(''))
      result='<h2>'+a.title+' 之 '+b.title+'</h2><p>年支、农历月、日相加为 '+year+' + '+m+' + '+d+' = '+sum+'，再加时支序数 '+h+' 得 '+total+'。分别除八取余，得上'+up.name+'、下'+down.name+'。总数除六取余，第 '+n+' 爻动。余零取满数。</p><div class="compare">'+[a,b].map(g=>'<a href="/yijing/'+g.id+'/">'+g.title+symbol(g.bits)+g.body[0]+'</a>').join('')+'</div><p>'+a.body[n]+'</p>'
+     const phases='木火土金水',elem=t=>({乾:'金',兑:'金',离:'火',震:'木',巽:'木',坎:'水',艮:'土',坤:'土'})[t.name]
+     const desc=g=>{
+      const pair=[g.bits.slice(0,3),g.bits.slice(3)].map(x=>tri.find(t=>t.bits===x))
+      const [ti,yong]=n<=3?pair:pair.reverse()
+      const step=(phases.indexOf(elem(yong))-phases.indexOf(elem(ti))+5)%5
+      return g.title+' · 体 '+ti.name+elem(ti)+'，用 '+yong.name+elem(yong)+' · '+['比和','体生用','体克用','用克体','用生体'][step]
+     }
+     const middle=book.find(g=>g.bits===bits.slice(1,4)+bits.slice(2,5))
+     result+='<h3>体用与互卦</h3><p>采用梅花易数常见动静分体用法。动爻所在经卦为用，静侧为体。互卦取三四五爻为上、二三四爻为下。互变沿用原来的体用位置。仅供民俗研习。</p>'+[a,middle,b].map((g,j)=>'<p><a href="/yijing/'+g.id+'/">'+['本','互','变'][j]+' · '+desc(g)+'</a></p>').join('')
    }else{
      const ec=l.getEightChar();ec.setSect(2)
      const cols=['Year','Month','Day','Time']

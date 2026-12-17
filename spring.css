@@ -107,3 +107,45 @@ article .voicing{background:#d3aa5433}
  .focusRead .reader.splitRead .gxOriginal{position:static}
  #readTools .studyLine{font-size:14px}
 }
+
+.featureLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:14px 0}
+.featureLinks :is(button,a){border:1px solid var(--rule);padding:8px 12px;border-radius:22px;color:var(--pine);font-size:15px;background:var(--surface)}
+.featureLinks :is(button[aria-pressed=true],a:hover){background:var(--pine);color:var(--sheet)}
+#yearScroll{position:relative;display:flex;gap:18px;align-items:start;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--pine) transparent}
+#yearScroll:after{content:"";flex:none;width:max(0px,100% - 550px)}
+#yearScroll .monthLeaf{flex:none;width:min(550px,100%);scroll-snap-align:start;margin:0;overflow:hidden;border-inline:6px double #aa8855}
+[data-hour-art="5"] #daily .hourArt{opacity:.33}
+.monthLeaf img,#artsHall .gxTile img{width:100%;aspect-ratio:3;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.monthLeaf .gxTile{margin-top:10px}
+.monthLeaf p{margin:.25em 0}
+.monthSky>div{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.monthSky a{font:13px/1.5 Georgia,serif;text-align:center}
+.monthSky svg{display:block;width:min(24px,100%);margin:auto;stroke:none}
+.artIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--gap);margin-top:18px}
+.artIndex section{border-block-start:1px solid var(--rule);padding:12px 0;content-visibility:auto;contain-intrinsic-size:auto 170px}
+.artIndex section h2{font-size:20px;margin:6px 0}
+.artIndex section p{font-size:16px;margin:.45em 0}
+#artsHall .gxTile img{aspect-ratio:2}
+#artsHall .gxFlex :is(select,input){padding:10px;min-width:0;max-width:100%}
+@media(max-width:540px){.monthSky>div{grid-template-columns:repeat(8,1fr)}.featureLinks :is(a,button){font-size:14px;padding:7px}.featureLinks{gap:4px}}
+
+
+#daily .hourArt{position:absolute;top:0;right:0;width:49%;height:72%;z-index:-1;pointer-events:none;stroke:none;opacity:.72;background:linear-gradient(180deg,color-mix(in srgb,var(--light) 36%,transparent),transparent 85%);mask-image:linear-gradient(90deg,transparent,black 24%)}
+:is([data-hour-art="0"],[data-hour-art="1"],[data-hour-art="10"],[data-hour-art="11"]) #daily .hourArt{background:linear-gradient(#142445b0,transparent)}
+#atmosphere{padding:8px;margin-right:8px}
+@media(prefers-reduced-motion:no-preference){html:not(.still) .hourArt g{animation:gxGlow 8s ease-in-out infinite alternate}html:not(.still) #yaoTarget .symbol{animation:paperIn .32s ease-out}}
+@keyframes gxGlow{to{opacity:.55;transform:translateX(5px)}}
+@media(max-width:680px){#daily .hourArt{width:100%;top:auto;bottom:0;height:42%;mask-image:linear-gradient(transparent,black 30%)}}
+#yaoLines{display:grid;gap:5px}
+#yaoLines button,.gxCells [role=button]{cursor:pointer;border-radius:6px;padding:9px;border:1px solid var(--rule)}
+#yaoLines button[aria-pressed=true],.gxCells [aria-pressed=true],.flowStrip [aria-pressed=true]{border-color:var(--red);color:var(--red)}
+#yaoTarget a{display:grid;justify-items:center;gap:12px;color:var(--pine)}
+#yaoTarget .symbol{color:inherit}
+#yaoSwitch .gxFlex{justify-content:space-evenly;margin-bottom:16px}
+.flowStrip{display:flex;overflow-x:auto;gap:8px;scrollbar-width:thin;padding-bottom:9px}
+.flowStrip button{flex:none}
+#board .compass:not(.five){width:min(76%,380px);margin:3rem auto}
+#board #charInfo{overflow-wrap:anywhere}
+#board input#nameChars{padding:10px}
+#board progress{accent-color:var(--pine);width:min(78%,360px)}
+@media(max-width:500px){#board .compass:not(.five){width:85%;font-size:13px}}

@@ -1,4 +1,4 @@
-const version='guanxiang-mxqvf9f8'
+const version='guanxiang-mxqwqnya'
 const core=['/','/offline.html','/about/','/almanac/','/divination/','/tarot/','/topics/','/zen/','/wiki/','/gallery/','/geography/','/heritage/','/kin.js','/geography.js','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
 ...['spring','pulse','refine','visual','style','topics','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
 ...['spring','frequent','study','planner','catalog','shelf','finish','offline-books','pulse','astro','orbit','refine','visual','app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
@@ -12,6 +12,10 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||u.origin!==location.origin||u.pathname==='/sw.js'||req.headers.has('range'))return
  event.respondWith((async()=>{
    const cache=await caches.open(version)
+   if(!u.search&&req.cache!=='reload'&&req.cache!=='no-cache'&&(/\.(webp|woff2)$/.test(u.pathname)||/^\/(kangxi|pronounce|opencc|astro|ziwei-engine|qimen-engine|fly-data)\.js$/.test(u.pathname))){
+     const hit=await cache.match(req)
+     if(hit)return hit
+   }
    const key=u.pathname.replace(/index\.html$/,'')
    try{
      const response=await fetch(req)

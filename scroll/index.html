@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+<script>
+function gxAutoNight(){try{const [day,rise,set]=JSON.parse(localStorage.getItem('gx.sun')),now=new Date(Date.now()+28800000).toISOString();if(now.startsWith(day))return now.slice(11,16)<rise||now.slice(11,16)>=set}catch{}const h=(new Date().getUTCHours()+8)%24;return h<6||h>=18}
+function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}}
+document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
+</script>
+<title>岁时长卷 · 观象</title>
+<meta name="description" content="岁时长卷 · 岁时长卷 人生一览 岁时长卷 东方艺文馆 年份 ‹ 上月 下月 › 查看四相年历 1 月 2 月 3 月 4 月 5 月 6 月 7 月 8 月 9 月 10 月 11 月 12 月 沿公历横向展卷。花神按同序"><link rel="canonical" href="https://gx.dosbat.com/scroll/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="观象">
+<meta property="og:title" content="岁时长卷 · 观象"><meta property="og:description" content="岁时长卷 · 岁时长卷 人生一览 岁时长卷 东方艺文馆 年份 ‹ 上月 下月 › 查看四相年历 1 月 2 月 3 月 4 月 5 月 6 月 7 月 8 月 9 月 10 月 11 月 12 月 沿公历横向展卷。花神按同序"><meta property="og:image" content="https://gx.dosbat.com/covers/60f5293ae2e79fa926dd.webp"><meta property="og:url" content="https://gx.dosbat.com/scroll/">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
+<link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/garden.css"><link rel="stylesheet" href="/topics.css">
+<script defer src="/install.js"></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/lunar.js"></script><script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/reading.js"></script><script defer src="/poster.js"></script>
+<link rel="stylesheet" href="/oracle.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/nature.css"><script defer src="/nature.js"></script><link rel="stylesheet" href="/depth.css"><link rel="stylesheet" href="/visual.css"><script defer src="/visual.js"></script><link rel="stylesheet" href="/refine.css"><script defer src="/refine.js"></script>
+<link rel="stylesheet" href="/pulse.css"><script defer src="/pulse.js"></script><script defer src="/shelf.js"></script><script defer src="/finish.js"></script><link rel="stylesheet" href="/spring.css"><script defer src="/astro.js"></script><script defer src="/spring.js"></script>
+
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"岁时长卷","url":"https://gx.dosbat.com/scroll/","image":"https://gx.dosbat.com/covers/60f5293ae2e79fa926dd.webp","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gx.dosbat.com/"},{"@type":"ListItem","position":2,"name":"岁时长卷","item":"https://gx.dosbat.com/scroll/"}]}]}</script></head>
+<body data-route="scroll/index.html">
+<header><div class="wrap bar">
+<a href="/" class="brand"><img src="/logo.svg" width="138" height="45" alt="观象"><img src="/logo-night.svg" width="138" height="45" alt="观象"><span class="gxMotto">仰观天地，静照本心</span></a>
+<nav>
+<a class="on" href="/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16L16 3L29 16M7 14V28H25V14M12 27V18H20V27"/></svg>首页</a>
+
+<a class="" href="/almanac/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20H28M7 16A9 9 0 0 1 25 16M8 25H24M16 2V5"/></svg>观天</a>
+
+<a class="" href="/divination/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6H28M4 13H13M19 13H28M4 20H28M4 27H13M19 27H28"/></svg>问卦</a>
+
+<a class="" href="/tarot/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2ZM5 4L9 8M23 24L27 28"/></svg>星牌</a>
+
+<a class="" href="/topics/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 24L10 10L14 17L20 5L30 24ZM7 28H25"/></svg>万象</a>
+
+<a class="" href="/zen/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 25Q4 14 16 3Q28 14 16 25ZM16 25Q4 26 3 11L10 15M16 25Q28 26 29 11L22 15M8 29H24"/></svg>静心</a>
+
+<a class="" href="/wiki/"><svg class="navMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q10 4 3 6V25Q10 23 16 27Q22 23 29 25V6Q22 4 16 8V27M7 11L12 12M20 12L25 11"/></svg>典籍</a>
+</nav>
+<div class="tools">
+<button hidden id="autoMode" title="恢复北京时间昼夜切换">随时辰</button><button id="theme" aria-label="切换玄夜模式">☾</button><button id="search" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button>
+</div></div></header>
+<div class="inkProgress" aria-hidden="true"></div>
+<main class="wrap" id="content">
+
+<a class="plateHeader " href="/gallery/zen/#plate-28"><img src="/art/zen/28.webp" srcset="/thumb/zen/28.webp 520w, /medium/zen/28.webp 1040w, /art/zen/28.webp 2000w" sizes="(max-width:760px) 90vw, 1180px" alt=""><b class="inkTitle">岁时长卷<i class="cutSeal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20H28M7 16A9 9 0 0 1 25 16M8 25H24M16 2V5"/></svg>观天</i></b><span>雁回　·　入画卷 ›</span></a>
+
+<section class="banner"><h1>岁时长卷</h1><a href="/life/">人生一览</a>　<a href="/scroll/">岁时长卷</a>　<a href="/arts/">东方艺文馆</a></section>
+
+<section class="gxSection"><div class="gxFlex"><label>年份<input id="scrollYear" type="number" min="1901" max="2099"></label><button id="leftMonth" class="gxBtn">‹ 上月</button><button class="gxBtn" id="rightMonth">下月 ›</button><a href="/year/">查看四相年历</a></div>
+<div class="featureLinks" id="monthLinks"><button>1 月</button><button>2 月</button><button>3 月</button><button>4 月</button><button>5 月</button><button>6 月</button><button>7 月</button><button>8 月</button><button>9 月</button><button>10 月</button><button>11 月</button><button>12 月</button></div>
+<small>沿公历横向展卷。花神按同序农历月展示，物候据传统历书，饮食与习俗各地有别。月相取北京时间正午。</small></section>
+<div id="yearScroll" tabindex="0" aria-label="岁时十二月横卷">
+<section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/23.webp" alt="1 月风物"><h2>1 月　<small>花神 · 梅花 · 寿阳公主</small></h2><div class="monthSky"></div>
+<section id="t23" class="gxTile"><a href="/jieqi/23/"><b><i class="cloth" style="background:#C45A65"></i> 梅红　小寒 · <time></time> ›</b></a><p>雁北乡　鹊始巢　雉始雊</p>
+<a href="/arts/wind/">花信 · 梅花、山茶、水仙 ›</a>
+<p>探梅、数九　食 · 菜饭</p><small>王安石《梅花》</small>凌寒独自开</section><section id="t24" class="gxTile"><a href="/jieqi/24/"><b><i class="cloth" style="background:#BAC1C5"></i> 银灰　大寒 · <time></time> ›</b></a><p>鸡始乳　征鸟厉疾　水泽腹坚</p>
+<a href="/arts/wind/">花信 · 瑞香、兰花、山矾 ›</a>
+<p>扫尘、备年货　食 · 糯米饭</p><small>王安石《元日》</small>春风送暖入屠苏</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/1.webp" alt="2 月风物"><h2>2 月　<small>花神 · 杏花 · 杨贵妃</small></h2><div class="monthSky"></div>
+<section id="t1" class="gxTile"><a href="/jieqi/1/"><b><i class="cloth" style="background:#789262"></i> 竹青　立春 · <time></time> ›</b></a><p>东风解冻　蛰虫始振　鱼陟负冰</p>
+<a href="/arts/wind/">花信 · 迎春、樱桃、望春 ›</a>
+<p>迎春、鞭春牛　食 · 春饼</p><small>杜甫《立春》</small>春日春盘细生菜</section><section id="t2" class="gxTile"><a href="/jieqi/2/"><b><i class="cloth" style="background:#C9DD22"></i> 柳黄　雨水 · <time></time> ›</b></a><p>獭祭鱼　候雁北　草木萌动</p>
+<a href="/arts/wind/">花信 · 菜花、杏花、李花 ›</a>
+<p>春耕备种　食 · 春笋</p><small>韩愈《早春呈水部张十八员外》</small>天街小雨润如酥</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/3.webp" alt="3 月风物"><h2>3 月　<small>花神 · 桃花 · 息夫人</small></h2><div class="monthSky"></div>
+<section id="t3" class="gxTile"><a href="/jieqi/3/"><b><i class="cloth" style="background:#F47983"></i> 桃红　惊蛰 · <time></time> ›</b></a><p>桃始华　仓庚鸣　鹰化为鸠</p>
+<a href="/arts/wind/">花信 · 桃花、棣棠、蔷薇 ›</a>
+<p>春雷、启耕　食 · 梨</p><small>韦应物《观田家》</small>微雨众卉新，一雷惊蛰始</section><section id="t4" class="gxTile"><a href="/jieqi/4/"><b><i class="cloth" style="background:#9ED048"></i> 葱绿　春分 · <time></time> ›</b></a><p>玄鸟至　雷乃发声　始电</p>
+<a href="/arts/wind/">花信 · 海棠、梨花、木兰 ›</a>
+<p>踏青、放纸鸢　食 · 春菜</p><small>白居易《钱塘湖春行》</small>乱花渐欲迷人眼，浅草才能没马蹄</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/5.webp" alt="4 月风物"><h2>4 月　<small>花神 · 牡丹 · 李白</small></h2><div class="monthSky"></div>
+<section id="t5" class="gxTile"><a href="/jieqi/5/"><b><i class="cloth" style="background:#C0EBD7"></i> 青白　清明 · <time></time> ›</b></a><p>桐始华　田鼠化为鴽　虹始见</p>
+<a href="/arts/wind/">花信 · 桐花、麦花、柳花 ›</a>
+<p>扫墓、插柳　食 · 青团</p><small>杜牧《清明》</small>清明时节雨纷纷</section><section id="t6" class="gxTile"><a href="/jieqi/6/"><b><i class="cloth" style="background:#057748"></i> 松绿　谷雨 · <time></time> ›</b></a><p>萍始生　鸣鸠拂其羽　戴胜降于桑</p>
+<a href="/arts/wind/">花信 · 牡丹、荼蘼、楝花 ›</a>
+<p>采茶、赏牡丹　食 · 谷雨茶</p><small>杜甫《春夜喜雨》</small>随风潜入夜，润物细无声</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/7.webp" alt="5 月风物"><h2>5 月　<small>花神 · 石榴 · 钟馗</small></h2><div class="monthSky"></div>
+<section id="t7" class="gxTile"><a href="/jieqi/7/"><b><i class="cloth" style="background:#E4C6D0"></i> 藕荷　立夏 · <time></time> ›</b></a><p>蝼蝈鸣　蚯蚓出　王瓜生</p>
+
+<p>称人、尝新　食 · 立夏蛋</p><small>杨万里《小池》</small>小荷才露尖尖角</section><section id="t8" class="gxTile"><a href="/jieqi/8/"><b><i class="cloth" style="background:#E4C486"></i> 麦黄　小满 · <time></time> ›</b></a><p>苦菜秀　靡草死　麦秋至</p>
+
+<p>祭蚕、车水　食 · 苦菜</p><small>范成大《四时田园杂兴》</small>梅子金黄杏子肥</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/9.webp" alt="6 月风物"><h2>6 月　<small>花神 · 荷花 · 西施</small></h2><div class="monthSky"></div>
+<section id="t9" class="gxTile"><a href="/jieqi/9/"><b><i class="cloth" style="background:#F20C00"></i> 石榴红　芒种 · <time></time> ›</b></a><p>螳螂生　鵙始鸣　反舌无声</p>
+
+<p>收麦、插秧　食 · 青梅</p><small>白居易《观刈麦》</small>田家少闲月，五月人倍忙</section><section id="t10" class="gxTile"><a href="/jieqi/10/"><b><i class="cloth" style="background:#2ADD9C"></i> 碧绿　夏至 · <time></time> ›</b></a><p>鹿角解　蜩始鸣　半夏生</p>
+
+<p>祭地、消夏　食 · 凉面</p><small>刘禹锡《竹枝词》</small>东边日出西边雨</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/11.webp" alt="7 月风物"><h2>7 月　<small>花神 · 蜀葵 · 李夫人</small></h2><div class="monthSky"></div>
+<section id="t11" class="gxTile"><a href="/jieqi/11/"><b><i class="cloth" style="background:#8CCAB0"></i> 水绿　小暑 · <time></time> ›</b></a><p>温风至　蟋蟀居壁　鹰始击</p>
+
+<p>晒书、晒衣　食 · 莲藕</p><small>杨万里《晓出净慈寺送林子方》</small>接天莲叶无穷碧</section><section id="t12" class="gxTile"><a href="/jieqi/12/"><b><i class="cloth" style="background:#30DFF3"></i> 湖蓝　大暑 · <time></time> ›</b></a><p>腐草为萤　土润溽暑　大雨时行</p>
+
+<p>纳凉、赏荷　食 · 伏茶</p><small>白居易《消暑》</small>何以消烦暑，端居一院中</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/13.webp" alt="8 月风物"><h2>8 月　<small>花神 · 桂花 · 徐惠</small></h2><div class="monthSky"></div>
+<section id="t13" class="gxTile"><a href="/jieqi/13/"><b><i class="cloth" style="background:#D9B44A"></i> 秋香　立秋 · <time></time> ›</b></a><p>凉风至　白露降　寒蝉鸣</p>
+
+<p>迎秋、啃秋　食 · 西瓜</p><small>杜牧《秋夕》</small>轻罗小扇扑流萤</section><section id="t14" class="gxTile"><a href="/jieqi/14/"><b><i class="cloth" style="background:#9C5333"></i> 赭石　处暑 · <time></time> ›</b></a><p>鹰乃祭鸟　天地始肃　禾乃登</p>
+
+<p>出游迎秋　食 · 鸭肉</p><small>王维《山居秋暝》</small>天气晚来秋</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/15.webp" alt="9 月风物"><h2>9 月　<small>花神 · 菊花 · 陶渊明</small></h2><div class="monthSky"></div>
+<section id="t15" class="gxTile"><a href="/jieqi/15/"><b><i class="cloth" style="background:#D6ECF0"></i> 月白　白露 · <time></time> ›</b></a><p>鸿雁来　玄鸟归　群鸟养羞</p>
+
+<p>观露、候雁　食 · 白露茶</p><small>杜甫《月夜忆舍弟》</small>露从今夜白，月是故乡明</section><section id="t16" class="gxTile"><a href="/jieqi/16/"><b><i class="cloth" style="background:#E8B339"></i> 桂黄　秋分 · <time></time> ›</b></a><p>雷始收声　蛰虫坯户　水始涸</p>
+
+<p>秋收、祭月　食 · 秋菜</p><small>刘禹锡《秋词》</small>晴空一鹤排云上</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/17.webp" alt="10 月风物"><h2>10 月　<small>花神 · 木芙蓉 · 石曼卿</small></h2><div class="monthSky"></div>
+<section id="t17" class="gxTile"><a href="/jieqi/17/"><b><i class="cloth" style="background:#E3B84A"></i> 菊黄　寒露 · <time></time> ›</b></a><p>鸿雁来宾　雀入大水为蛤　菊有黄花</p>
+
+<p>登高、赏菊　食 · 芝麻</p><small>王维《九月九日忆山东兄弟》</small>遍插茱萸少一人</section><section id="t18" class="gxTile"><a href="/jieqi/18/"><b><i class="cloth" style="background:#AD3528"></i> 枫红　霜降 · <time></time> ›</b></a><p>豺乃祭兽　草木黄落　蛰虫咸俯</p>
+
+<p>赏红叶　食 · 柿子</p><small>杜牧《山行》</small>霜叶红于二月花</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/19.webp" alt="11 月风物"><h2>11 月　<small>花神 · 山茶 · 白居易</small></h2><div class="monthSky"></div>
+<section id="t19" class="gxTile"><a href="/jieqi/19/"><b><i class="cloth" style="background:#3D3B4F"></i> 玄青　立冬 · <time></time> ›</b></a><p>水始冰　地始冻　雉入大水为蜃</p>
+
+<p>贺冬、藏粮　食 · 饺子</p><small>白居易《问刘十九》</small>晚来天欲雪，能饮一杯无</section><section id="t20" class="gxTile"><a href="/jieqi/20/"><b><i class="cloth" style="background:#E9F1F6"></i> 霜白　小雪 · <time></time> ›</b></a><p>虹藏不见　天气上升地气下降　闭塞而成冬</p>
+
+<p>腌菜、制腊味　食 · 糍粑</p><small>柳宗元《江雪》</small>独钓寒江雪</section></section><section class="gxSection monthLeaf"><img loading="lazy" src="/medium/term/21.webp" alt="12 月风物"><h2>12 月　<small>花神 · 水仙 · 娥皇女英</small></h2><div class="monthSky"></div>
+<section id="t21" class="gxTile"><a href="/jieqi/21/"><b><i class="cloth" style="background:#B0A4E3"></i> 雪青　大雪 · <time></time> ›</b></a><p>鹖鴠不鸣　虎始交　荔挺出</p>
+
+<p>赏雪、冬藏　食 · 腌肉</p><small>岑参《白雪歌送武判官归京》</small>千树万树梨花开</section><section id="t22" class="gxTile"><a href="/jieqi/22/"><b><i class="cloth" style="background:#3E4477"></i> 黛蓝　冬至 · <time></time> ›</b></a><p>蚯蚓结　麋角解　水泉动</p>
+
+<p>数九、祭祖　食 · 饺子、汤圆</p><small>白居易《邯郸冬至夜思家》</small>邯郸驿里逢冬至，抱膝灯前影伴身</section></section></div>
+<script defer src="/cycles.js"></script>
+
+
+
+
+
+
+
+
+</main>
+<div class="dock" role="navigation" aria-label="快捷导航"><a href="/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21"/></svg>首页</a><a href="/huangli/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15H15"/></svg>黄历</a><a href="/divination/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H10M14 12H21M3 19H21"/></svg>问卦</a><a href="/gallery/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 9L17 20M14 15L18 11L21 15M16 8H17"/></svg>画卷</a><a href="/wiki/" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>典籍</a></div>
+<footer class="wrap"><a href="/updates/">更新日志</a>　<a href="/feed.xml">RSS</a>　<a href="/atom.xml">Atom</a>　<button id="displayPrefs">显示与导航</button>　<a href="/library/#myShelf">我的书架</a>　<button id="motionSwitch">关闭动态效果</button>　观象　·　易经、黄历与塔罗　　历注仅供民俗参考　 <a href="/questions/">人间百问</a>　<a href="/culture/">文化百科</a>　<a href="/museum/">博物馆</a>　<a href="/ritual/">道教科仪</a>　<a href="/gallery/">观象画卷</a>　<a href="/about/">关于观象</a>　<a href="/about/#offline">离线安装</a>　<a href="/credits.html">资料来源</a></footer>
+<dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
+<input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
+<div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>
+</body></html>
+

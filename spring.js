@@ -2,9 +2,9 @@
  const root=document.documentElement
  const groups=[
   '今日黄历 huangli 万年历 calendar 天文年历 year 二十四节气 jieqi 组合择日 calendar/#choose 七日宜忌 huangli/#seven',
-  '周易起卦 qigua 六十四卦 yijing 八字排盘 bazi 象数研习 studio 梅花易数 meihua 小六壬 liuren',
+  '周易起卦 qigua 六十四卦 yijing 八字排盘 bazi 姓名笔画 studio/#s9 生肖关系 studio/#s10 象数研习 studio 梅花易数 meihua 小六壬 liuren',
   '塔罗占卜 tarot 雷诺曼 lenormand 星盘 natal 星宿馆 stars 如尼符文 runes 梦境录 dreams',
-  '山海舆图 geography 风物百神 heritage 山海图鉴 shanhai 画卷 gallery 传统色 colors 文博 museum',
+  '山海舆图 geography 风物百神 heritage 山海图鉴 shanhai 画卷 gallery 传统色 colors 文博 museum 人生一览 life 岁时长卷 scroll 东方艺文 arts 成语典故 arts/idiom',
   '静心阁 retreat 电子木鱼 zen 每日一笺 leaf 观音灵签 lots 月老灵签 yuelao 关帝灵签 guandi',
   '典籍书架 library 唐诗 library/tang 宋词 library/song 飞花令 library/#flying 我的书架 library/#myShelf 书院 shuyuan'
  ]
@@ -46,19 +46,39 @@
  sheet.onclick=e=>{if(e.target.closest('a'))sheet.close()}
  more.id='gxMore';more.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部'
  more.onclick=()=>sheet.showModal();$('.dock').append(more)
+ const scenes='星河深夜 寒月静夜 黎明薄雾 朝霞飞鸟 晨光青山 晴空竹影 日照夏云 午后清风 斜阳远山 晚霞归鸟 暮色灯火 月色星空'.split(' ')
+ const choose=document.createElement('select');choose.id='atmosphere';choose.ariaLabel='固定时辰氛围'
+ choose.add(new Option('跟随设备时间',''))
+ scenes.forEach((s,i)=>choose.add(new Option('子丑寅卯辰巳午未申酉戌亥'[i]+'时 · '+s,i)))
+ try{const old=localStorage.getItem('gx.scene');if(old!==null&&/^([0-9]|1[01])$/.test(old))choose.value=old}catch{}
+ const control=document.createElement('p'),toggle=document.createElement('button'),info=document.createElement('small')
+ toggle.className='gxBtn';toggle.textContent=$('#motionSwitch').textContent
+ toggle.onclick=()=>{$('#motionSwitch').click();toggle.textContent=$('#motionSwitch').textContent}
+ $('#motionSwitch').addEventListener('click',()=>toggle.textContent=$('#motionSwitch').textContent)
+ control.append(choose,' ',toggle);$('#gxPrefs p').after(info,control)
+ choose.onchange=()=>{try{localStorage.setItem('gx.scene',choose.value)}catch{}light()}
  function light(){
-  const now=new Date(Date.now()+28800000),n=Math.floor((now.getUTCHours()+1)/2)%12
-  const season=Math.floor((now.getUTCMonth()+10)%12/3)
+  const now=new Date(),n=choose.value===''?Math.floor((now.getHours()+1)/2)%12:Number(choose.value)
+  const season=Math.floor((now.getMonth()+10)%12/3)
   if(root.dataset.period==='子丑寅卯辰巳午未申酉戌亥'[n]&&root.dataset.climate==='春夏秋冬'[season])return
   root.dataset.period='子丑寅卯辰巳午未申酉戌亥'[n]
   root.dataset.climate='春夏秋冬'[season]
   root.style.setProperty('--light',['#415887','#525081','#755887','#ca7a55','#d29a50','#cfb352','#e8a34d','#bf8b46','#a9613f','#a85248','#585c89','#354d75'][n])
   root.style.setProperty('--leaf',['#cb8291','#529b7b','#ba7440','#7a9bb7'][season])
+  root.dataset.hourArt=n
+  info.textContent=root.dataset.period+'时 · '+scenes[n]+' · '+root.dataset.climate+'季色。仅改变画面，历法仍用北京时间。'
+  sky()
  }
- light();setInterval(light,60000)
- const info=document.createElement('small')
- info.textContent='此时为'+root.dataset.period+'时 · '+root.dataset.climate+'季色。背景按北京时间随十二时辰和四季变化。'
- $('#gxPrefs p')?.after(info)
+ function sky(){
+  const hero=$('#daily')
+  if(!hero)return
+  const i=+root.dataset.hourArt
+  hero.querySelector('.hourArt')?.remove()
+  const stars=Array.from({length:68},(_,j)=>'<circle cx="'+(j*73%390)+'" cy="'+(18+(j*13%83)+Math.round(40*Math.sin(j*73%390/110)))+'" r="'+(j%3+1)*.48+'"/>').join('')
+  const art=['<g fill="#fff5df">'+stars+'</g>','<path fill="#fff9e6" d="M238 24a36 36 0 1 0 31 52 34 34 0 0 1-31-52"/>','<path d="M15 105Q118 81 221 108T415 90M22 147Q105 104 298 149" stroke="white" opacity=".6" fill="none" stroke-width="20" style="filter:blur(10px)"/>','<circle cx="228" cy="108" r="29" fill="#ffb482"/>','<path d="M0 175L119 94 160 124 242 74 400 180" fill="#306d6155"/>','<path fill="#19483588" d="M310 0Q329 84 204 153Q283 85 310 0M290 57Q256 19 170 25Q230 55 290 57M273 83Q330 88 362 137Q301 118 273 83M231 123Q192 130 136 173Q159 128 231 123"/>','<path d="M135 100Q163 42 210 80Q240 20 279 84Q303 79 324 102" fill="#ffffff90"/>','<path d="M22 77Q156 49 234 73T356 40M104 112Q185 100 244 114T380 86" stroke="#fff9ea" fill="none" stroke-width="3"/>','<circle cx="253" cy="109" r="32" fill="#ed995e"/><path d="M0 180L225 105 259 125 314 88 400 164" fill="#51404777"/>','<circle fill="#fa805d" cx="194" cy="96" r="28"/>','<g fill="#ffdc84">'+[70,98,156,184,216,265,272,325].map(x=>'<circle cx="'+x+'" cy="'+(134+x%34)+'" r="3"/>').join('')+'</g>','<circle cx="215" cy="52" r="28" fill="#fff4d3"/><g fill="white">'+stars+'</g>']
+  hero.insertAdjacentHTML('beforeend','<svg class="hourArt" viewBox="0 0 400 210" aria-hidden="true">'+art[i]+'</svg>')
+ }
+ light();setInterval(light,60000);window.addEventListener('gx-day',sky)
  document.addEventListener('click',e=>{
   if(!e.target.closest('#enlargeChart'))return
   const panel=document.createElement('dialog')

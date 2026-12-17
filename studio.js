@@ -1,5 +1,5 @@
 (()=>{
- const names='六爻排盘 紫微斗数 奇门遁甲 河图洛书 八卦罗盘 六十甲子 八字进阶 五行生克 称骨歌'.split(' ')
+ const names='六爻排盘 紫微斗数 奇门遁甲 河图洛书 八卦罗盘 六十甲子 八字进阶 五行生克 称骨歌 姓名笔画 生肖关系'.split(' ')
  const gz=i=>'甲乙丙丁戊己庚辛壬癸'[i%10]+'子丑寅卯辰巳午未申酉戌亥'[i%12]
  const cycle=Array.from({length:60},(_,i)=>gz(i))
  const els='木火土金水',rel=['兄弟','子孙','妻财','官鬼','父母'],zhi='子丑寅卯辰巳午未申酉戌亥',wx='水土木木土火火土金金土水'
@@ -12,9 +12,37 @@
  $('#studios').innerHTML=names.map((v,i)=>'<a href="#s'+i+'">'+v+'</a>').join('')
  window.Charts={}
  const loading={}
+ function extras(k){
+  const board=$('#board')
+  if(k===9){
+   board.innerHTML='<h2>康熙姓名笔画</h2><p>依 shunshi-kangxi-core 的康熙笔画表查字，简体映射依资料库，异体与同形字请核对原书。只在本页内存查找，民俗参考。<a href="/arts/sources/">授权</a></p><input id="nameChars" maxlength="32" placeholder="输入姓名或单字" aria-label="本地查字"><div id="charInfo"></div>'
+   const input=$('#nameChars'),info=$('#charInfo')
+   const show=()=>{
+    if(!window.gxKangxi)return
+    const list=[...input.value].filter(v=>/\p{Script=Han}/u.test(v)),rows=list.map(c=>gxKangxi[c])
+    info.innerHTML=cells(rows.map((v,i)=>'<b>'+list[i]+'</b><br>'+(v?'康熙 '+v[0]+' 画<br>'+v[1]+'部 '+(v[2]?'· '+v[2]:''):'未收录')),2)
+    info.append(list.length&&rows.every(Boolean)?'合计 '+rows.reduce((s,r)=>s+r[0],0)+' 画':'仅统计本地表中收录的汉字。')
+   }
+   input.oninput=show
+   if(!window.gxKangxi){
+    info.textContent='正在加载本地字表…'
+    const s=document.createElement('script');s.src='/kangxi.js';s.onload=show;s.onerror=()=>info.textContent='字表未加载，请联网后重试。';document.head.append(s)
+   }else show()
+  }else{
+   const animals='鼠牛虎兔龙蛇马羊猴鸡狗猪'
+   board.innerHTML='<h2>生肖关系图</h2><p>按地支传统配对。三合每隔四支，六冲隔六支，六合依子丑、寅亥等配对。仅作民俗参考，不评价人际关系。</p>'+choose('animalSign',[...animals],0)+'<div id="animalRelations"></div>'
+   const display=()=>{
+    const i=+$('#animalSign').value,paint=['#338775','#bc8734','#be543f'],sets=[[i,(i+4)%12,(i+8)%12,i],[i,(13-i)%12],[i,(i+6)%12]]
+    const point=k=>[150+Math.sin(k*Math.PI/6)*125,150-Math.cos(k*Math.PI/6)*125]
+    $('#animalRelations').innerHTML='<svg style="width:100%;max-width:360px;stroke:none" viewBox="0 0 300 300">'+sets.map((v,j)=>'<polyline fill="none" stroke="'+paint[j]+'" stroke-width="2" points="'+v.map(point).join(' ')+'"/>').join('')+arr(12,k=>'<g transform="translate('+point(k)+')"><circle r="19" fill="var(--sheet)"/><text text-anchor="middle" y="6" fill="var(--ink)" font-size="15">'+zhi[k]+animals[k]+'</text></g>').join('')+'</svg>'+cells(sets.map((v,j)=>'<b style="border-bottom:2px solid '+paint[j]+'">'+['三合','六合','六冲'][j]+'</b><br>'+v.slice(1,3).map(k=>animals[k]).join('、')))
+   }
+   $('#animalSign').onchange=display;display()
+  }
+ }
  function render(){
-  tab=Number(location.hash.match(/^#s([0-8])$/)?.[1]||0)
+  tab=Number(location.hash.match(/^#s([0-9]|10)$/)?.[1]||0)
   document.querySelectorAll('#studios a').forEach((a,i)=>a.setAttribute('aria-current',i===tab?'page':'false'))
+  if(tab>=9){extras(tab);return}
   if(!valid($('#birth').value)||!$('#birthTime').value){$('#board').textContent='请选择 1901 至 2099 年内的日期和时刻';return}
   let day=$('#birth').value,clock=$('#birthTime').value
   $('#effectiveTime').textContent=''
@@ -51,6 +79,7 @@
     return '<p>'+choose('line'+i,['六 老阴','七 少阳','八 少阴','九 老阳'],lines[i])+' '+(bits>>i&1?'━━━':'━　━')+' '+stem+z+el+' '+rel[(els.indexOf(el)-els.indexOf(base)+5)%5]+' '+['青龙','朱雀','勾陈','螣蛇','白虎','玄武'][(god+i)%6]+' '+(i===shi?'世':i===(shi+3)%6?'应':'')+'</p>'
    }).reverse().join('')
   }
+  if(tab===0)out+='<details><summary>纳甲、六亲、世应与六神</summary><p>按内外经卦给每爻配干支。六亲以卦宫五行为我，同我兄弟，我生子孙，我克妻财，克我官鬼，生我父母。世定位自身，应在相隔三爻处，代对方或所问之事。</p><p>日干起六神，由下向上轮布。青龙取喜庆，朱雀取言语，勾陈取牵连，螣蛇取疑虑，白虎取严厉，玄武取隐情。传统象意不能独立断事。</p></details>'
   if((tab===1&&!Charts.astro)||(tab===2&&!Charts.QimenChart)){
    const k=tab
    $('#board').textContent='正在载入'+names[k]+'…'
@@ -78,6 +107,7 @@
     $('#companions').innerHTML=cells([0,4,8,6].map((n,j)=>{const p=a.palaces[(i+n)%12];return ['本宫','三合','三合','对宫'][j]+' · '+p.name+' '+p.earthlyBranch+'<br>'+major(p)+'<br><small>辅曜 '+(p.minorStars.map(x=>x.name).join('、')||'无')+'</small>'}),2)
    }
    out+='<h3>大限与流年 · '+target+'</h3><p>'+introZi+'</p>'
+   out+='<details><summary>读十二宫与星曜</summary><p>命宫观自身，兄弟观手足，夫妻观伴侣，子女观后辈，财帛观收支，疾厄观身心，迁移观外缘，仆役观同伴，官禄观事业，田宅观居处，福德观精神，父母观长辈。</p><p>主星定主题，辅星补充。紫微重统筹，天机重谋划，太阳重外显，武曲重执行，天同重调和，廉贞重准则，天府重积蓄，太阴重涵养，贪狼重才艺，巨门重言辩，天相重协调，天梁重庇护，七杀重决断，破军重变动。</p><p>左辅右弼看协力，文昌文曲看文辞，天魁天钺看助缘。生年天干引出四化，禄取滋养，权取掌理，科取声名，忌取牵挂。同一颗星要结合宫位阅读。</p></details>'
    initial=a.palaces.findIndex(p=>p.name==='命宫')
   }
   const luo=[4,9,2,3,5,7,8,1,6]
@@ -98,8 +128,14 @@
    else out+='<div class="compass">'+['丙午丁','未坤申','庚酉辛','戌乾亥','壬子癸','丑艮寅','甲卯乙','辰巽巳'].map((v,i)=>'<span style="--turn:'+i*45+'deg">'+v+'<br>'+(flip?'乾巽坎艮坤震离兑':'离坤兑乾坎艮震巽')[i]+'</span>').join('')+'</div>'
   }
   if(tab===5)out=choose('stem',cycle,stem)+cells(arr(60,j=>{let i=(j+stem)%60;return gz(i)+' · '+LunarUtil.NAYIN[gz(i)]+'<br>'+els[Math.floor(i%10/2)]+wx[i%12]}))
+  if(tab===5){
+   const a=els[Math.floor(stem%10/2)],b=wx[stem%12]
+   out='<p>天干属'+a+'，地支属'+b+'。'+['干支比和','干生支','干克支','支克干','支生干'][(els.indexOf(b)-els.indexOf(a)+5)%5]+'。纳音按两干支一组另取，不等同干支本气。</p>'+out
+  }
   if(tab===6)out=cells(['Year','Month','Day','Time'].map(k=>ec['get'+k]()+' '+ec['get'+k+'ShiShenGan']()+'<br>藏 '+ec['get'+k+'HideGan']().map((v,i)=>v+ec['get'+k+'ShiShenZhi']()[i]).join(' ')),2)+ec.getYun(sex==='男'?1:0).getDaYun().slice(1).map(a=>'<details><summary>'+a.getStartYear()+' 年起 · '+a.getGanZhi()+'</summary>'+a.getLiuNian().map(x=>x.getYear()+x.getGanZhi()).join('　')+'</details>').join('')
   if(tab===6){
+   const part=[ec.getYear(),ec.getMonth(),ec.getDay(),ec.getTime()].map(g=>els[Math.floor('甲乙丙丁戊己庚辛壬癸'.indexOf(g[0])/2)]+wx[zhi.indexOf(g[1])]).join('')
+   out+='<h3>明字五行</h3>'+[...els].map(v=>{const c=part.split(v).length-1;return '<p>'+v+' <progress max="8" value="'+c+'"></progress> '+c+'</p>'}).join('')+'<h3>大运时间轴 · 选运看流年</h3><div class="flowStrip">'+ec.getYun(sex==='男'?1:0).getDaYun().slice(1).map((v,i)=>'<button class="gxBtn" data-yun="'+i+'">'+v.getStartYear()+'<br>'+v.getGanZhi()+'</button>').join('')+'</div><div id="yunDetail"></div>'
    const pillars=[ec.getYear(),ec.getMonth(),ec.getDay(),ec.getTime()],relations=[]
    const rules={'干合':'甲己 乙庚 丙辛 丁壬 戊癸','六合':'子丑 寅亥 卯戌 辰酉 巳申 午未','六冲':'子午 丑未 寅申 卯酉 辰戌 巳亥','六害':'子未 丑午 寅巳 卯辰 申亥 酉戌','相刑':'子卯 辰辰 午午 酉酉 亥亥'}
    pillars.forEach((p,i)=>pillars.slice(0,i).forEach((q,j)=>{
@@ -126,9 +162,51 @@
   if(tab===8)out+='<details><summary>版本与校勘说明</summary><p>以《大杂字不求人》竖排旧刊为底本，按从右至左的题签排列。转写采用简体，补入现代标点，个别异体字待复核。第十七页从二两二钱起，第二十一页止于七两一钱。本表没有二两一钱与七两二钱的题签，不挪用相邻档次。</p><p>四项重量按本站通行表换算，歌诀按旧刊查档。两份材料各有来源，不能当作旧刊算法的整本复刻。</p></details>'
   $('#board').innerHTML='<h2>'+names[tab]+'</h2><p>'+intro+'</p>'+out
   $('#board').querySelectorAll('select').forEach(el=>el.onchange=()=>{if(el.id==='stem')stem=+el.value;else lines[+el.id.slice(4)]=+el.value;render()})
+  if(tab===6){
+   const cycles=ec.getYun(sex==='男'?1:0).getDaYun().slice(1)
+   document.querySelectorAll('[data-yun]').forEach(el=>el.onclick=()=>{
+     const list=cycles[+el.dataset.yun].getLiuNian()
+     $('#yunDetail').innerHTML=cells(list.map(x=>x.getYear()+' '+x.getGanZhi()),2)
+     document.querySelectorAll('[data-yun]').forEach(b=>b.setAttribute('aria-pressed',b===el))
+   })
+   $('[data-yun]')?.click()
+  }
   if(flow){$('#flowYear').onchange=flow;flow()}
   if(showPal){document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>showPal(+b.dataset.pal));showPal(Math.max(0,initial))}
   if($('#castSix'))$('#castSix').onclick=()=>{lines=Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>(v&1)+(v>>1&1)+(v>>2&1));render()}
+  if(tab===2||tab===3){
+   const box=document.createElement('p');box.id='squareInfo';box.setAttribute('role','status')
+   const grid=$('#board .gxCells');grid.after(box)
+   const show=(el,i)=>{
+    for(const node of grid.children)node.setAttribute('aria-pressed',node===el)
+    const pos=luo[i]
+    if(tab===2){
+     const sector=['中','坎北·水','坤西南·土','震东·木','巽东南·木','中宫·土','乾西北·金','兑西·金','艮东北·土','离南·火'][pos]
+     const gate=el.innerText.match(/[休生伤杜景死惊开]门/)?.[0]
+     const notes={休:'休整',生:'生发',伤:'损耗',杜:'闭藏',景:'显现',死:'终止',惊:'惊动',开:'开启'}
+     box.textContent=sector+'。'+(gate?gate+'取'+notes[gate[0]]+'之象。':'中宫依排法看寄宫。')+'上列宫位，中列九星、八门与八神，下列天盘干和地盘干。'
+    }else{
+     const number=flip?pos:[0,2,0,3,5,4,0,1,0][i]
+     box.textContent=flip?'洛书 · '+number+' 属'+'水土木木土金金土火'[number-1]+'，本行 '+luo.slice(Math.floor(i/3)*3,Math.floor(i/3)*3+3).join(' + ')+' = 15，本列 '+luo.filter((v,j)=>j%3===i%3).join(' + ')+' = 15。':'河图 · '+number+' 与 '+(number+5)+' 同属'+'水火木金土'[number-1]+'，生数与成数相隔五。'
+    }
+   }
+   ;[...grid.children].forEach((el,i)=>{
+    if(!el.textContent.trim())return
+    el.setAttribute('role','button');el.tabIndex=0
+    el.onclick=()=>show(el,i)
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el,i)}}
+   })
+   grid.querySelector('[role=button]').click()
+  }
+  if(tab===4){
+   const compass=$('#board .compass')
+   compass.insertAdjacentHTML('beforebegin','<label>手动旋转 <input id="turnRing" type="range" min="-180" max="180" step="15" value="0"> <output id="bearing"></output></label><p>上方所指 · 每山十五度，南为起点，仅演示方位。</p>')
+   const turn=$('#turnRing')
+   turn.oninput=()=>{
+    compass.style.transform='rotate('+turn.value+'deg)'
+    $('#bearing').textContent=turn.value+'° · '+'午丁未坤申庚酉辛戌乾亥壬子癸丑艮寅甲卯乙辰巽巳丙'[(24-turn.value/15)%24]+'山'
+   };turn.oninput()
+  }
   if($('#flipChart'))$('#flipChart').onclick=()=>{flip=!flip;render()}
   document.querySelectorAll('[data-wu]').forEach(el=>el.onclick=()=>{phase=+el.dataset.wu;render()})
  }
