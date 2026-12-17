@@ -49,7 +49,16 @@ html:not(.still) :is(.reader,.five strong,details[open]>p){animation:unroll .46s
 .galleryNote{border-top:1px solid var(--rule);margin-top:8px;padding-block:9px;font-size:15px}
 .galleryNote summary{color:var(--pine);cursor:pointer}
 .galleryNote p{line-height:1.95}
-img.rws.eastern{aspect-ratio: .65;object-fit:cover;object-position:center;height:auto}
+img.rws.eastern{aspect-ratio:50/27;object-fit:contain;width:100%;height:auto}
+#spread.landscapeDeck:not(.crossTen)>a{width:clamp(178px,29%,300px);max-width:100%}
+#spread.landscapeDeck:not(.crossTen)>a:only-child{width:min(100%,460px)}
+#spread.landscapeDeck.crossTen>a{width:100%}
+#oracle.tarot .reverseHelp{display:block;color:#f3e5cb;margin:14px auto 6px}
+#oracle.tarot details :is(summary,a){color:#ffdfa0}
+#oracle.tarot .direction{color:#ffe1ac}
+#oracle.tarot .rev .direction{border-bottom:1px dotted currentColor}
+@media(max-width:560px){#spread.landscapeDeck:not(.crossTen)>a{width:100%;max-width:340px}#spread.landscapeDeck a{margin-bottom:8px}}
+
 #faceMode,#coords input{max-width:125px;font:inherit;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);padding:5px}
 #coords input{width:85px}
 .navMark,.cutSeal svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vertical-align:-3px;margin-right:4px}

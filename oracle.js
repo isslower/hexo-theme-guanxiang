@@ -16,8 +16,9 @@
    faces.onchange=()=>{
      const gold=faces.value==='gold',orient=faces.value==='orient'
      gallery.classList.toggle('gold',gold)
+     $('#spread').classList.toggle('landscapeDeck',orient)
      gallery.querySelectorAll('img').forEach((im,i)=>{
-       im.src=orient?'/medium/orient/'+(i+1)+'.webp':'/cards/'+i+'.webp'
+       im.src=orient?'/thumb/orient/'+(i+1)+'.webp':'/cards/'+i+'.webp'
        im.classList.toggle('eastern',orient)
      })
      $('#artMode').textContent=gold?'切换经典插画':'切换金线版'
