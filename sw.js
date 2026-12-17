@@ -1,9 +1,11 @@
-const version='guanxiang-mxrff2tf'
+const version='guanxiang-mxrh1dv8'
 const core=['/','/offline.html','/about/','/almanac/','/divination/','/tarot/','/topics/','/zen/','/wiki/','/gallery/','/geography/','/heritage/','/kin.js','/geography.js','/huangli/','/calendar/','/leaf/','/retreat/','/stars/','/dreams/','/shanhai/','/library/','/app.webmanifest','/icon192.png','/icon512.png','/favicon.svg','/logo.svg','/logo-night.svg','/lake.webp','/snow.webp','/seasons.webp',
 ...['spring','pulse','refine','visual','style','topics','garden','daybook','oracle','channels','nature','depth'].map(n=>'/'+n+'.css'),
 ...['spring','frequent','study','planner','catalog','shelf','finish','offline-books','pulse','astro','orbit','refine','visual','app','topics','today','lunar','reading','poster','install','garden','sounds','depth','daybook','nature'].map(n=>'/'+n+'.js')]
-const optimized=core.filter(url=>!["/garden.css","/topics.css","/style.css","/oracle.css","/channels.css","/nature.css","/depth.css","/visual.css","/refine.css","/pulse.css","/spring.css","/catalog.js","/app.js","/reading.js","/poster.js","/nature.js","/visual.js","/refine.js","/pulse.js","/shelf.js","/finish.js","/spring.js","/seasons.webp"].includes(url)).concat(["/season-0.webp","/season-tile-0.webp","/season-1.webp","/season-tile-1.webp","/season-2.webp","/season-tile-2.webp","/season-3.webp","/season-tile-3.webp","/snow-small.webp","/gx-42966d394913d0.css","/gx-ddfc503bb5b33f.css","/gx-39561dd40dc0a0.js","/gx-e9c06bda069514.js","/oracle.js"])
-self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(optimized))))
+// Production bundles supersede individual source files. Hexo preview uses originals.
+const assets={"removed":["/garden.css","/topics.css","/style.css","/oracle.css","/channels.css","/nature.css","/depth.css","/visual.css","/refine.css","/pulse.css","/spring.css","/catalog.js","/app.js","/reading.js","/poster.js","/nature.js","/visual.js","/refine.js","/pulse.js","/shelf.js","/finish.js","/spring.js","/seasons.webp"],"manifest":["/season-0.webp","/season-tile-0.webp","/season-1.webp","/season-tile-1.webp","/season-2.webp","/season-tile-2.webp","/season-3.webp","/season-tile-3.webp","/snow-small.webp","/gx-42966d394913d0.css","/gx-ddfc503bb5b33f.css","/gx-e3257cabb4e38a.js","/gx-e9c06bda069514.js","/oracle.js","/quiet.css","/quiet.js","/channels.js"]}
+const offline=assets?core.filter(path=>!assets.removed.includes(path)).concat(assets.manifest):core
+self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(offline))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith('guanxiang-')&&name!==version)await caches.delete(name)
  await self.clients.claim()
@@ -11,9 +13,10 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url)
  if(req.method!=='GET'||u.origin!==location.origin||u.pathname==='/sw.js'||req.headers.has('range'))return
- event.respondWith((async()=>{
+ let write=Promise.resolve()
+ const responseTask=(async()=>{
    const cache=await caches.open(version)
-   if(!u.search&&req.cache!=='reload'&&req.cache!=='no-cache'&&(/^\/gx-[a-f0-9]{14}\.(js|css)$/.test(u.pathname)||/\.(webp|woff2)$/.test(u.pathname)||/^\/(kangxi|pronounce|opencc|astro|ziwei-engine|qimen-engine|fly-data)\.js$/.test(u.pathname))){
+   if(!u.search&&req.cache!=='reload'&&req.cache!=='no-cache'&&(/^\/gx-[a-f0-9]{14}\.(js|css)$/.test(u.pathname)||/\.(webp|woff2)$/.test(u.pathname)||/^\/(kangxi|pronounce|opencc|astro|lunar|ziwei-engine|qimen-engine|fly-data)\.js$/.test(u.pathname))){
      const hit=await cache.match(req)
      if(hit)return hit
    }
@@ -21,12 +24,15 @@ self.addEventListener('fetch',event=>{
    try{
      const response=await fetch(req)
      if(!response.ok&&response.status>=500)throw Error('server')
-     if(response.ok&&!response.redirected&&!key.startsWith('/covers/'))try{await cache.put(key,response.clone())}catch{}
+     if(response.ok&&!response.redirected&&!key.startsWith('/covers/'))write=cache.put(key,response.clone()).catch(()=>{})
      return response
    }catch{
      return (await caches.match(key,{cacheName:'gx-books'}))||(await cache.match(key))||(req.mode==='navigate'?await cache.match('/offline.html'):Response.error())
    }
- })())
+ })()
+ event.respondWith(responseTask)
+ // Store asynchronously while the response streams to the page.
+ event.waitUntil(responseTask.then(()=>write,()=>{}))
 })
 
 self.addEventListener('message',event=>{
