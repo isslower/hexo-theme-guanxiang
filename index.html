@@ -20,7 +20,7 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/lunar.js"></script><script defer src="/gx-02fbce3f3d43b1.js"></script>
+<script defer src="/lunar.js"></script><script defer src="/gx-cb748b6588d915.js"></script>
 <link rel="stylesheet" href="/gx-f80b999564c8de.css">
 <script defer src="/gx-9ec8cef6f1903e.js"></script>
 
@@ -51,6 +51,14 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <main class="wrap" id="content">
 <h1 class="srOnly">观象 · 东方文化日历</h1>
 
+<style>
+/* Reserve the almanac and local sky strip before calendar scripts and fonts arrive. */
+#daily.hero{box-sizing:border-box;min-height:clamp(432px,calc(400px + 4vw),456px)}
+#nowStrip{box-sizing:border-box;min-height:55px}
+#dailyReading{min-height:169px}
+@media(max-width:760px){#daily.hero{min-height:475px}#dailyReading{min-height:195px}}
+@media(max-width:520px){#nowStrip{min-height:81px}}
+</style>
 <section class="hero" id="daily"></section>
 <div id="nowStrip"></div>
 <details id="usual"><summary>常用工具</summary><div class="quick"><a href="/huangli/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20H28M7 16A9 9 0 0 1 25 16M8 25H24M16 2V5"/></svg>黄历查询</a><a href="/calendar/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20H28M7 16A9 9 0 0 1 25 16M8 25H24M16 2V5"/></svg>万年历</a><a href="/bazi/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6H28M4 13H13M19 13H28M4 20H28M4 27H13M19 27H28"/></svg>八字排盘</a><a href="/qigua/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6H28M4 13H13M19 13H28M4 20H28M4 27H13M19 27H28"/></svg>周易起卦</a><a href="/tarot/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2ZM5 4L9 8M23 24L27 28"/></svg>塔罗占卜</a><a href="/lots/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 24L10 10L14 17L20 5L30 24ZM7 28H25"/></svg>每日灵签</a><a href="/dreams/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16L16 3L29 16M7 14V28H25V14M12 27V18H20V27"/></svg>梦境查询</a><a href="/zen/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 25Q4 14 16 3Q28 14 16 25ZM16 25Q4 26 3 11L10 15M16 25Q28 26 29 11L22 15M8 29H24"/></svg>静心木鱼</a></div>
