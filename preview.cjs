@@ -1,8 +1,9 @@
 // Build a clean demo without reading any site's source or content store.
 const fs=require('node:fs')
+const os=require('node:os')
 const path=require('node:path')
 const Hexo=require('hexo')
-const work=fs.mkdtempSync(path.join(__dirname,'.preview-'))
+const work=fs.mkdtempSync(path.join(os.tmpdir(),'gx-theme-preview-'))
 const theme='hexo-theme-guanxiang'
 const files=['_config.yml',...['index','list','layout','page','post','archive','category','tag'].map(n=>'layout/'+n+'.ejs'),
  ...['theme.js','theme.css','style.css','lake.webp','snow.webp','logo.svg','logo-night.svg','apple-touch-icon.png','favicon.svg'].map(n=>'source/'+n)]
@@ -31,9 +32,11 @@ async function build(){
  if(!html.includes('暂无公开文章')||!html.includes('theme.js')||!html.includes('theme.css'))throw Error('Unexpected preview')
  fs.writeFileSync(path.join(dir,'CNAME'),'gx.dosbat.com\n')
  fs.writeFileSync(path.join(dir,'.nojekyll'),'')
- console.log(dir)
+ console.log('Preview verified:',expected.length,'assets')
 }
-build().catch(e=>{console.error(e);process.exitCode=1})
+build().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{
+ if(!process.env.GX_KEEP_PREVIEW)fs.rmSync(work,{recursive:true,force:true})
+})
 
 
 
