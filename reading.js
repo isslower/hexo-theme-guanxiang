@@ -61,7 +61,25 @@
  }
  function load(part){
   if(part==='library')return scanLibrary()
-  if(/^book-(shiji|tongjian|yuanqu|kaiyuan|zhouyi|bushi)$/.test(part))return scanLibrary()
+  if(part.startsWith('book-')){
+   if(cache[part]||pending[part])return
+   const book=part.slice(5)
+   pending[part]=(async()=>{
+    const res=await fetch('/search-books.json')
+    if(!res.ok)throw Error()
+    const ids=(await res.json())[book]
+    if(!ids?.length)throw Error()
+    const rows=[]
+    // The long volumes remain opt-in, including for title suggestions.
+    for(const i of ids.filter(n=>n<16)){
+     const chunk=await fetch('/search-shelf-'+i+'.json')
+     if(!chunk.ok)throw Error()
+     for(const [t,p,b] of await chunk.json())if(p.startsWith('/library/'+book+'/'))rows.push([t,p,b,'',compact(b)])
+    }
+    cache[part]=rows;fail.delete(part);search()
+   })().catch(()=>{fail.add(part);status.textContent='本书索引未加载，可继续搜索目录。'}).finally(()=>delete pending[part])
+   return
+  }
   if(cache[part]||pending[part])return
   pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(async data=>{
    const rows=[]
