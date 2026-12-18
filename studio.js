@@ -15,13 +15,30 @@
  function extras(k){
   const board=$('#board')
   if(k===9){
-   board.innerHTML='<h2>康熙姓名笔画</h2><p>依 shunshi-kangxi-core 的康熙笔画表查字，简体映射依资料库，异体与同形字请核对原书。只在本页内存查找，民俗参考。<a href="/arts/sources/">授权</a></p><input id="nameChars" maxlength="32" placeholder="输入姓名或单字" aria-label="本地查字"><div id="charInfo"></div>'
+   board.innerHTML='<h2>康熙姓名笔画</h2><p>依 shunshi-kangxi-core 的康熙笔画表查字，简体映射依资料库，异体与同形字请核对原书。只在本页内存查找，民俗参考。<a href="/arts/sources/">授权</a></p><input id="nameChars" maxlength="32" placeholder="输入姓名或单字" aria-label="本地查字"><div id="charInfo"></div><button id="lexLoad">展开原书释义 · 首次下载约 5 MB</button><div id="lexText"></div><small>五行演示采用笔画尾数法，一二木、三四火、五六土、七八金、九零水。与按字义或偏旁分类的结果可能不同。<a href="https://github.com/hoveychen/guwen-reader/blob/91c771e527005a5d3ee5dd970c998c5c59a62b0a/markdown/儒藏/小学/康熙字典.md">康熙字典转录</a>仅摘录字头前段，□ 为缺字。</small>'
    const input=$('#nameChars'),info=$('#charInfo')
    const show=()=>{
     if(!window.gxKangxi)return
     const list=[...input.value].filter(v=>/\p{Script=Han}/u.test(v)),rows=list.map(c=>gxKangxi[c])
-    info.innerHTML=cells(rows.map((v,i)=>'<b>'+list[i]+'</b><br>'+(v?'康熙 '+v[0]+' 画<br>'+v[1]+'部 '+(v[2]?'· '+v[2]:''):'未收录')),2)
+    info.innerHTML=cells(rows.map((v,i)=>'<b>'+list[i]+'</b><br>'+(v?'康熙 '+v[0]+' 画 · '+'水木木火火土土金金水'[v[0]%10]+'<br>'+v[1]+'部 '+(v[2]?'· '+v[2]:''):'未收录')),2)
     info.append(list.length&&rows.every(Boolean)?'合计 '+rows.reduce((s,r)=>s+r[0],0)+' 画':'仅统计本地表中收录的汉字。')
+    if(window.gxDictionary){
+     display.replaceChildren()
+     for(const c of new Set(list)){
+      const s=window.gxDictionary[c],p=document.createElement('p')
+      p.textContent=c+'　'+(s?s.join(' '):'此字头暂无释文，可查繁体。')
+      display.append(p)
+     }
+    }
+   }
+   const display=$('#lexText'),load=$('#lexLoad')
+   load.hidden=!!window.gxDictionary
+   load.onclick=()=>{
+    load.disabled=true;load.textContent='正在加载释文…'
+    const script=document.createElement('script');script.src='/kangxi-text.js'
+    script.onload=()=>{load.hidden=true;show()}
+    script.onerror=()=>{load.disabled=false;load.textContent='释文未能载入，点此重试'}
+    document.head.append(script)
    }
    input.oninput=show
    if(!window.gxKangxi){

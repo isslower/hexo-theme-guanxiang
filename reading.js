@@ -34,14 +34,15 @@
   indexLoaded=true
   fetch('/lookup.json').then(r=>r.json()).then(rows=>{entries.push(...rows);search()}).catch(()=>indexLoaded=false)
  })
- let generation=0
- async function scanLibrary(){
+ let generation=0,deepActive=false
+ async function scanLibrary(deep=false){
   const q=query(field.value.trim())
-  if(!q||cache.library||pending.library)return
+  if(!q||(!deep&&cache.library)||(pending.library&&!deep))return
   const id=++generation,rows=[]
-  pending.library=true
+  pending.library=true;deepActive=deep
   try{
-   for(let i=0;i<16;i++){
+   const start=deep?16:0,stop=deep?80:16
+   for(let i=start;i<stop;i++){
     const res=await fetch('/search-shelf-'+i+'.json')
     if(!res.ok)throw Error()
     const data=await res.json()
@@ -50,16 +51,17 @@
      const key=compact(b)
      if(key.includes(q)||compact(t).includes(q))rows.push([t,p,b,'',key])
     }
-    if(i%4===3){cache.library=rows;search()}
-    if(i<15)status.textContent+=' · 典籍检索 '+(i+1)+'/16'
+    if(i%4===3){cache[deep?'expanded':'library']=rows;search()}
+    if(i<stop-1)status.textContent+=' · 典籍检索 '+(i+1-start)+'/'+(stop-start)
    }
    fail.delete('library');search()
   }catch{
-   if(id===generation){delete cache.library;fail.add('library');status.textContent='部分典籍未加载，请联网重试。'}
-  }finally{if(id===generation)delete pending.library}
+   if(id===generation){delete cache[deep?'expanded':'library'];fail.add('library');status.textContent='部分典籍未加载，请联网重试。'}
+  }finally{if(id===generation){delete pending.library;deepActive=false;search()}}
  }
  function load(part){
   if(part==='library')return scanLibrary()
+  if(/^book-(shiji|tongjian|yuanqu|kaiyuan|zhouyi|bushi)$/.test(part))return scanLibrary()
   if(cache[part]||pending[part])return
   pending[part]=fetch('/search-'+part+'.json').then(r=>r.json()).then(async data=>{
    const rows=[]
@@ -152,6 +154,11 @@
    const blank=document.createElement('div');blank.className='gxBlank'
    blank.textContent='未找到匹配内容，试试缩短关键词或切换范围。';results.append(blank)
   }
+  if(q&&(!s||s==='library')&&!cache.expanded&&!deepActive){
+   const deep=document.createElement('button')
+   deep.textContent='另检索史记、通鉴、元曲等增补卷 · 约 20 MB'
+   deep.onclick=()=>scanLibrary(true);results.append(deep)
+  }
   if(!s&&q&&['main','tools','library'].some(k=>!cache[k])){
    const full=document.createElement('button');full.textContent='检索全部正文 ›'
    full.onclick=()=>['main','tools','library'].forEach(load);results.append(full)
@@ -159,7 +166,7 @@
  }
  let timer
  scope.onchange=field.oninput=()=>{
-  generation++;delete pending.library;delete cache.library
+  generation++;deepActive=false;delete pending.library;delete cache.library;delete cache.expanded
   search();clearTimeout(timer)
   if(field.value.trim()||scope.value)timer=setTimeout(()=>{
    const parts=scope.value? [scope.value==='library'?'library':['tarot','yijing'].includes(scope.value)?'tools':'main']:['main','tools','library']
@@ -174,7 +181,7 @@
    parts.forEach(load)
   },140)
  }
- dialog.addEventListener('close',()=>{generation++;delete pending.library;delete cache.library;scope.value=''})
+ dialog.addEventListener('close',()=>{generation++;deepActive=false;delete pending.library;delete cache.library;delete cache.expanded;scope.value=''})
  const article=$('main article')
  if(!article||!/^\/((?:heritage\/(?:people|patterns)|questions|museum|culture|myths|aesthetics)\/\d+|library\/\w+\/\d+|yijing\/\d+|tarot\/\d+|shuyuan\/.+|poem\/\d+|guandi\/\d+|yuelao\/\d+|lots\/\d+|about|bagua|(?:mind|things|mountains|festivals|sages|spirits|academy)\/\d+)\/$/.test(location.pathname))return
  const bar=document.createElement('div')

@@ -42,7 +42,9 @@ const daybook=(()=>{
    station=sel.value
    try{localStorage.setItem('gx.port',station)}catch{}
    const years=info[station].years
-   sel.parentElement.nextElementSibling.title=year+' 年 · 香港天文台'
+   const zone=info[station].zone
+   out.title=year+' 年 · '+(zone?'NOAA CO-OPS':'香港天文台')
+   $('#tideSource').innerHTML=(zone?'按站点当地标准时 '+zone+'，全年不加夏令时。潮高基准为平均低低潮面 MLLW。<a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id='+station+'">NOAA CO-OPS · '+station+'</a>':'香港时间 UTC+8，潮高以海图基准面计。<a href="https://data.gov.hk/en-data/dataset/hk-hko-rss-times-and-heights-of-high-and-low-tides">香港天文台 · 天文潮预测</a>')+'。仅供参考，不作航行依据。'
    let coverage=$('#gxCoverage')
    if(!coverage){coverage=document.createElement('small');coverage.id='gxCoverage';sel.parentElement.after(coverage)}
    coverage.textContent=year+' 年 · 收录 '+years.length+' 年（'+Math.min(...years)+'—'+Math.max(...years)+'）'
@@ -102,7 +104,7 @@ const daybook=(()=>{
     ${part('吉神方位','<div class="directions">'+compass(star)+fortune+'</div><small>上南下北。日星入中，按洛书顺排。吉门标注后天八卦本位，非时家奇门盘。</small>')}
     ${part('干支与历注',facts)}
     ${part('生肖与冲煞',entries([['日冲',l.getDayShengXiao()+'日冲'+l.getDayChongShengXiao()+'（'+clash+'）· 煞'+l.getDaySha()],['逢冲虚岁',age+' 岁 · 每六十年一轮'],['三合',peers.map(i=>animals[i]).join('、')],['六合',animals[cycle(1-z,12)]],['民俗吉数',lucky.map(pad).join('　')]])+'<details><summary>十二生肖虚岁对照</summary><div class="agegrid">'+[...animals].map((a,i)=>'<a href="/shengxiao/'+(i+1)+'/">'+a+'　'+ages(i).map(pad).join(' ')+'</a>').join('')+'</div></details><small>虚岁从一岁算，正月初一换年。本站取三合的两个生肖在 1 至 49 虚岁内的数列作民俗吉数。</small>')}
-    ${part('潮汐时刻','<label>香港站点　<select id="port">'+signs.map(([key,s])=>'<option value="'+key+'" '+(key===station?'selected':'')+'>'+s.name+'</option>').join('')+'</select></label><div id="tideData" aria-live="polite"></div><small>高潮为涨至高点，低潮为落至低点。香港时间，潮高以海图基准面计。<a href="https://data.gov.hk/en-data/dataset/hk-hko-rss-times-and-heights-of-high-and-low-tides">香港天文台 · 天文潮预测</a>，仅供参考，不作航行依据。</small>')}
+    ${part('潮汐时刻','<label>潮汐站点　<select id="port">'+signs.map(([key,s])=>'<option value="'+key+'" '+(key===station?'selected':'')+'>'+s.name+'</option>').join('')+'</select></label><div id="tideData" aria-live="polite"></div><small id="tideSource"></small>')}
     </div><div class="motto"><span>梦见 · ${dream}</span><strong>${note}</strong><small>原创梦境随想</small></div>
     <p class="notice">历注取自 lunar-javascript，传统口径因历本而异。宜忌、胎神、吉凶及梦境文字仅供民俗阅读。</p>`
    function setTime(value){

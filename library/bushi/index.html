@@ -12,15 +12,15 @@ function gxMode(){try{return localStorage.getItem('gx.theme')}catch{return null}
 document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gxAutoNight())
 </script>
 <title>增删卜易选读 · 观象</title>
-<meta name="description" content="增删卜易选读 · ‹ 典籍书架 增删卜易选读 首篇为原选读与译注，另收1 篇卷。维基文库简体转写，异文待校。 从首篇读起 › 离线保存全书 下载 EPUB 下载 TXT 仅本站收录原文 同读 · 易学与象数 周易正义选读 梅花易"><link rel="canonical" href="https://gx.dosbat.com/library/bushi/">
+<meta name="description" content="增删卜易选读 · ‹ 典籍书架 增删卜易选读 四卷 · 另附旧序。部分图表为纯文本，术数仅供民俗研究。 旧选读保留，□ 为疑缺字，转写与异文待校。 从首篇读起 › 离线保存全书 下载 EPUB 下载 TXT 仅本站收录原文 同读"><link rel="canonical" href="https://gx.dosbat.com/library/bushi/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="观象">
-<meta property="og:title" content="增删卜易选读 · 观象"><meta property="og:description" content="增删卜易选读 · ‹ 典籍书架 增删卜易选读 首篇为原选读与译注，另收1 篇卷。维基文库简体转写，异文待校。 从首篇读起 › 离线保存全书 下载 EPUB 下载 TXT 仅本站收录原文 同读 · 易学与象数 周易正义选读 梅花易"><meta property="og:image" content="https://gx.dosbat.com/covers/a5126287967d3b68f3bd.webp"><meta property="og:url" content="https://gx.dosbat.com/library/bushi/">
+<meta property="og:title" content="增删卜易选读 · 观象"><meta property="og:description" content="增删卜易选读 · ‹ 典籍书架 增删卜易选读 四卷 · 另附旧序。部分图表为纯文本，术数仅供民俗研究。 旧选读保留，□ 为疑缺字，转写与异文待校。 从首篇读起 › 离线保存全书 下载 EPUB 下载 TXT 仅本站收录原文 同读"><meta property="og:image" content="https://gx.dosbat.com/covers/a5126287967d3b68f3bd.webp"><meta property="og:url" content="https://gx.dosbat.com/library/bushi/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#254f44">
 <link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/gx-42966d394913d0.css">
 <script defer src="/install.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<script defer src="/gx-cb748b6588d915.js"></script>
+<script defer src="/gx-adf7cd19619316.js"></script>
 <link rel="stylesheet" href="/gx-f80b999564c8de.css">
 <script defer src="/gx-9ec8cef6f1903e.js"></script><script defer src="/codex.js"></script>
 
@@ -53,10 +53,11 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 
 <script defer src="/offline-books.js"></script>
 
-<article><a href="/library/">‹　典籍书架</a><h1>增删卜易选读</h1><p>首篇为原选读与译注，另收1 篇卷。维基文库简体转写，异文待校。</p>
+<article><a href="/library/">‹　典籍书架</a><h1>增删卜易选读</h1><p>四卷 · 另附旧序。部分图表为纯文本，术数仅供民俗研究。 旧选读保留，□ 为疑缺字，转写与异文待校。</p>
+
 <a class="cta" href="/library/bushi/1/">从首篇读起　›</a>
 <div class="hallFind"><button id="downloadBook">离线保存全书</button><small id="downloadStatus" role="status"></small></div><p><a download href="/editions/bushi.epub">下载 EPUB</a>　<a download href="/editions/bushi.txt">下载 TXT</a>　<small>仅本站收录原文</small></p><div id="bookResume"></div><h3>同读 · 易学与象数</h3>
-<nav class="gxRelated"><a href="/library/zhouyi/">周易正义选读</a><a href="/library/meihua/">梅花易数选读</a></nav><div class="contents"><a href="/library/bushi/1/">野鹤说学易</a><a href="/library/bushi/2/">增删卜易序</a></div></article>
+<nav class="gxRelated"><a href="/library/zhouyi/">周易正义选读</a><a href="/library/meihua/">梅花易数选读</a></nav><div class="contents"><a href="/library/bushi/1/">野鹤说学易</a><a href="/library/bushi/2/">增删卜易序</a><a href="/library/bushi/3/">增删卜易卷之一</a><a href="/library/bushi/4/">增删卜易卷之二</a><a href="/library/bushi/5/">增删卜易卷之三</a><a href="/library/bushi/6/">增删卜易卷之四</a></div></article>
 
 
 
@@ -83,5 +84,5 @@ document.documentElement.classList.toggle('night',gxMode()?gxMode()==='night':gx
 <dialog id="siteSearch"><form method="dialog"><button aria-label="关闭">×</button></form><h2>搜索观象</h2>
 <input type="search" placeholder="搜索工具、卦名、牌义、诗句或文章" aria-label="关键词">
 <div id="searchExtra"><select id="scope" aria-label="搜索范围"><option value="">全部</option><option value="library">典籍</option><option value="yijing">易经</option><option value="tarot">塔罗</option><option value="gallery">画卷</option><option value="studio">术数</option></select><button type="button" id="forget">清除搜索记录</button></div><div id="searchPast"></div><small id="searchInfo" role="status"></small><div id="results"></div></dialog>
-<script type="application/json" id="chapterHashes">["68504a64fa03562a5f848585afd54be684e48e6819f860ce9121a993542ade3e","45b205a853686e0db3cb1882899b728e1ca09e1c953234845d9183950c975430"]</script></body></html>
+<script type="application/json" id="chapterHashes">["513a82264647b0c1e8ec2b2b10c9e5136c591bdc4dab76eb7da47c539b5f62ed","85c1e32adeb05afed0afcdcb9a85c210f6f827943ca0f6e67381420cea14422b","6081a9316f651d17d7b916eee782090339b75a0d565854cda4f136f486b7a2e1","dfa0cebf96761b995f1b7e9b5664270a7d431a8e5f867d252da79bd32d3e092c","a959250168b6561f65d1a51c6072441bb54b8814d63f317d1a12e052c9efffd1","97eaec8b4ce1eabf64b6f619d9461b36a4f657615094c906c112fb97740f3881"]</script></body></html>
 
