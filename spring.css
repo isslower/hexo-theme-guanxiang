@@ -178,6 +178,12 @@ article .voicing{background:#d3aa5433}
 .gxRelated{gap:0 12px}
 }
 
+@font-face{font-family:gxCover;src:url(/brush-cover.woff2) format("woff2");font-display:swap}
+:is([data-route="index.html"],[data-route="tarot/index.html"],[data-route="huangli/index.html"]) :is(.gxMotto,.gxTwin h2,.gxSpread h2,#inkPick strong,.heading h2,.inkTitle,#inkPick i){font-family:gxCover,var(--song)}
+.gallery .rws:not([src]){aspect-ratio:2/3;background:var(--soft);color:transparent}
+:where(button,a,select,input):focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.night :is(dialog,.gxCard){border-color:#64777c}
+:where(.dock,.gxNav,.gxBtn) svg{stroke-linejoin:round;stroke-linecap:round}
 @font-face{font-family:gxBrush;src:url(/brush.woff2) format("woff2");font-display:swap}
 :root:not(.night){--sheet:#F8F6EF;--ink:#24332D;--pine:#24574B;--red:#B64132}
 :root{--gxGold:#B79558;--gxCorner:14px}

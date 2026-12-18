@@ -1,11 +1,17 @@
 (()=>{
  const compact=s=>s.toLowerCase().replace(/[一-鿿]/g,c=>window.gxSimplify[c]||c).replace(/[^\p{L}\p{N}]/gu,'')
- const corrections={'周异':'周易','黄厉':'黄历','皇历':'黄历','塔罗排':'塔罗','星坐':'星座','山海精':'山海经','愚者':'愚人','斗栱':'斗拱','靑龍':'青龙','龍':'龙','應龍':'应龙','東至':'冬至','东至':'冬至','占卜牌':'塔罗','四柱':'八字','斗拱':'古建筑构件','青龙':'角木蛟'}
+ const corrections={'冬节':'冬至','长至节':'冬至','履长节':'冬至','日南至':'冬至','dongzhi':'冬至','黄道吉日':'择日','周异':'周易','黄厉':'黄历','皇历':'黄历','塔罗排':'塔罗','星坐':'星座','山海精':'山海经','愚者':'愚人','斗栱':'斗拱','靑龍':'青龙','龍':'龙','應龍':'应龙','東至':'冬至','东至':'冬至','占卜牌':'塔罗','四柱':'八字','斗拱':'古建筑构件','青龙':'角木蛟'}
  const query=v=>{
   const word=compact(v.normalize('NFKC'))
   return corrections[word]||word.replace(/黃歷|黄曆|黄厉|皇历/g,'黄历').replace(/塔罗排/g,'塔罗牌').replace(/周异/g,'周易').replace(/山海精/g,'山海经').replace(/道德径/g,'道德经').replace(/紫薇斗数/g,'紫微斗数')
  }
  const extra=[
+ ['冬至 · 节令饮食与古籍','/connections/#read-3','冬至 汤圆 饺子 东京梦华录'],
+ ['冬至 · 一阳来复','/yijing/24/','冬至 复卦 地雷复'],
+ ['冬至 · 蚯蚓结、麋角解、水泉动','/jieqi/22/','冬至 三候 物候'],
+ ['冬至 · 数九与节俗','/festivals/11/','冬至 九九'],
+ ['冬至 · 岁时长卷','/scroll/#t22','冬至 节食 传统色 月相'],
+ ['冬至 · 节令画卷','/gallery/term/#plate-22','冬至 山水'],
  ['九题合读 · 万物之间','/connections/','应龙 冬至 青龙 斗拱 月色 女娲 塔罗 复卦'],
  ['搬家 · 入宅择日','/calendar/?yi=入宅','移徙 搬迁 搬家 乔迁 banjia'],
  ['结婚 · 嫁娶择日','/calendar/?yi=嫁娶','婚礼 结婚 订婚 jiehun'],
@@ -26,7 +32,10 @@
   try{localStorage.setItem(key,JSON.stringify(history))}catch{}
  }
  $('#forget').onclick=()=>{remember('');search()}
- results.addEventListener('click',e=>{if(e.target.closest('a')){if(field.value.trim())remember(field.value.trim().slice(0,70));dialog.close()}})
+ results.addEventListener('click',e=>{if(e.target.closest('a')){
+  const path=e.target.closest('a').pathname
+  if(/^\/library\/\w+\/\d+\/$/.test(path))try{sessionStorage.setItem('gx.seek',JSON.stringify([path,query(field.value.trim()),Date.now()]))}catch{}
+  if(field.value.trim())remember(field.value.trim().slice(0,70));dialog.close()}})
  const cache={},pending={},fail=new Set()
  let indexLoaded=false
  field.addEventListener('focus',()=>{
@@ -34,13 +43,39 @@
   indexLoaded=true
   fetch('/lookup.json').then(r=>r.json()).then(rows=>{entries.push(...rows);search()}).catch(()=>indexLoaded=false)
  })
- let generation=0,deepActive=false
+ let generation=0,deepActive=false,worker
+ function stopScan(){worker?.terminate();worker=null;generation++}
+ function progress(n,total){
+  status.textContent=status.textContent.split(' · 典籍检索')[0]+' · 典籍检索 '+n+'/'+total
+ }
  async function scanLibrary(deep=false){
   const q=query(field.value.trim())
-  if(!q||(!deep&&cache.library)||(pending.library&&!deep))return
+  if(!q||(!deep&&cache.library)||pending.library)return
+  fail.delete('library')
   const id=++generation,rows=[]
   pending.library=true;deepActive=deep
   try{
+   if(window.Worker){
+    try{
+     worker=new Worker('/scan.js')
+     worker.onmessage=({data})=>{
+      if(id!==generation)return
+      const key=deep?'expanded':'library'
+      if(data.error||data.end){
+       worker.terminate();worker=null;delete pending.library;deepActive=false
+       if(data.error)fail.add('library')
+       else fail.delete('library')
+       cache[key]=rows;search();return
+      }
+      rows.push(...data.rows)
+      if(data.rows.length){cache[key]=rows;search()}
+      progress(data.done,data.total)
+     }
+     worker.onerror=()=>worker?.onmessage({data:{error:true}})
+     worker.postMessage({q,map:window.gxSimplify,deep})
+     return
+    }catch{worker?.terminate();worker=null}
+   }
    const start=deep?16:0,stop=deep?80:16
    for(let i=start;i<stop;i++){
     const res=await fetch('/search-shelf-'+i+'.json')
@@ -52,12 +87,12 @@
      if(key.includes(q)||compact(t).includes(q))rows.push([t,p,b,'',key])
     }
     if(i%4===3){cache[deep?'expanded':'library']=rows;search()}
-    if(i<stop-1)status.textContent+=' · 典籍检索 '+(i+1-start)+'/'+(stop-start)
+    if(i<stop-1)progress(i+1-start,stop-start)
    }
    fail.delete('library');search()
   }catch{
    if(id===generation){delete cache[deep?'expanded':'library'];fail.add('library');status.textContent='部分典籍未加载，请联网重试。'}
-  }finally{if(id===generation){delete pending.library;deepActive=false;search()}}
+  }finally{if(id===generation&&!worker){delete pending.library;deepActive=false;search()}}
  }
  function load(part){
   if(part==='library')return scanLibrary()
@@ -112,7 +147,7 @@
    matches.set(path,{title,path,body,pos,score})
   }
   const items=[...matches.values()].sort((a,b)=>a.score-b.score)
-  const groups={yijing:'易经',gallery:'画卷',heritage:'文博',myths:'神话',festivals:'节日',library:'典籍',poem:'诗词',tarot:'塔罗',jieqi:'节气',connections:'合读'}
+  const groups={yijing:'易经',scroll:'岁时',gallery:'画卷',heritage:'文博',myths:'神话',festivals:'节日',library:'典籍',poem:'诗词',tarot:'塔罗',jieqi:'节气',connections:'合读'}
   if(q&&!s){
    const nav=document.createElement('nav');nav.className='gxRelated';nav.setAttribute('aria-label','跨栏目阅读')
    const used=new Set()
@@ -126,9 +161,17 @@
   }
   status.textContent=(q!==compact(raw)?'按「'+q+'」查找 · ':'')+items.length+' 条结果'+(fail.size?' · 部分索引未加载':'')
   function mark(el,v){
-   let i=raw?v.indexOf(raw):-1
+   let i=raw?v.indexOf(raw):-1,word=raw
+   if(i<0&&q){
+    const parts=[...v.matchAll(/[\p{L}\p{N}]/gu)]
+    const at=parts.map(m=>compact(m[0])).join('').indexOf(q)
+    if(at>=0&&parts[at+q.length-1]){
+     i=parts[at].index
+     word=v.slice(i,parts[at+q.length-1].index+1)
+    }
+   }
    if(i<0){el.textContent=v;return}
-   const m=document.createElement('mark');m.textContent=raw;el.append(v.slice(0,i),m,v.slice(i+raw.length))
+   const m=document.createElement('mark');m.textContent=word;el.append(v.slice(0,i),m,v.slice(i+word.length))
   }
   let shown=0
   function more(){
@@ -172,7 +215,7 @@
    const blank=document.createElement('div');blank.className='gxBlank'
    blank.textContent='未找到匹配内容，试试缩短关键词或切换范围。';results.append(blank)
   }
-  if(q&&(!s||s==='library')&&!cache.expanded&&!deepActive){
+  if(q&&(!s||s==='library')&&!cache.expanded&&!deepActive&&!pending.library){
    const deep=document.createElement('button')
    deep.textContent='另检索史记、通鉴、元曲等增补卷 · 约 20 MB'
    deep.onclick=()=>scanLibrary(true);results.append(deep)
@@ -184,7 +227,7 @@
  }
  let timer
  scope.onchange=field.oninput=()=>{
-  generation++;deepActive=false;delete pending.library;delete cache.library;delete cache.expanded
+  stopScan();deepActive=false;delete pending.library;delete cache.library;delete cache.expanded
   search();clearTimeout(timer)
   if(field.value.trim()||scope.value)timer=setTimeout(()=>{
    const parts=scope.value? [scope.value==='library'?'library':['tarot','yijing'].includes(scope.value)?'tools':'main']:['main','tools','library']
@@ -199,9 +242,22 @@
    parts.forEach(load)
   },140)
  }
- dialog.addEventListener('close',()=>{generation++;deepActive=false;delete pending.library;delete cache.library;delete cache.expanded;scope.value=''})
+ dialog.addEventListener('close',()=>{clearTimeout(timer);stopScan();deepActive=false;delete pending.library;delete cache.library;delete cache.expanded;scope.value=''})
  const article=$('main article')
  if(!article||!/^\/((?:heritage\/(?:people|patterns)|questions|museum|culture|myths|aesthetics)\/\d+|library\/\w+\/\d+|yijing\/\d+|tarot\/\d+|shuyuan\/.+|poem\/\d+|guandi\/\d+|yuelao\/\d+|lots\/\d+|about|bagua|(?:mind|things|mountains|festivals|sages|spirits|academy)\/\d+)\/$/.test(location.pathname))return
+ if(article.matches('.reader')&&!location.hash)try{
+  const [path,q,stamp]=JSON.parse(sessionStorage.getItem('gx.seek')||'[]')
+  sessionStorage.removeItem('gx.seek')
+  if(path===location.pathname&&q&&Date.now()-stamp<30000){
+   const para=[...article.querySelectorAll('p[id^="para-"]')].find(p=>compact(p.textContent).includes(q))
+   if(para)historyJump(para)
+  }
+ }catch{}
+ function historyJump(p){
+  window.history.replaceState(null,'','#'+p.id)
+  p.classList.add('gxFound')
+  requestAnimationFrame(()=>p.scrollIntoView({block:'center'}))
+ }
  const bar=document.createElement('div')
  bar.id='readTools'
  bar.innerHTML='<button id="focusRead">沉浸阅读</button><select aria-label="字号" id="fontSize"><option value="16">小字</option><option value="19">标准</option><option value="22">大字</option><option value="26">特大</option></select><select id="leading" aria-label="行距"><option value="1.6">紧凑</option><option value="2">常规</option><option value="2.5">宽松</option></select><button id="writing">竖排</button><button id="scriptMode">繁体</button><small role="status"></small>'

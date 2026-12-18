@@ -1,0 +1,62 @@
+#daily.hero{background-image:none}
+#usual:not(.allQuick) .quick>a:nth-child(n+5),#usual:not(.allQuick) .quick+button{display:none}
+#usual:not(.allQuick) .quick{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 auto;max-width:760px}
+.coverActions,.daySwitch,.readStrip{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,24px);font-size:15px}
+.coverActions{margin:10px auto 22px}
+.coverActions button,.readStrip button,.daySwitch>*{color:var(--pine);padding:6px 9px;border-radius:7px;min-height:40px}
+.coverActions button:hover,.daySwitch [aria-pressed=true],.readStrip button{background:var(--soft)}
+#inkPick small:before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:6px;background:var(--pigment);border:1px solid #fff8;border-radius:50%}
+[data-route="index.html"] .panel.season{background-image:linear-gradient(90deg,#f8f6ef 10%,#f8f6efbf 50%,transparent),var(--scene,none)!important}
+[data-route="index.html"] .gxTwin>*{border-color:transparent;box-shadow:none}
+[data-route="index.html"] .gxSpread{margin-block:26px}
+[data-route="index.html"] img[loading=lazy]{background:var(--soft)}
+.dayTitle.row,main>.dayLinks{display:none}
+[data-route="huangli/index.html"] #daily{box-sizing:border-box;min-height:440px}
+.gxDayNav{min-height:42px}
+.gxLocalHit,.gxFound:target{background:var(--soft);box-shadow:inset 3px 0 var(--gxGold);scroll-margin-top:76px}
+#dateDesk{min-height:490px;margin-top:12px}
+.daySwitch{padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.daySwitch [aria-pressed=true]{color:var(--sheet);background:var(--pine)}
+#dateDesk .dateActions{padding-block:10px;flex-wrap:nowrap;overflow:auto;white-space:nowrap;scrollbar-width:thin}
+#dateDesk .dateActions>*{flex:none;color:var(--pine);border:0}
+#dateDesk .dateActions a[aria-current]{box-shadow:inset 0 -2px var(--gxGold)}
+#dateDesk #timeRail{min-height:48px}
+#dialBox:not(.largeDial){grid-template-columns:minmax(120px,162px) 1fr;gap:15px;text-align:left;font-size:15px}
+#dialBox.largeDial #gxClock{max-width:370px}
+#zoomDial{display:block;margin:0 auto;font-size:14px;color:var(--pine);padding:10px}
+.simpleDay #zoomDial{display:none}
+#daily.paperDay{background:var(--sheet);border:4px double var(--pine);border-top-width:9px;text-align:center;padding:24px 12px;color:var(--ink)}
+#daily.paperDay:before,#daily.paperDay :is(.drift,.hourArt,.seasonTag){display:none}
+#daily.paperDay :is(.date,.daybar,.luck){justify-content:center}
+#daily.paperDay .date strong{color:var(--pine)}
+.daySwatch{display:inline-block;vertical-align:middle;width:1.35em;height:1.35em;border:1px solid var(--rule);border-radius:50%;margin-left:4px}
+.readStrip,.closeTools{display:none}
+.reader .annotated[data-ink]{border-inline-start:3px solid var(--pine);padding-inline-start:8px}
+.reader .annotated[data-ink="赤金"]{border-color:var(--gxGold)}
+.reader .annotated[data-ink="朱砂"]{border-color:var(--red)}
+@media(max-width:720px){
+[data-route="index.html"] .bar{padding-block:5px}
+[data-route="index.html"] #usual summary{padding:5px}
+[data-route="index.html"] #usual .quick{gap:4px}
+[data-route="index.html"] #usual .quick a{padding-block:3px}
+[data-route="index.html"] #dailyReading a{font-size:15px}
+[data-route="index.html"] .gxSpread>section{min-width:0}
+[data-route="huangli/index.html"] #daily{min-height:480px}
+.daySwitch{font-size:14px;gap:3px;justify-content:space-around}
+.daySwitch>*{padding-inline:5px}
+#dialBox:not(.largeDial){grid-template-columns:40% 1fr;font-size:14px}
+#usual .quick>a{font-size:14px;min-width:0;padding-inline:0}
+[data-route="index.html"] .gxSpread{margin-top:12px}
+body:has(.jumpBook) .gxCrumbs,body:has(.jumpBook) article.reader>.row:first-child,body:has(.readStrip) main>.paths{display:none}
+.readStrip{display:flex;position:sticky;top:0;z-index:8;background:var(--sheet);padding:6px 0;justify-content:space-between;gap:4px;font-size:14px}
+.readStrip span{font-size:12px}
+body:has(.readStrip) #readTools{position:fixed;inset:auto 0 0;z-index:120;max-height:58dvh;overflow:auto;margin:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:var(--sheet);border-radius:18px 18px 0 0;box-shadow:0 -12px 48px #132a302e}
+body:has(.readStrip) #readTools:not(.openTools):not(:has(.hasSelection)){display:none}
+body:has(.readStrip) #readTools:not(.openTools)>:not(.hasSelection):not(.closeTools){display:none}
+.closeTools{display:inline-block;color:var(--pine)}
+.gxPageBar{font-size:14px;padding:4px}
+.gxPageBar #openLeaves,.gxPageBar output{display:none}
+.reader.bookText{margin-top:8px;padding:14px}
+.reader.bookText h1{font-size:1.4em;margin-block:.35em .7em}
+.jumpBook{margin-block:8px}
+}

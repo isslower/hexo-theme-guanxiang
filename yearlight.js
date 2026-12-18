@@ -54,8 +54,7 @@
  for(const k of ['city','lat','lon','yearPick'])$('#'+k)?.addEventListener('change',refresh)
  window.addEventListener('gx-day',refresh)
  if(annual)return
- const nav=document.createElement('nav')
- nav.className='gxDayNav';hero.before(nav)
+ const nav=$('.gxDayNav')
  for(const [i,label] of ['昨日','今日','明日'].entries()){
   const btn=document.createElement('button');btn.textContent=label;btn.dataset.day=plus(today,i-1)
   btn.onclick=()=>{const input=$('.daybar input');input.value=btn.dataset.day;input.onchange({target:input})}

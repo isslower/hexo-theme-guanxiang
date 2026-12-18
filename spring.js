@@ -137,6 +137,9 @@
   pick.href='/gallery/zen/#plate-'+(i+1)
   pick.querySelector('img').src='/thumb/zen/'+(i+1)+'.webp'
   pick.querySelector('strong').textContent=names[i]
+  const [tone,hex]=[['竹青','#789262'],['荷青','#1661ab'],['赭石','#9c5333'],['黛蓝','#354e6b']][+$('#daily').dataset.season]
+  pick.querySelector('small').textContent='今日一画　·　'+tone
+  pick.style.setProperty('--pigment',hex)
  }
  painting();window.addEventListener('gx-day',painting)
 })()
@@ -168,10 +171,14 @@
   const [id,title,total]=books[n%books.length],i=Math.floor(n/books.length)%total+1
   box.replaceChildren()
   link(box,'/library/'+id+'/'+i+'/','古籍　'+title+' · 第 '+i+' 篇')
+  if(window.gxLengths?.[id])box.lastElementChild.append('　约 '+window.gxLengths[id][i-1]+' 分钟')
   link(box,'/library/tang/'+(1+n%poems.length)+'/','唐诗　'+poems[n%poems.length])
+  box.lastElementChild.append('　约 1 分钟')
   link(box,'/arts/idiom/#entry-'+(1+n%idioms.length),'典故　'+idioms[n%idioms.length])
   const l=Solar.fromYmd(...date.split('-').map(Number)).getLunar()
   const term=l.getPrevJieQi(true).getName(),index=(LunarUtil.JIE_QI.indexOf(term)+21)%24
+  document.querySelector('.panel.season').style.setProperty('--scene','url(/thumb/term/'+(index+1)+'.webp)')
+  box.lastElementChild.append('　约 1 分钟')
   const season=$('#gxInSeason')
   season.replaceChildren()
   link(season,'/jieqi/'+(index+1)+'/','当令 · '+term)

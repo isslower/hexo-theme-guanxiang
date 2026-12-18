@@ -24,11 +24,7 @@
   filter()
  }
  if($('#atlas')&&$('#oracle')){
-  const links=$('main>.paths');if(links)$('#oracle').after(links)
-  const tabs=document.createElement('div')
-  tabs.className='dateActions tarotTabs'
-  tabs.innerHTML='<button aria-pressed="true">抽牌</button><button aria-pressed="false">78 张牌义</button>'
-  $('#oracle').before(tabs)
+  const tabs=$('.tarotTabs')
   const atlasView=document.createElement('div');atlasView.className='atlasView'
   const atlasTitle=$('#atlas').parentElement
   atlasTitle.before(atlasView)
@@ -102,7 +98,7 @@
  if(!$('#dateDesk'))return
  const desk=$('#dateDesk'),hero=$('#daily'),ep=$('.ephemeris')
  const links=$('main>.paths');if(links)$('#dates h2').after(links)
- ep.id='ephemeris';hero.before(desk);hero.after(ep);ep.after($('#detail'))
+ ep.id='ephemeris';hero.after(desk);desk.after(ep);ep.after($('#detail'))
  const dock=document.createElement('select')
  dock.ariaLabel='黄历章节';desk.querySelector('.dateActions').append(dock)
  const simple=on=>{root.classList.toggle('simpleDay',on);$('#simpleDay').textContent=on?'专业版':'简洁版';$('#simpleDay').setAttribute('aria-pressed',String(on));dock.hidden=on}
@@ -235,6 +231,10 @@
   const outfit=['竹青配月白','朱砂配米白','赭石配杏黄','银灰配素白','玄青配湖蓝'][k]
   const lines=['五行穿衣 · 日干属'+'木火土金水'[k]+' · '+outfit+'（民俗配色）','月令花笺 · '+flowers[i]+' · '+words[i]+'（本站寄意）',l.getWuHou()+' · 时令食材 '+meals[Math.floor((month%12)/2)],year+' 年生 · '+who+' · '+job,event]
   $('#lifeToday').replaceChildren(...lines.filter(Boolean).map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
+  for(const shade of [['#789262','#d6ecf0'],['#b64132','#f9f4dc'],['#9c5333','#ffa631'],['#bacac6','#fffef9'],['#3d3b4f','#30dff3']][k]){
+   const swatch=document.createElement('i');swatch.className='daySwatch';swatch.style.backgroundColor=shade
+   $('#lifeToday p').append(swatch)
+  }
   $('#briefPng').onclick=async()=>{
    visible=true;await card()
    const sheet=document.createElement('canvas');sheet.width=1080;sheet.height=2540

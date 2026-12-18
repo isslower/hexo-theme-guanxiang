@@ -11,6 +11,26 @@
    const special={celtic:['一 · 现状','二 · 交叉阻力','三 · 根基','四 · 过去','五 · 目标','六 · 近期方向','七 · 自我','八 · 周遭','九 · 希望与顾虑','十 · 可能走向'],love:['心动的缘由','相处的需要','需要说清的边界','下一次沟通'],career:['当前角色','已有优势','待补技能','可用资源','眼前阻力','本周行动']}
    let count='1'
    const gallery=$('.gallery')
+   const observer=window.IntersectionObserver&&new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.isIntersecting){
+     const im=e.target
+     im.src=im.dataset.face
+     observer.unobserve(im)
+    }
+   },{rootMargin:'64px'})
+   function queue(im,url){
+    im.dataset.face=url
+    if(observer){im.removeAttribute('src');observer.observe(im)}
+    else im.src=url
+   }
+   gallery.querySelectorAll('img').forEach(im=>queue(im,im.dataset.face))
+   function face(link){
+    if(gallery.classList.contains('gold'))return link.querySelector('svg').cloneNode(true)
+    const im=link.querySelector('img').cloneNode(false)
+    im.loading='eager'
+    im.src=im.dataset.face.replace('/cards/mini-','/cards/')
+    return im
+   }
    const faces=$('#faceMode')
    $('#artMode').onclick=()=>{faces.value=faces.value==='gold'?'classic':'gold';faces.onchange()}
    faces.onchange=()=>{
@@ -18,11 +38,11 @@
      gallery.classList.toggle('gold',gold)
      $('#spread').classList.toggle('landscapeDeck',orient)
      gallery.querySelectorAll('img').forEach((im,i)=>{
-       im.src=orient?'/thumb/orient/'+(i+1)+'.webp':'/cards/'+i+'.webp'
+       queue(im,orient?'/thumb/orient/'+(i+1)+'.webp':'/cards/'+(gallery.dataset.mini?'mini-':'')+i+'.webp')
        im.classList.toggle('eastern',orient)
      })
      $('#artMode').textContent=gold?'切换经典插画':'切换金线版'
-     document.querySelectorAll('#spread a').forEach(a=>a.firstElementChild.replaceWith(gallery.querySelector('a[href="'+a.getAttribute('href')+'"] '+(gold?'svg':'img')).cloneNode(true)))
+     document.querySelectorAll('#spread a').forEach(a=>a.firstElementChild.replaceWith(face(gallery.querySelector('a[href="'+a.getAttribute('href')+'"]'))))
    }
    const positions=()=>special[count]||(+count===5?['我的期待','我的顾虑','相处模式','沟通盲点','下一步']:+count===1?['此刻的提示']:['现状','阻力','行动建议'])
    function reset(n){
@@ -79,7 +99,7 @@
        const scene=['love','5'].includes(count)?1:count==='career'?2:0
        const url='/tarot/'+t.id+'/'
        answer.innerHTML+='<section><h2>'+label+' · '+name+'</h2><p>'+(rev?t.down:t.up)+'</p><p>'+t.ask+'</p><p>'+['自省','关系','事业'][scene]+' · '+prompt[scene]+'</p><details><summary>换个角度</summary>'+prompt.map((s,i)=>i===scene?'':'<p>'+['自省','关系','事业'][i]+' · '+s+'</p>').join('')+'</details><a href="'+url+'">完整牌义　›</a></section>'
-       return '<a href="'+url+'" class="'+(rev?'rev':'')+'">'+$('.gallery').children[t.id].querySelector(gallery.classList.contains('gold')?'svg':'img').outerHTML+'<strong>'+label+'</strong>'+t.name+'<span class="direction">'+(rev?'逆位':'正位')+'</span></a>'
+       return '<a href="'+url+'" class="'+(rev?'rev':'')+'">'+face(gallery.children[t.id]).outerHTML+'<strong>'+label+'</strong>'+t.name+'<span class="direction">'+(rev?'逆位':'正位')+'</span></a>'
      }).join('')
      $('#draw').textContent='重新抽牌'
    }

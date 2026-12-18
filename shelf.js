@@ -20,7 +20,7 @@
  if(home||book){
   const category=document.createElement('select')
   category.ariaLabel='收藏分类'
-  for(const c of ['所有收藏','整篇收藏','段落书签','选文摘抄','含有批注'])category.add(new Option(c))
+  for(const c of ['所有收藏','整篇收藏','段落书签','选文摘抄','含有批注','松青 · 摘记','朱砂 · 待考','赤金 · 心得'])category.add(new Option(c))
   if(home){$('#shelfQuery').after(category);category.onchange=()=>render()}
   const render=()=>{
    const box=book||$('#continueBooks')
@@ -34,7 +34,7 @@
    const list=$('#myNotes'),q=$('#shelfQuery').value.trim().toLowerCase(),all=read(key)
    list.replaceChildren()
    $('#saveNotes').disabled=!all.length
-   for(const v of all.filter(v=>[true,!v.href.includes('#'),v.href.includes('#')&&!v.excerpt,v.excerpt,v.note][category.selectedIndex]).filter(v=>[v.title,v.note,v.quote].join(' ').toLowerCase().includes(q))){
+   for(const v of all.filter(v=>[true,!v.href.includes('#'),v.href.includes('#')&&!v.excerpt,v.excerpt,v.note,v.color==='松青',v.color==='朱砂',v.color==='赤金'][category.selectedIndex]).filter(v=>[v.title,v.note,v.quote].join(' ').toLowerCase().includes(q))){
     const row=document.createElement('div');row.className='savedRow'
     const info=document.createElement('div');info.append(link(v))
     for(const s of [v.quote,v.note])if(s){const p=document.createElement('p');p.textContent=s;info.append(p)}
@@ -63,7 +63,7 @@
       for(const v of rows){
        if(!v||typeof v.href!=='string'||!/^\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\/(?:#para-\d+)?$/i.test(v.href)||typeof v.title!=='string'||[v.quote,v.note].some(s=>s!=null&&typeof s!=='string'))throw Error()
        if(k===last&&!/^\/library\/\w+\/\d+\/#para-\d+$/.test(v.href))throw Error()
-       if(!seen.has(id(v))){dest.push({href:v.href,title:v.title,note:v.note,quote:v.quote,excerpt:v.excerpt===true});seen.add(id(v))}
+       if(!seen.has(id(v))){dest.push({href:v.href,title:v.title,note:v.note,quote:v.quote,color:["松青","朱砂","赤金"].includes(v.color)?v.color:"松青",excerpt:v.excerpt===true});seen.add(id(v))}
       }
       return dest
      }
@@ -94,7 +94,12 @@
   const active=new Set(read(key).map(x=>x.href))
   const on=active.has(path)
   star.textContent=on?'取消收藏':'收藏本篇';star.setAttribute('aria-pressed',on)
-  for(const p of paras)p.classList.toggle('annotated',active.has(path+'#'+p.id))
+  const colors=new Map(read(key).map(v=>[v.href,v.color||'松青']))
+  for(const p of paras){
+   const href=path+'#'+p.id
+   p.classList.toggle('annotated',active.has(href))
+   p.dataset.ink=colors.get(href)||''
+  }
   if(paras.length&&window.CSS?.highlights&&window.Highlight){
    const marks=new Highlight()
    for(const v of read(key)){
@@ -114,6 +119,10 @@
   dialog.innerHTML='<h2>段落书签</h2><p></p><textarea aria-label="我的批注" maxlength="1800" rows="4" placeholder="写下批注，留空即可只存书签"></textarea><div class="hallFind"><button class="cta">保存书签</button><button>取消</button><button>移除书签</button></div>'
   document.body.append(dialog)
   const [save,cancel,remove]=dialog.querySelectorAll('button'),note=dialog.querySelector('textarea')
+  const color=document.createElement('select')
+  color.ariaLabel='批注分类'
+  for(const [v,label] of [['松青','摘记'],['朱砂','待考'],['赤金','心得']])color.add(new Option(v+' · '+label,v))
+  note.before(color)
   cancel.onclick=()=>dialog.close()
   const clip=button('摘录选文',()=>{
    const s=window.getSelection()
@@ -134,10 +143,10 @@
     const raw=p.lastChild.textContent.trim(),excerpt=!!selected||!!stored?.excerpt
     const quote=selected||(stored?.excerpt?stored.quote:raw.slice(0,130)+(raw.length>130?'…':''))
     dialog.querySelector('h2').textContent=(excerpt?'选文摘录':'段落书签')+' · 第 '+(i+1)+' 段'
-    dialog.querySelector('p').textContent=quote;note.value=stored?.note||'';remove.hidden=!stored
+    dialog.querySelector('p').textContent=quote;color.value=stored?.color||'松青';note.value=stored?.note||'';remove.hidden=!stored
     function commit(add){
      const rest=read(key).filter(x=>x.href!==href)
-     if(add)rest.unshift({href,title:title+' · 第 '+(i+1)+' 段',quote,excerpt,note:note.value.trim()})
+     if(add)rest.unshift({href,title:title+' · 第 '+(i+1)+' 段',quote,excerpt,color:color.value,note:note.value.trim()})
      if(!put(key,rest))return alert('未能保存，请检查本机存储空间。')
      dialog.close();sync()
     }
